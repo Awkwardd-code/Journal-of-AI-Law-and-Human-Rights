@@ -1,0 +1,127 @@
+<section class="author-welcome" aria-labelledby="welcome-title">
+    <div class="author-welcome-copy">
+        <p class="author-eyebrow">Good morning, Demo Author</p>
+        <h1 id="welcome-title">Welcome back, Demo Author</h1>
+        <p>Manage your research submissions, track editorial progress, and explore scholarly publications.</p>
+        <a class="author-button" asp-area="Author" asp-controller="Dashboard" asp-action="SubmitManuscript">
+            @await Html.PartialAsync("_DashboardIcon", "M12 5v14M5 12h14")
+            Submit New Manuscript
+        </a>
+    </div>
+    <img class="author-welcome-art" src="~/images/author-research-banner.svg"
+         alt="Illustration of an open journal, academic documents, and connected research topics" />
+</section>
+
+<section class="author-stat-grid" aria-label="Sample account statistics">
+    <article class="author-stat-card">
+        <div><p class="author-stat-label">Total Manuscripts</p><strong class="author-stat-value">08</strong><span class="author-stat-foot">Illustrative preview</span></div>
+        <span class="author-stat-icon">@await Html.PartialAsync("_DashboardIcon", "M7 3h8l4 4v14H7zM15 3v5h5M10 12h6M10 16h6")</span>
+    </article>
+    <article class="author-stat-card">
+        <div><p class="author-stat-label">Under Review</p><strong class="author-stat-value">03</strong><span class="author-stat-foot">Illustrative preview</span></div>
+        <span class="author-stat-icon teal">@await Html.PartialAsync("_DashboardIcon", "M12 3v3m0 12v3M3 12h3m12 0h3m-2.6-6.4-2.1 2.1m-8.6 8.6-2.1 2.1m0-12.8 2.1 2.1m8.6 8.6 2.1 2.1M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z")</span>
+    </article>
+    <article class="author-stat-card">
+        <div><p class="author-stat-label">Published Articles</p><strong class="author-stat-value">02</strong><span class="author-stat-foot">Illustrative preview</span></div>
+        <span class="author-stat-icon gold">@await Html.PartialAsync("_DashboardIcon", "M6 4h12v17l-6-4-6 4z")</span>
+    </article>
+    <article class="author-stat-card">
+        <div><p class="author-stat-label">Pending Actions</p><strong class="author-stat-value">02</strong><span class="author-stat-foot">Illustrative preview</span></div>
+        <span class="author-stat-icon orange">@await Html.PartialAsync("_DashboardIcon", "M12 8v5l3 2m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")</span>
+    </article>
+</section>
+
+<div class="author-two-column">
+    <section class="author-card" aria-labelledby="activity-title">
+        <div class="author-card-header">
+            <div><h2 id="activity-title">Manuscript Activity</h2><p>Submission activity over time · sample preview</p></div>
+            <select class="author-select" aria-label="Select activity period" disabled><option>Last 12 months</option><option>Last 6 months</option></select>
+        </div>
+        <div class="author-card-body">
+            <div class="author-chart-legend"><span class="legend-key"><span class="legend-dot" style="background:#356fa5"></span>Submissions</span></div>
+            <svg class="author-line-chart" viewBox="0 0 650 215" role="img" aria-labelledby="activity-chart-title activity-chart-description">
+                <title id="activity-chart-title">Sample manuscript activity chart</title>
+                <desc id="activity-chart-description">An illustrative line chart with monthly submission counts. These are sample values, not account records.</desc>
+                <defs><linearGradient id="activityFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#356fa5" stop-opacity=".18"/><stop offset="1" stop-color="#356fa5" stop-opacity="0"/></linearGradient></defs>
+                <line class="chart-grid" x1="46" y1="20" x2="632" y2="20"/><line class="chart-grid" x1="46" y1="61" x2="632" y2="61"/><line class="chart-grid" x1="46" y1="102" x2="632" y2="102"/><line class="chart-grid" x1="46" y1="143" x2="632" y2="143"/><line class="chart-grid" x1="46" y1="184" x2="632" y2="184"/>
+                <text x="20" y="187">0</text><text x="20" y="146">2</text><text x="20" y="105">4</text><text x="20" y="64">6</text><text x="20" y="23">8</text>
+                <path class="chart-area" d="M56 143 C95 143 101 122 141 122 S190 163 226 143 S279 102 315 102 S365 122 403 81 S450 102 490 61 S541 81 578 40 S609 61 625 20 L625 184 L56 184Z"/>
+                <path class="chart-line" d="M56 143 C95 143 101 122 141 122 S190 163 226 143 S279 102 315 102 S365 122 403 81 S450 102 490 61 S541 81 578 40 S609 61 625 20"/>
+                <circle class="chart-point" cx="56" cy="143" r="4"/><circle class="chart-point" cx="141" cy="122" r="4"/><circle class="chart-point" cx="226" cy="143" r="4"/><circle class="chart-point" cx="315" cy="102" r="4"/><circle class="chart-point" cx="403" cy="81" r="4"/><circle class="chart-point" cx="490" cy="61" r="4"/><circle class="chart-point" cx="578" cy="40" r="4"/><circle class="chart-point" cx="625" cy="20" r="4"/>
+                <text x="50" y="204">Jan</text><text x="144" y="204">Mar</text><text x="238" y="204">May</text><text x="332" y="204">Jul</text><text x="426" y="204">Sep</text><text x="520" y="204">Nov</text>
+            </svg>
+        </div>
+    </section>
+
+    <section class="author-card" aria-labelledby="status-title">
+        <div class="author-card-header"><div><h2 id="status-title">Manuscript Status</h2><p>Distribution · sample preview</p></div></div>
+        <div class="author-card-body">
+            <div class="author-donut-layout">
+                <svg class="author-donut" viewBox="0 0 120 120" role="img" aria-labelledby="status-chart-title status-chart-desc">
+                    <title id="status-chart-title">Illustrative manuscript status distribution</title>
+                    <desc id="status-chart-desc">A sample distribution of submitted, review, revision, accepted, rejected, and published statuses. It does not show real account data.</desc>
+                    <circle class="donut-track" cx="60" cy="60" r="43"/>
+                    <circle class="donut-segment" cx="60" cy="60" r="43" pathLength="100" stroke="#356fa5" stroke-dasharray="18 82"/>
+                    <circle class="donut-segment" cx="60" cy="60" r="43" pathLength="100" stroke="#7756a8" stroke-dasharray="26 74" stroke-dashoffset="-19"/>
+                    <circle class="donut-segment" cx="60" cy="60" r="43" pathLength="100" stroke="#d99a35" stroke-dasharray="15 85" stroke-dashoffset="-46"/>
+                    <circle class="donut-segment" cx="60" cy="60" r="43" pathLength="100" stroke="#23845b" stroke-dasharray="14 86" stroke-dashoffset="-62"/>
+                    <circle class="donut-segment" cx="60" cy="60" r="43" pathLength="100" stroke="#c84b4b" stroke-dasharray="9 91" stroke-dashoffset="-77"/>
+                    <circle class="donut-segment" cx="60" cy="60" r="43" pathLength="100" stroke="#269a91" stroke-dasharray="18 82" stroke-dashoffset="-82"/>
+                    <text class="author-donut-center" x="60" y="59">100%</text><text class="author-donut-caption" x="60" y="70">SAMPLE</text>
+                </svg>
+                <div class="author-donut-legend">
+                    <div class="author-donut-legend-item"><span class="legend-dot" style="background:#356fa5"></span><span>Submitted</span><strong>18%</strong></div>
+                    <div class="author-donut-legend-item"><span class="legend-dot" style="background:#7756a8"></span><span>Under review</span><strong>26%</strong></div>
+                    <div class="author-donut-legend-item"><span class="legend-dot" style="background:#d99a35"></span><span>Revision</span><strong>15%</strong></div>
+                    <div class="author-donut-legend-item"><span class="legend-dot" style="background:#23845b"></span><span>Accepted</span><strong>14%</strong></div>
+                    <div class="author-donut-legend-item"><span class="legend-dot" style="background:#c84b4b"></span><span>Rejected</span><strong>9%</strong></div>
+                    <div class="author-donut-legend-item"><span class="legend-dot" style="background:#269a91"></span><span>Published</span><strong>18%</strong></div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<div class="author-two-column">
+    <section class="author-card">
+        <div class="author-card-header">
+            <div><h2>Recent Manuscripts</h2><p>Illustrative sample records only</p></div>
+            <a class="author-inline-link" asp-area="Author" asp-controller="Dashboard" asp-action="Manuscripts">View all</a>
+        </div>
+        <div class="author-card-body">
+            <div class="author-table-tools mb-3">
+                <input class="author-input" type="search" placeholder="Search sample records" aria-label="Search sample manuscripts" />
+                <select class="author-select" aria-label="Filter by status"><option>All statuses</option><option>Under review</option><option>Revision required</option></select>
+            </div>
+            <div class="author-table-wrap">
+                <table class="author-table">
+                    <thead><tr><th>Manuscript</th><th>Submitted</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+                    <tbody>
+                        <tr><td><span class="author-table-id">SAMPLE · JLHR-024</span><span class="author-table-title">Human Rights Safeguards in Automated Decision Systems</span></td><td>12 Mar 2025</td><td><span class="author-status status-review">Under Review</span></td><td>18 Apr 2025</td><td><a class="author-row-action" asp-area="Author" asp-controller="Dashboard" asp-action="Manuscripts">View</a></td></tr>
+                        <tr><td><span class="author-table-id">SAMPLE · JLHR-019</span><span class="author-table-title">Regulating Generative AI in Public Institutions</span></td><td>28 Feb 2025</td><td><span class="author-status status-revision">Revision Required</span></td><td>10 Apr 2025</td><td><a class="author-row-action" asp-area="Author" asp-controller="Dashboard" asp-action="Manuscripts">View</a></td></tr>
+                        <tr><td><span class="author-table-id">SAMPLE · JLHR-011</span><span class="author-table-title">Data Governance and the Right to Privacy</span></td><td>06 Jan 2025</td><td><span class="author-status status-accepted">Accepted</span></td><td>02 Apr 2025</td><td><a class="author-row-action" asp-area="Author" asp-controller="Dashboard" asp-action="Manuscripts">View</a></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div class="author-side-stack">
+        <section class="author-card">
+            <div class="author-card-header"><div><h2>Recent Notifications</h2><p>Sample preview notices</p></div><a class="author-inline-link" asp-area="Author" asp-controller="Dashboard" asp-action="Notifications">View all</a></div>
+            <div class="author-card-body author-notification-list">
+                <article class="author-notification"><span class="author-notification-dot unread"></span><div><p>Reviewer assignment updated for <strong>JLHR-024</strong>.</p><time>Sample notice · 2 hours ago</time></div></article>
+                <article class="author-notification"><span class="author-notification-dot unread"></span><div><p>A revision request is available for <strong>JLHR-019</strong>.</p><time>Sample notice · Yesterday</time></div></article>
+                <article class="author-notification"><span class="author-notification-dot"></span><div><p>Your profile is ready for academic information.</p><time>Sample notice · 3 days ago</time></div></article>
+            </div>
+        </section>
+        <section class="author-card">
+            <div class="author-card-header"><div><h2>Upcoming Deadlines</h2><p>Illustrative preview dates</p></div></div>
+            <div class="author-card-body">
+                <div class="author-deadline"><span class="author-deadline-marker"></span><div><h3>Revision response</h3><p>Sample deadline · 22 May 2025</p></div></div>
+                <div class="author-deadline"><span class="author-deadline-marker"></span><div><h3>Review submission</h3><p>Sample deadline · 02 Jun 2025</p></div></div>
+                <div class="author-deadline"><span class="author-deadline-marker"></span><div><h3>Editorial response</h3><p>Sample target · 14 Jun 2025</p></div></div>
+            </div>
+        </section>
+    </div>
+</div>

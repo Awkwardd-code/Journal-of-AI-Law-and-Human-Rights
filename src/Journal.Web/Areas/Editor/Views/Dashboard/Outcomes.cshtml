@@ -1,0 +1,37 @@
+@{
+    var outcome = Convert.ToString(ViewData["OutcomeType"]) ?? "Accepted";
+    var accepted = outcome == "Accepted";
+}
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Manuscript Management</p><h1>@outcome Manuscripts</h1><p>@(accepted ? "Monitor accepted manuscripts as they move toward publication." : "Review the confidential history of sample manuscripts with a final decline outcome.")</p></div>
+    @if (accepted)
+    {
+        <a class="editor-button" asp-area="Editor" asp-controller="Dashboard" asp-action="PublicationQueue">Publication Queue</a>
+    }
+</section>
+<section class="editor-stat-grid">
+    @await Html.PartialAsync("_EditorStatCard", new[] { accepted ? "Accepted Records" : "Rejected Records", accepted ? "09" : "16", "Illustrative sample", accepted ? "green" : "red", accepted ? "m5 12 4 4L19 6" : "M18 6 6 18M6 6l12 12" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { accepted ? "Awaiting Production" : "This Review Period", accepted ? "06" : "04", "Illustrative sample", "teal", "M4 4h16v16H4zM8 8h8m-8 4h8" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { accepted ? "Metadata Incomplete" : "Decision Categories", accepted ? "02" : "05", "Illustrative sample", "amber", "M8 4h11v16H5V7h3zM9 13h6" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { accepted ? "Ready for Publication" : "History Entries", accepted ? "03" : "16", "Illustrative sample", "", "M7 3h8l4 4v14H7zM15 3v5h5" })
+</section>
+<section class="editor-card">
+    <div class="editor-card-header"><div><h2>@outcome register</h2><p>All entries are fabricated editorial previews</p></div><span class="editor-preview-label">Sample records</span></div>
+    <div class="editor-card-body">
+        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search ID, title or author" aria-label="Search outcome records" data-editor-table-search /><select class="editor-select"><option>All article types</option><option>Research Article</option><option>Review Article</option><option>Case Comment</option></select></div>
+        <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Manuscript</th><th>Title</th><th>Author</th><th>@(accepted ? "Acceptance Date" : "Decision Date")</th><th>Article Type</th><th>@(accepted ? "Production Readiness" : "Decision Category")</th><th>Production / History</th><th>Action</th></tr></thead><tbody>
+            @if (accepted)
+            {
+                <tr><td><span class="editor-table-id">SAMPLE · JLHR-011</span></td><td><span class="editor-table-title">Digital Evidence and the Right to a Fair Hearing</span></td><td>Prof. Elena Ruiz</td><td>06 Dec 2026</td><td>Research Article</td><td><span class="editor-status status-pending">Metadata Incomplete</span></td><td>Metadata preparation</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ProductionDetails" asp-route-id="SAMPLE-JLHR-011">Open production</a></td></tr>
+                <tr><td><span class="editor-table-id">SAMPLE · JLHR-009</span></td><td><span class="editor-table-title">Public Sector AI and the Right to Explanation</span></td><td>Dr. A. Okafor</td><td>30 Nov 2026</td><td>Review Article</td><td><span class="editor-status status-accepted">Ready</span></td><td>Copyediting · sample</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ProductionReview">Review</a></td></tr>
+                <tr><td><span class="editor-table-id">SAMPLE · JLHR-006</span></td><td><span class="editor-table-title">Human Oversight in Automated Adjudication</span></td><td>Prof. M. Laurent</td><td>21 Nov 2026</td><td>Research Article</td><td><span class="editor-status status-accepted">Ready</span></td><td>Proof approval</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ProductionReview">Review</a></td></tr>
+            }
+            else
+            {
+                <tr><td><span class="editor-table-id">SAMPLE · JLHR-018</span></td><td><span class="editor-table-title">Automated Decisions and Due Process Rights</span></td><td>Dr. Noor El-Sayed</td><td>02 Dec 2026</td><td>Research Article</td><td>Major Revision</td><td>Round 2 · sample</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-018">View history</a></td></tr>
+                <tr><td><span class="editor-table-id">SAMPLE · JLHR-012</span></td><td><span class="editor-table-title">Algorithmic Transparency in Public Procurement</span></td><td>Daniel R. Mensah</td><td>16 Nov 2026</td><td>Case Comment</td><td>Reject</td><td>Round 1 · sample</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-012">View history</a></td></tr>
+                <tr><td><span class="editor-table-id">SAMPLE · JLHR-007</span></td><td><span class="editor-table-title">A Comparative Study of Biometric Rules</span></td><td>Prof. Leila Haddad</td><td>08 Nov 2026</td><td>Review Article</td><td>Reject</td><td>Round 2 · sample</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-007">View history</a></td></tr>
+            }
+        </tbody></table></div>
+    </div>
+</section>

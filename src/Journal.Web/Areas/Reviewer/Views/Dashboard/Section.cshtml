@@ -1,0 +1,18 @@
+@{
+    var title = Convert.ToString(ViewData["Title"]) ?? "Reviewer section";
+    var description = Convert.ToString(ViewData["Description"]) ?? "This section is prepared for future development.";
+}
+
+<section>
+    <div class="workspace-page-heading">
+        <div>
+            <p class="workspace-eyebrow">Reviewer Workspace</p>
+            <h1>@title</h1>
+            <p>@description</p>
+        </div>
+    </div>
+    <div class="workspace-empty-state">
+        <h2>Section structure is ready</h2>
+        <p>This is a UI scaffold. No manuscripts, reviews, notifications, or profile changes are available yet.</p>
+    </div>
+</section>

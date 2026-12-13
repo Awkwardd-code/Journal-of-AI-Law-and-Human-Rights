@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Create an account";
+}
+
+<section class="identity-card">
+    <p class="identity-eyebrow">Journal account</p>
+    <h1>Create an account</h1>
+    <p class="identity-intro">The registration screen is prepared for a future identity release.</p>
+
+    <form class="identity-form">
+        <div>
+            <label class="form-label" for="register-name">Full name</label>
+            <input class="form-control" id="register-name" type="text" autocomplete="name" placeholder="Your full name" />
+        </div>
+        <div>
+            <label class="form-label" for="register-email">Email address</label>
+            <input class="form-control" id="register-email" type="email" autocomplete="email" placeholder="name@example.com" />
+        </div>
+        <div>
+            <label class="form-label" for="register-affiliation">Institution or affiliation <span class="text-secondary">(optional)</span></label>
+            <input class="form-control" id="register-affiliation" type="text" autocomplete="organization" placeholder="Institution or organization" />
+        </div>
+        <div>
+            <label class="form-label" for="register-password">Password</label>
+            <input class="form-control" id="register-password" type="password" autocomplete="new-password" placeholder="Create a password" />
+        </div>
+        <div>
+            <label class="form-label" for="register-confirm-password">Confirm password</label>
+            <input class="form-control" id="register-confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter your password" />
+        </div>
+        <button class="btn" type="button" disabled>Registration coming soon</button>
+    </form>
+
+    <div class="identity-links">
+        <span>Already have an account?</span>
+        <a asp-area="Identity" asp-controller="Account" asp-action="Login">Sign in</a>
+    </div>
+</section>

@@ -1,0 +1,21 @@
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Editorial Decisions</p><h1>Decision History</h1><p>Chronological archive of illustrative editorial outcomes and review rounds.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionPending">Decision queue</a>
+</section>
+<section class="editor-card">
+    <div class="editor-card-header"><div><h2>Decision archive</h2><p>Confidential sample records · no production decisions are stored here</p></div><span class="editor-preview-label">Sample archive</span></div>
+    <div class="editor-card-body">
+        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search manuscript, author or editor" aria-label="Search decisions" data-editor-table-search /><select class="editor-select"><option>All decisions</option><option>Accepted</option><option>Minor Revision</option><option>Major Revision</option><option>Rejected</option></select><select class="editor-select"><option>All review rounds</option><option>Round 1</option><option>Round 2</option></select></div>
+        <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Manuscript</th><th>Title</th><th>Author</th><th>Decision</th><th>Decision Date</th><th>Handling Editor</th><th>Round</th><th>Action</th></tr></thead><tbody>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-018</span></td><td><span class="editor-table-title">Automated Decisions and Due Process Rights</span></td><td>Dr. Noor El-Sayed</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Major Revision")</td><td>02 Dec 2026</td><td>Dr. Editor Morgan</td><td>2</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-018">View history</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-012</span></td><td><span class="editor-table-title">Algorithmic Transparency in Public Procurement</span></td><td>Daniel R. Mensah</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Rejected")</td><td>16 Nov 2026</td><td>Prof. S. Patel</td><td>1</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-012">View history</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-009</span></td><td><span class="editor-table-title">Public Sector AI and the Right to Explanation</span></td><td>Dr. Amara Okafor</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Accepted")</td><td>30 Nov 2026</td><td>Dr. Editor Morgan</td><td>2</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-009">View history</a></td></tr>
+        </tbody></table></div>
+    </div>
+</section>
+<section class="editor-card mt-3"><div class="editor-card-header"><div><h2>Editorial History · SAMPLE JLHR-018</h2><p>Timeline sample for one decision record</p></div></div><div class="editor-card-body editor-timeline">
+    <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Submission received</h3><p>Initial files and author declarations recorded.</p><time>04 Apr 2026 · sample</time></div></article>
+    <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Initial screening complete</h3><p>Sample scope assessment passed.</p><time>16 Apr 2026 · sample</time></div></article>
+    <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Reviewers invited and reports received</h3><p>Two anonymized reports reviewed by handling editor.</p><time>19 Sep 2026 · sample</time></div></article>
+    <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Major revision decision recorded</h3><p>Decision notice prepared for the sample author.</p><time>02 Dec 2026 · sample</time></div></article>
+</div></section>

@@ -1,0 +1,17 @@
+@model string
+@{
+    var statusClass = Model switch
+    {
+        "Submitted" => "status-submitted",
+        "Initial Screening" => "status-screening",
+        "Under Review" => "status-review",
+        "Revision Required" or "Minor Revision" or "Major Revision" => "status-revision",
+        "Accepted" or "Ready" or "Completed" => "status-accepted",
+        "Rejected" => "status-rejected",
+        "Published" => "status-published",
+        "On Hold" => "status-on-hold",
+        "Overdue" => "status-overdue",
+        _ => "status-pending"
+    };
+}
+<span class="editor-status @statusClass">@Model</span>

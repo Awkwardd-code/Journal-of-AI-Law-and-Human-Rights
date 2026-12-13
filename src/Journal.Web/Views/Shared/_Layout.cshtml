@@ -1,0 +1,144 @@
+@{
+    var activeNavigation = ViewData["ActiveNavigation"] as string ?? "Home";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123d34" />
+    <title>@ViewData["Title"] - Journal of AI Law and Human Rights</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/journal-mark.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-xl container site-nav" aria-label="Main navigation">
+            <a class="navbar-brand journal-brand" href="/" aria-label="Journal of AI Law and Human Rights home">
+                <img src="~/images/journal-mark.svg" alt="" class="journal-brand-mark" />
+                <span class="journal-brand-name">Journal of AI Law <span>&amp; Human Rights</span></span>
+            </a>
+
+            <button class="navbar-toggler site-nav-toggler" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#mainNavigation" aria-controls="mainNavigation"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="navbar-collapse offcanvas offcanvas-xl offcanvas-end site-nav-drawer" tabindex="-1"
+                 id="mainNavigation" aria-labelledby="mainNavigationLabel">
+                <div class="offcanvas-header d-xl-none">
+                    <a class="journal-brand" href="/" aria-label="Journal of AI Law and Human Rights home">
+                        <img src="~/images/journal-mark.svg" alt="" class="journal-brand-mark" />
+                        <span class="journal-brand-name">Journal of AI Law <span>&amp; Human Rights</span></span>
+                    </a>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                            aria-label="Close navigation"></button>
+                </div>
+                <div class="offcanvas-body site-nav-drawer-body">
+                    <ul class="navbar-nav site-nav-links">
+                        <li class="nav-item"><a class="nav-link @(activeNavigation == "Home" ? "active" : null)" aria-current="@(activeNavigation == "Home" ? "page" : null)" href="/">Home</a></li>
+                        <li class="nav-item"><a class="nav-link @(activeNavigation == "Archive" ? "active" : null)" aria-current="@(activeNavigation == "Archive" ? "page" : null)" href="/archive">Archive</a></li>
+                        <li class="nav-item"><a class="nav-link @(activeNavigation == "Current" ? "active" : null)" aria-current="@(activeNavigation == "Current" ? "page" : null)" href="/current-issue">Current</a></li>
+                        <li class="nav-item"><a class="nav-link @(activeNavigation == "Guideline" ? "active" : null)" aria-current="@(activeNavigation == "Guideline" ? "page" : null)" href="/guidelines">Guideline</a></li>
+                        <li class="nav-item"><a class="nav-link @(activeNavigation == "Call for Papers" ? "active" : null)" aria-current="@(activeNavigation == "Call for Papers" ? "page" : null)" href="/call-for-papers">Call for Papers</a></li>
+                        <li class="nav-item"><a class="nav-link @(activeNavigation == "About" ? "active" : null)" aria-current="@(activeNavigation == "About" ? "page" : null)" href="/about">About</a></li>
+                    </ul>
+                    <div class="site-nav-actions">
+                        <a class="btn btn-submit" href="/submissions">Submit Your Manuscript</a>
+                        <a class="btn btn-reviewer" href="/reviewers/apply">Apply As Reviewer</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content" role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-main">
+            <div class="row gy-5">
+                <div class="col-12 col-md-6 col-xl-3 footer-about">
+                    <a class="footer-brand" href="/" aria-label="Journal of AI Law and Human Rights home">
+                        <img src="~/images/journal-mark.svg" alt="" class="footer-brand-mark" />
+                        <span>Journal of AI Law<br />and Human Rights</span>
+                    </a>
+                    <p class="footer-description">
+                        A scholarly journal exploring the intersection of artificial intelligence,
+                        law, human rights, and digital society.
+                    </p>
+                    <div class="footer-socials" aria-label="Journal links">
+                        <a href="/about" aria-label="About the journal">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+                        </a>
+                        <a href="/authors" aria-label="Information for authors">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                        </a>
+                        <a href="/archive" aria-label="Journal archive">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3 col-xl-2 footer-column">
+                    <h2>Quick Links</h2>
+                    <ul>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/articles">Articles</a></li>
+                        <li><a href="/authors">Authors</a></li>
+                        <li><a href="/archive">Archive</a></li>
+                        <li><a href="/about">About</a></li>
+                        <li><a asp-area="Identity" asp-controller="Account" asp-action="Login">Sign in</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-md-3 col-xl-2 footer-column">
+                    <h2>Resources</h2>
+                    <ul>
+                        <li><a href="/about">About the Journal</a></li>
+                        <li><a href="/about#policies">Policies</a></li>
+                        <li><a href="/about#ethics">Publication Ethics</a></li>
+                        <li><a href="/about#privacy">Privacy</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-2 footer-column footer-contact">
+                    <h2>Contact Us</h2>
+                    <p>Questions, feedback, or collaboration enquiries are welcome.</p>
+                </div>
+
+                <div class="col-12 col-md-6 col-xl-3 footer-column footer-newsletter">
+                    <h2>Journal Updates</h2>
+                    <p>Stay informed about new issues and journal announcements.</p>
+                    <form>
+                        <label class="visually-hidden" for="newsletter-email">Your email address</label>
+                        <input id="newsletter-email" class="form-control" type="email"
+                               placeholder="Your email address" disabled />
+                        <button class="btn btn-reviewer w-100" type="button" disabled>Coming Soon</button>
+                    </form>
+                    <small>Newsletter sign-up will be available in a future release.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                <p>&copy; @DateTime.UtcNow.Year Journal of AI Law and Human Rights. All rights reserved.</p>
+                <div class="footer-legal">
+                    <a href="/about#privacy">Privacy</a>
+                    <span aria-hidden="true">&bull;</span>
+                    <a href="/about#terms">Terms</a>
+                    <span aria-hidden="true">&bull;</span>
+                    <a href="/contact">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+</body>
+</html>

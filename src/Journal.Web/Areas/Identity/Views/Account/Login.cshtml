@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<section class="identity-card">
+    <p class="identity-eyebrow">Journal account</p>
+    <h1>Sign in</h1>
+    <p class="identity-intro">Sign-in screens are prepared for a future authentication release.</p>
+
+    <form class="identity-form">
+        <div>
+            <label class="form-label" for="login-email">Email address</label>
+            <input class="form-control" id="login-email" type="email" autocomplete="email" placeholder="name@example.com" />
+        </div>
+        <div>
+            <label class="form-label" for="login-password">Password</label>
+            <input class="form-control" id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" />
+        </div>
+        <div class="identity-form-meta">
+            <label><input type="checkbox" /> Remember me</label>
+            <a asp-area="Identity" asp-controller="Account" asp-action="ForgotPassword">Forgot password?</a>
+        </div>
+        <button class="btn" type="button" disabled>Sign in (coming soon)</button>
+    </form>
+
+    <div class="identity-links">
+        <span>New to the journal?</span>
+        <a asp-area="Identity" asp-controller="Account" asp-action="Register">Create an account</a>
+    </div>
+
+    <div class="identity-preview-links">
+        <p>Workspace previews (authentication is not connected)</p>
+        <div class="identity-links">
+            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin workspace</a>
+            <a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Index">Reviewer workspace</a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,70 @@
+@{
+    var area = Convert.ToString(ViewContext.RouteData.Values["area"]);
+    var isAdmin = string.Equals(area, "Admin", StringComparison.OrdinalIgnoreCase);
+    var workspaceName = isAdmin ? "Admin Workspace" : "Reviewer Workspace";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123d34" />
+    <title>@ViewData["Title"] - @workspaceName</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/journal-mark.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/workspace.css" />
+</head>
+<body class="workspace-body">
+    <header class="workspace-topbar">
+        <div class="container-fluid workspace-topbar-inner">
+            <a class="workspace-brand" href="/" aria-label="Return to the public journal">
+                <img src="~/images/journal-mark.svg" alt="" />
+                <span>Journal of AI Law <span>&amp; Human Rights</span></span>
+            </a>
+            <div class="workspace-topbar-actions">
+                <span class="workspace-preview-badge">UI preview</span>
+                <a href="/">Public journal <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </div>
+    </header>
+
+    <div class="workspace-shell">
+        <aside class="workspace-sidebar" aria-label="@workspaceName navigation">
+            <p class="workspace-sidebar-label">@workspaceName</p>
+            <nav>
+                <ul class="workspace-nav-list" data-workspace-sidebar-scroll="@(isAdmin ? "admin" : "reviewer")">
+                    @if (isAdmin)
+                    {
+                        <li><a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">Overview</a></li>
+                        <li><a asp-area="Admin" asp-controller="Dashboard" asp-action="Users" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Users" ? "active" : "")">Users &amp; Roles</a></li>
+                        <li><a asp-area="Admin" asp-controller="Dashboard" asp-action="EditorialBoard" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "EditorialBoard" ? "active" : "")">Editorial Board</a></li>
+                        <li><a asp-area="Admin" asp-controller="Dashboard" asp-action="Publications" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Publications" ? "active" : "")">Articles &amp; Issues</a></li>
+                        <li><a asp-area="Admin" asp-controller="Dashboard" asp-action="Content" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Content" ? "active" : "")">Website Content</a></li>
+                        <li><a asp-area="Admin" asp-controller="Dashboard" asp-action="Settings" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Settings" ? "active" : "")">Settings</a></li>
+                        <li><a asp-area="Admin" asp-controller="Dashboard" asp-action="Activity" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Activity" ? "active" : "")">Activity Log</a></li>
+                    }
+                    else
+                    {
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Index" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">Overview</a></li>
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Assignments" ? "active" : "")">Assigned Manuscripts</a></li>
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="History" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "History" ? "active" : "")">Review History</a></li>
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Profile" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Profile" ? "active" : "")">Reviewer Profile</a></li>
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Notifications" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Notifications" ? "active" : "")">Notifications</a></li>
+                    }
+                </ul>
+            </nav>
+            <div class="workspace-sidebar-bottom">
+                <p>Workspace structure preview</p>
+                <a asp-area="Identity" asp-controller="Account" asp-action="Login">Sign in</a>
+            </div>
+        </aside>
+
+        <main class="workspace-main" id="main-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/workspace-sidebar.js"></script>
+</body>
+</html>

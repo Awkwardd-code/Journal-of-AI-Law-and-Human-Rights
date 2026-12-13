@@ -1,0 +1,45 @@
+<section class="author-page-heading">
+    <div><p class="author-eyebrow">Account</p><h1>Settings</h1><p>Manage sample preferences for account, notifications, and privacy. Settings do not persist.</p></div>
+    <span class="author-preview-chip">Preview controls</span>
+</section>
+
+<section class="author-card">
+    <div class="author-card-body" data-settings-tabs>
+        <div class="author-settings-layout">
+            <nav class="author-settings-nav author-tab-list" role="tablist" aria-label="Settings sections">
+                <button type="button" class="active" role="tab" aria-selected="true" data-settings-tab="account">@await Html.PartialAsync("_DashboardIcon", "M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8") Account</button>
+                <button type="button" role="tab" aria-selected="false" data-settings-tab="notifications">@await Html.PartialAsync("_DashboardIcon", "M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9") Notifications</button>
+                <button type="button" role="tab" aria-selected="false" data-settings-tab="privacy">@await Html.PartialAsync("_DashboardIcon", "M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z") Privacy &amp; Security</button>
+                <button type="button" role="tab" aria-selected="false" data-settings-tab="preferences">@await Html.PartialAsync("_DashboardIcon", "M4 6h16M4 12h16M4 18h16") Preferences</button>
+            </nav>
+            <div class="author-settings-panels">
+                <section data-settings-panel="account">
+                    <h2>Account settings</h2><p class="author-preview-note">Sample profile settings are not connected to authentication.</p>
+                    <div class="author-settings-group"><div><h3>Email address</h3><p>author@example.org · sample value</p></div><button type="button" class="author-button author-button-secondary" disabled>Edit email</button></div>
+                    <div class="author-settings-group"><div><h3>Password</h3><p>Password management requires a configured account service.</p></div><button type="button" class="author-button author-button-secondary" disabled>Change password</button></div>
+                    <div class="author-settings-group"><div><h3>Two-factor authentication</h3><p>Additional account security options.</p></div><label class="author-toggle"><input type="checkbox" disabled /><span></span><span class="visually-hidden">Two-factor authentication preview toggle</span></label></div>
+                </section>
+                <section data-settings-panel="notifications" hidden>
+                    <h2>Notification preferences</h2><p class="author-preview-note">These sample controls do not change delivery settings.</p>
+                    <div class="author-settings-group"><div><h3>Editorial updates</h3><p>Submission status and editorial decisions</p></div><label class="author-toggle"><input type="checkbox" checked /><span></span><span class="visually-hidden">Editorial updates preview toggle</span></label></div>
+                    <div class="author-settings-group"><div><h3>Review invitations</h3><p>New invitations and upcoming review deadlines</p></div><label class="author-toggle"><input type="checkbox" checked /><span></span><span class="visually-hidden">Review invitation preview toggle</span></label></div>
+                    <div class="author-settings-group"><div><h3>Journal announcements</h3><p>New issues, calls for papers, and journal news</p></div><label class="author-toggle"><input type="checkbox" /><span></span><span class="visually-hidden">Journal announcement preview toggle</span></label></div>
+                    <div class="author-settings-group"><div><h3>Email notifications</h3><p>Receive a sample email digest of account activity</p></div><label class="author-toggle"><input type="checkbox" checked /><span></span><span class="visually-hidden">Email notification preview toggle</span></label></div>
+                </section>
+                <section data-settings-panel="privacy" hidden>
+                    <h2>Privacy &amp; security</h2><p class="author-preview-note">Privacy choices are not applied by this prototype.</p>
+                    <div class="author-settings-group"><div><h3>Reviewer profile visibility</h3><p>Illustrative setting for reviewer directory visibility</p></div><select class="author-select" aria-label="Reviewer profile visibility"><option>Editorial team only</option><option>Private</option></select></div>
+                    <div class="author-settings-group"><div><h3>Research interests visibility</h3><p>Illustrative preference for matching review invitations</p></div><label class="author-toggle"><input type="checkbox" checked /><span></span><span class="visually-hidden">Research interests visibility preview toggle</span></label></div>
+                    <div class="author-settings-group"><div><h3>Download account data</h3><p>Data export will be available when account services are implemented.</p></div><button type="button" class="author-button author-button-secondary" disabled>Request export</button></div>
+                </section>
+                <section data-settings-panel="preferences" hidden>
+                    <h2>Display preferences</h2><p class="author-preview-note">Preferences are temporary and reset when this page reloads.</p>
+                    <div class="author-settings-group"><div><h3>Language</h3><p>Choose your preferred interface language</p></div><select class="author-select" aria-label="Preferred language"><option>English</option><option>French</option><option>Spanish</option></select></div>
+                    <div class="author-settings-group"><div><h3>Date format</h3><p>Choose how dates are displayed</p></div><select class="author-select" aria-label="Date format"><option>DD MMM YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select></div>
+                    <div class="author-settings-group"><div><h3>Compact tables</h3><p>Use a more compact table density</p></div><label class="author-toggle"><input type="checkbox" /><span></span><span class="visually-hidden">Compact tables preview toggle</span></label></div>
+                </section>
+                <div class="author-wizard-actions"><span class="author-preview-note">No changes will be saved.</span><button type="button" class="author-button" disabled>Save settings · Preview only</button></div>
+            </div>
+        </div>
+    </div>
+</section>

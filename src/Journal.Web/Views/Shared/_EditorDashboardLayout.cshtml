@@ -1,0 +1,137 @@
+@{
+    var title = Convert.ToString(ViewData["Title"]) ?? "Editorial Dashboard";
+    var activeItem = Convert.ToString(ViewData["ActiveEditorItem"]);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142b4a" />
+    <title>@title - Editorial Workspace | Journal of AI Law and Human Rights</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/journal-mark.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/editor-dashboard.css" />
+</head>
+<body class="editor-dashboard">
+    <div class="editor-shell">
+        <aside class="editor-sidebar offcanvas-xl offcanvas-start" tabindex="-1" id="editorSidebar" aria-label="Editorial workspace navigation">
+            <div class="editor-brand">
+                <a href="/" class="editor-brand-link" aria-label="Journal of AI Law and Human Rights">
+                    <img src="~/images/journal-mark.svg" alt="" />
+                    <span>Journal of AI Law<span>&amp; Human Rights</span></span>
+                </a>
+                <span class="editor-workspace-label">Editorial Workspace</span>
+                <button class="btn-close editor-sidebar-close d-xl-none" type="button" data-bs-dismiss="offcanvas" aria-label="Close navigation"></button>
+            </div>
+            <nav class="editor-sidebar-nav" aria-label="Editor workspace" data-workspace-sidebar-scroll="editor">
+                <details class="editor-nav-group" open>
+                    <summary>Overview</summary>
+                    <a class="editor-nav-link @(activeItem == "Overview" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="Index">@await Html.PartialAsync("_DashboardIcon", "M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-6h6v6")<span>Dashboard</span></a>
+                    <a class="editor-nav-link @(activeItem == "Editorial Analytics" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="Analytics">@await Html.PartialAsync("_DashboardIcon", "M3 3v18h18M7 14l4-4 4 3 6-7")<span>Editorial Analytics</span></a>
+                </details>
+                <details class="editor-nav-group" open>
+                    <summary>Manuscript Management</summary>
+                    <a class="editor-nav-link @(activeItem == "All Manuscripts" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="Manuscripts">@await Html.PartialAsync("_DashboardIcon", "M7 3h8l4 4v14H7zM15 3v5h5M10 12h6M10 16h6")<span>All Manuscripts</span></a>
+                    <a class="editor-nav-link @(activeItem == "New Submissions" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="NewSubmissions">@await Html.PartialAsync("_DashboardIcon", "M12 5v14M5 12h14")<span>New Submissions</span><span class="editor-nav-count">08</span></a>
+                    <a class="editor-nav-link @(activeItem == "Initial Screening" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="InitialScreening">@await Html.PartialAsync("_DashboardIcon", "M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")<span>Initial Screening</span></a>
+                    <a class="editor-nav-link @(activeItem == "Manuscripts Under Review" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="UnderReview">@await Html.PartialAsync("_DashboardIcon", "M12 3v3m0 12v3M3 12h3m12 0h3m-9-4v4l3 2")<span>Under Review</span></a>
+                    <a class="editor-nav-link @(activeItem == "Revision Required" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="RevisionRequired">@await Html.PartialAsync("_DashboardIcon", "M4 12a8 8 0 1 0 2-5m-2-4v4h4m4 3v4l3 2")<span>Revision Required</span></a>
+                    <a class="editor-nav-link @(activeItem == "Accepted Manuscripts" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="Accepted">@await Html.PartialAsync("_DashboardIcon", "m5 12 4 4L19 6")<span>Accepted Manuscripts</span></a>
+                    <a class="editor-nav-link @(activeItem == "Rejected Manuscripts" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="Rejected">@await Html.PartialAsync("_DashboardIcon", "M18 6 6 18M6 6l12 12")<span>Rejected Manuscripts</span></a>
+                    <a class="editor-nav-link @(activeItem == "Withdrawn Manuscripts" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="Withdrawn">@await Html.PartialAsync("_DashboardIcon", "M4 7h16M4 12h16M4 17h16")<span>Withdrawn Manuscripts</span></a>
+                </details>
+                <details class="editor-nav-group" open>
+                    <summary>Review Management</summary>
+                    <a class="editor-nav-link @(activeItem == "Reviewer Assignments" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerAssignments">@await Html.PartialAsync("_DashboardIcon", "M12 5v14M5 12h14")<span>Reviewer Assignments</span></a>
+                    <a class="editor-nav-link @(activeItem == "Reviewer Database" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerDatabase">@await Html.PartialAsync("_DashboardIcon", "M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8m6-3h5m-2.5-2.5v5")<span>Reviewer Database</span></a>
+                    <a class="editor-nav-link @(activeItem == "Pending Reviews" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="PendingReviews">@await Html.PartialAsync("_DashboardIcon", "M12 8v5l3 2m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")<span>Pending Reviews</span></a>
+                    <a class="editor-nav-link @(activeItem == "Completed Reviews" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="CompletedReviews">@await Html.PartialAsync("_DashboardIcon", "m5 12 4 4L19 6")<span>Completed Reviews</span></a>
+                    <a class="editor-nav-link @(activeItem == "Overdue Reviews" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="OverdueReviews">@await Html.PartialAsync("_DashboardIcon", "M12 9v4m0 4h.01M10.3 3.9 1.8 18.5A1.7 1.7 0 0 0 3.3 21h17.4a1.7 1.7 0 0 0 1.5-2.5L13.7 3.9a2 2 0 0 0-3.4 0z")<span>Overdue Reviews</span></a>
+                </details>
+                <details class="editor-nav-group" open>
+                    <summary>Editorial Decisions</summary>
+                    <a class="editor-nav-link @(activeItem == "Decision Pending" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionPending">@await Html.PartialAsync("_DashboardIcon", "M12 8v5l3 2m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")<span>Decision Pending</span><span class="editor-nav-count">04</span></a>
+                    <a class="editor-nav-link @(activeItem == "Decision History" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionHistory">@await Html.PartialAsync("_DashboardIcon", "M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l3 2")<span>Decision History</span></a>
+                    <a class="editor-nav-link @(activeItem == "Revision Evaluation" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="RevisionEvaluation">@await Html.PartialAsync("_DashboardIcon", "M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3m-8-5 8-8m-7 0h7v7")<span>Revision Evaluation</span></a>
+                </details>
+                <details class="editor-nav-group" open>
+                    <summary>Publication Management</summary>
+                    <a class="editor-nav-link @(activeItem == "Publication Queue" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="PublicationQueue">@await Html.PartialAsync("_DashboardIcon", "M7 3h8l4 4v14H7zM15 3v5h5")<span>Publication Queue</span></a>
+                    <a class="editor-nav-link @(activeItem == "Production Review" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="ProductionReview">@await Html.PartialAsync("_DashboardIcon", "M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5")<span>Production Review</span></a>
+                    <a class="editor-nav-link @(activeItem == "Published Articles" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="PublishedArticles">@await Html.PartialAsync("_DashboardIcon", "M6 4h12v17l-6-4-6 4z")<span>Published Articles</span></a>
+                    <a class="editor-nav-link @(activeItem == "Issues & Volumes" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="IssuesAndVolumes">@await Html.PartialAsync("_DashboardIcon", "M4 5h16M4 10h16M4 15h10m-9-12v18m14-18v18")<span>Issues &amp; Volumes</span></a>
+                </details>
+                <details class="editor-nav-group" open>
+                    <summary>Communication</summary>
+                    <a class="editor-nav-link @(activeItem == "Author Messages" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="AuthorMessages">@await Html.PartialAsync("_DashboardIcon", "M4 5h16v12H9l-5 4zM8 9h8m-8 4h5")<span>Author Messages</span></a>
+                    <a class="editor-nav-link @(activeItem == "Reviewer Messages" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerMessages">@await Html.PartialAsync("_DashboardIcon", "M4 5h16v12H9l-5 4zM8 9h8m-8 4h5")<span>Reviewer Messages</span></a>
+                    <a class="editor-nav-link @(activeItem == "Editorial Announcements" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="Announcements">@await Html.PartialAsync("_DashboardIcon", "M3 11v2h4l5 4V7l-5 4zm9-2 8-4v14l-8-4m-5-1 1 5h4")<span>Announcements</span></a>
+                    <a class="editor-nav-link @(activeItem == "Notifications" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="Notifications">@await Html.PartialAsync("_DashboardIcon", "M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4")<span>Notifications</span><span class="editor-nav-count">6</span></a>
+                </details>
+                <details class="editor-nav-group" open>
+                    <summary>Reports</summary>
+                    <a class="editor-nav-link @(activeItem == "Editorial Reports" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="EditorialReports">@await Html.PartialAsync("_DashboardIcon", "M4 19V5m0 14h17M8 15l3-4 3 2 5-7")<span>Editorial Reports</span></a>
+                </details>
+                <details class="editor-nav-group" open>
+                    <summary>Account</summary>
+                    <a class="editor-nav-link @(activeItem == "My Editorial Profile" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="MyProfile">@await Html.PartialAsync("_DashboardIcon", "M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8")<span>My Editorial Profile</span></a>
+                    <a class="editor-nav-link @(activeItem == "Preferences" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="Preferences">@await Html.PartialAsync("_DashboardIcon", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0-5v2m0 14v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M3 12h2m14 0h2")<span>Preferences</span></a>
+                    <a class="editor-nav-link @(activeItem == "Help & Support" ? "active" : "")" asp-area="Editor" asp-controller="Dashboard" asp-action="Help">@await Html.PartialAsync("_DashboardIcon", "M9 9a3 3 0 1 1 5 2c-1.2.9-2 1.4-2 3m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")<span>Help &amp; Support</span></a>
+                </details>
+            </nav>
+            <div class="editor-sidebar-profile">
+                <span class="editor-avatar editor-avatar-small">EM</span>
+                <span><strong>Dr. Editor Morgan</strong><small>Handling Editor · Preview</small></span>
+                <a asp-area="Editor" asp-controller="Dashboard" asp-action="MyProfile" aria-label="Open editorial profile">@await Html.PartialAsync("_DashboardIcon", "M10 17l5-5-5-5m5 5H3m12-8h5v16h-5")</a>
+            </div>
+        </aside>
+
+        <div class="editor-main-column">
+            <header class="editor-topbar">
+                <div class="editor-topbar-leading">
+                    <button class="editor-menu-toggle d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#editorSidebar" aria-controls="editorSidebar" aria-label="Open editor navigation">
+                        @await Html.PartialAsync("_DashboardIcon", "M4 6h16M4 12h16M4 18h16")
+                    </button>
+                    <nav class="editor-breadcrumb" aria-label="Breadcrumb">
+                        <a href="/">Journal</a><span aria-hidden="true">/</span><a asp-area="Editor" asp-controller="Dashboard" asp-action="Index">Editorial Workspace</a><span aria-hidden="true">/</span><span aria-current="page">@title</span>
+                    </nav>
+                </div>
+                <div class="editor-topbar-actions">
+                    <label class="editor-global-search">
+                        @await Html.PartialAsync("_DashboardIcon", "M20 20l-4.5-4.5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0z")
+                        <span class="visually-hidden">Search current editorial records</span>
+                        <input type="search" placeholder="Search manuscripts, authors…" data-editor-global-search />
+                        <kbd>⌘ K</kbd>
+                    </label>
+                    <a class="editor-top-icon" asp-area="Editor" asp-controller="Dashboard" asp-action="Notifications" aria-label="Notifications">@await Html.PartialAsync("_DashboardIcon", "M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4")<span></span></a>
+                    <a class="editor-top-icon" asp-area="Editor" asp-controller="Dashboard" asp-action="AuthorMessages" aria-label="Messages">@await Html.PartialAsync("_DashboardIcon", "M4 5h16v12H9l-5 4zM8 9h8m-8 4h5")</a>
+                    <a class="editor-top-icon editor-help-top" asp-area="Editor" asp-controller="Dashboard" asp-action="Help" aria-label="Help and support">@await Html.PartialAsync("_DashboardIcon", "M9 9a3 3 0 1 1 5 2c-1.2.9-2 1.4-2 3m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")</a>
+                    <div class="dropdown">
+                        <button class="editor-user-menu dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="editor-avatar">EM</span><span class="editor-user-copy"><strong>Dr. Editor Morgan</strong><small>Handling Editor</small></span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end editor-user-dropdown">
+                            <li><a class="dropdown-item" asp-area="Editor" asp-controller="Dashboard" asp-action="MyProfile">Editorial profile</a></li>
+                            <li><a class="dropdown-item" asp-area="Editor" asp-controller="Dashboard" asp-action="Preferences">Preferences</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item" asp-area="" asp-controller="Home" asp-action="Index">Public journal</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+            <main class="editor-content" id="main-content">
+                <div class="editor-preview-banner" role="status">
+                    <span class="editor-preview-dot"></span>
+                    <span><strong>Editorial workspace preview</strong> — all people, manuscripts, metrics, and dates are illustrative. No actions are stored or sent.</span>
+                </div>
+                @RenderBody()
+                <footer class="editor-footer"><span>&copy; @DateTime.UtcNow.Year Journal of AI Law and Human Rights</span><span>Confidential editorial workspace · preview interface</span></footer>
+            </main>
+        </div>
+    </div>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/editor-dashboard.js"></script>
+    <script src="~/js/workspace-sidebar.js"></script>
+</body>
+</html>

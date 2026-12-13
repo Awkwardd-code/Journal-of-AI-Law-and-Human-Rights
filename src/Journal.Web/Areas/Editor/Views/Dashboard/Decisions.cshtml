@@ -1,0 +1,25 @@
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Editorial Decisions</p><h1>Decision Pending</h1><p>Manuscripts with completed sample reviews and awaiting editorial assessment.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionHistory">Decision History</a>
+</section>
+<section class="editor-stat-grid">
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Awaiting Decision", "04", "Sample manuscripts", "amber", "M12 8v5l3 2" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Review Reports", "09", "Sample reports", "teal", "M8 4h11v16H5V7h3z" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Avg. Decision Time", "26d", "Illustrative average", "", "M12 3v3m0 12v3M3 12h3m12 0h3m-9-4v4l3 2" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Additional Review", "01", "Sample request", "purple", "M12 5v14M5 12h14" })
+</section>
+<section class="editor-card">
+    <div class="editor-card-header"><div><h2>Decision queue</h2><p>Manuscript titles, recommendations, and editors are illustrative</p></div><span class="editor-preview-label">Preview data</span></div>
+    <div class="editor-card-body">
+        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search title, ID or editor" aria-label="Search decision queue" data-editor-table-search /><select class="editor-select"><option>All recommendation states</option><option>Convergent recommendations</option><option>Mixed recommendations</option><option>Additional review</option></select></div>
+        <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Manuscript</th><th>Reviews</th><th>Completion</th><th>Reviewer Recommendations</th><th>Handling Editor</th><th>Decision State</th><th></th></tr></thead><tbody>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-021</span><span class="editor-table-title">Data Governance and the Right to Privacy</span></td><td>2 of 2</td><td><span class="editor-progress-label">Complete <span class="editor-progress"><span style="width:100%"></span></span></span></td><td>Minor revision · Major revision</td><td>Dr. Editor Morgan</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Decision Pending")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-021">Assess decision</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-022</span><span class="editor-table-title">Digital Identity and Equal Access to Public Services</span></td><td>2 of 2</td><td><span class="editor-progress-label">Complete <span class="editor-progress"><span style="width:100%"></span></span></span></td><td>Minor revision · Minor revision</td><td>Dr. Editor Morgan</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Decision Pending")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-022">Assess decision</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-020</span><span class="editor-table-title">Rights Impact Assessment in AI Procurement</span></td><td>3 of 3</td><td><span class="editor-progress-label">Complete <span class="editor-progress"><span style="width:100%"></span></span></span></td><td>Additional review recommended</td><td>Prof. S. Patel</td><td>@await Html.PartialAsync("_EditorStatusBadge", "On Hold")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-020">Open record</a></td></tr>
+        </tbody></table></div>
+    </div>
+</section>
+<div class="editor-grid-equal mt-3">
+    <section class="editor-card"><div class="editor-card-header"><div><h2>Editorial assessment checklist</h2><p>Decision preparation · sample workflow</p></div></div><div class="editor-card-body"><ul class="editor-check-list"><li>Review all reports and recommendation rationales.</li><li>Check reviewer anonymity before communicating a decision.</li><li>Consider the manuscript's contribution and scope.</li><li>Separate confidential editorial notes from author-facing comments.</li></ul></div></section>
+    <section class="editor-card"><div class="editor-card-header"><div><h2>Decision options</h2><p>Available choices in a future connected system</p></div></div><div class="editor-card-body"><div class="editor-chip-row"><span class="editor-status status-accepted">Accept</span><span class="editor-status status-revision">Minor Revision</span><span class="editor-status status-revision">Major Revision</span><span class="editor-status status-rejected">Reject</span><span class="editor-status status-pending">Request Additional Review</span></div><a class="editor-button mt-3" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-021">Open sample decision record</a></div></section>
+</div>

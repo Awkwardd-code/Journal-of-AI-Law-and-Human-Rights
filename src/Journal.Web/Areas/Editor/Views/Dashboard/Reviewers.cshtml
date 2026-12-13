@@ -1,0 +1,22 @@
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Review Management</p><h1>Reviewer Database</h1><p>Browse fictional academic reviewer profiles and sample expertise and workload.</p></div>
+    <span class="editor-preview-label">Sample profiles only</span>
+</section>
+<section class="editor-stat-grid">
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Reviewer Profiles", "86", "Sample directory", "", "M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m6-10a4 4 0 1 0 0-8" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Available", "42", "Sample profiles", "teal", "m5 12 4 4L19 6" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Limited Capacity", "18", "Sample profiles", "amber", "M12 8v5l3 2" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Active Assignments", "54", "Sample count", "purple", "M7 3h8l4 4v14H7zM15 3v5h5" })
+</section>
+<section class="editor-card">
+    <div class="editor-card-header"><div><h2>Reviewer directory</h2><p>All personal and professional details below are fictional</p></div><a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerAssignments">Reviewer assignments</a></div>
+    <div class="editor-card-body">
+        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search name, institution, expertise or ORCID" aria-label="Search reviewer directory" data-editor-table-search /><select class="editor-select"><option>All research areas</option><option>AI Governance</option><option>Human Rights</option><option>Data Protection</option><option>Cybersecurity</option></select><select class="editor-select"><option>All institutions</option><option>Example University</option><option>Example Institute</option></select><select class="editor-select"><option>All countries</option><option>Example region</option></select><select class="editor-select"><option>All availability</option><option>Available</option><option>Limited capacity</option></select></div>
+        <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Reviewer</th><th>Institution / Department</th><th>Country</th><th>Expertise</th><th>ORCID</th><th>Reviews</th><th>Workload</th><th>Availability</th><th></th></tr></thead><tbody>
+            <tr><td><span class="editor-reviewer-head"><span class="editor-avatar">RK</span><span><strong>Dr. R. Kim</strong><small class="editor-table-subtitle">Sample profile</small></span></span></td><td>Example University<br /><span class="editor-table-subtitle">Law &amp; Technology</span></td><td>Sample region</td><td>AI governance · Equality</td><td>0000-0000-0000-0042</td><td>18</td><td>4 active</td><td><span class="editor-status status-accepted">Available</span></td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerDetails" asp-route-id="REV-042">Profile</a></td></tr>
+            <tr><td><span class="editor-reviewer-head"><span class="editor-avatar">ML</span><span><strong>Prof. M. Laurent</strong><small class="editor-table-subtitle">Sample profile</small></span></span></td><td>Example Institute<br /><span class="editor-table-subtitle">Human Rights Centre</span></td><td>Sample region</td><td>Human rights · Due process</td><td>0000-0000-0000-0018</td><td>26</td><td>2 active</td><td><span class="editor-status status-accepted">Available</span></td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerDetails" asp-route-id="REV-018">Profile</a></td></tr>
+            <tr><td><span class="editor-reviewer-head"><span class="editor-avatar">AS</span><span><strong>Dr. A. Shah</strong><small class="editor-table-subtitle">Sample profile</small></span></span></td><td>Example Research Centre<br /><span class="editor-table-subtitle">Digital Policy Unit</span></td><td>Sample region</td><td>Privacy · Surveillance</td><td>0000-0000-0000-0071</td><td>11</td><td>6 active</td><td><span class="editor-status status-revision">Limited capacity</span></td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerDetails" asp-route-id="REV-071">Profile</a></td></tr>
+        </tbody></table></div>
+        <div class="editor-table-footer"><span>Showing 3 of 86 illustrative reviewer profiles</span><div class="editor-pagination"><button disabled>1</button><button disabled>2</button><button disabled>3</button></div></div>
+    </div>
+</section>

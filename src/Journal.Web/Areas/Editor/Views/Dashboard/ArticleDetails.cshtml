@@ -1,0 +1,25 @@
+@{
+    var articleId = Convert.ToString(ViewData["RecordId"]) ?? "SAMPLE-JLHR-008";
+}
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Published Articles · @articleId</p><h1>Article Management</h1><p>Sample scholarly record in a journal-style presentation. Metadata is not live.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="PublishedArticles">&larr; Articles</a>
+</section>
+<article class="editor-card">
+    <div class="editor-card-body">
+        <span class="editor-table-id">JOURNAL OF AI LAW AND HUMAN RIGHTS · VOL. 4 · ISSUE 1 · SAMPLE</span>
+        <h2 class="editor-record-title">Transparency Standards for High-Impact Artificial Intelligence</h2>
+        <p class="editor-record-meta"><span>Dr. Noor El-Sayed · Example University</span><span>Research Article</span><span>Published 04 Dec 2026 · sample date</span></p>
+        <div class="editor-keywords"><span class="editor-keyword">AI Governance</span><span class="editor-keyword">Transparency</span><span class="editor-keyword">Human Rights</span><span class="editor-keyword">Public Accountability</span></div>
+        <hr class="my-3" />
+        <h3 class="editor-section-title">Abstract</h3>
+        <p class="editor-abstract">This fictional article examines transparency obligations for high-impact artificial intelligence systems. It develops a comparative framework for public disclosure, individual explanation, and independent oversight, with particular attention to administrative decision-making and the protection of fundamental rights.</p>
+        <div class="editor-grid-equal mt-3">
+            <section class="editor-info-panel"><h3>Article information</h3><dl class="editor-definition-list"><div><dt>Article ID</dt><dd>@articleId</dd></div><div><dt>Article type</dt><dd>Research Article</dd></div><div><dt>Volume / Issue</dt><dd>Volume 4 · Issue 1</dd></div><div><dt>Pages</dt><dd>1–24 · sample pagination</dd></div><div><dt>DOI</dt><dd>10.0000/jlhr.sample.008</dd></div><div><dt>License</dt><dd>Example open-access license · preview</dd></div></dl></section>
+            <section class="editor-info-panel"><h3>Authors &amp; affiliations</h3><p>Dr. Noor El-Sayed<br />Example University · Department of Law and Technology</p><p class="mt-2">ORCID 0000-0000-0000-0088 · sample identifier</p><h3 class="mt-3">Citation preview</h3><p>El-Sayed, N. (2026). Transparency Standards for High-Impact Artificial Intelligence. <em>Journal of AI Law and Human Rights</em>, 4(1), 1–24. https://doi.org/10.0000/jlhr.sample.008</p></section>
+        </div>
+        <h3 class="editor-section-title mt-3">PDF Preview</h3>
+        <div class="editor-document-preview"><div class="editor-document-page"><span class="editor-table-id">JLHR · SAMPLE ARTICLE</span><h3>Transparency Standards for High-Impact Artificial Intelligence</h3><p>Noor El-Sayed · Example University</p><p><strong>Abstract.</strong> A sample typographic preview of a published journal article.</p><div class="editor-document-lines"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></div>
+        <div class="editor-form-actions"><button type="button" class="editor-button editor-button-secondary" disabled>Edit Metadata · Preview</button><button type="button" class="editor-button" disabled>Update Publication · Preview</button></div>
+    </div>
+</article>

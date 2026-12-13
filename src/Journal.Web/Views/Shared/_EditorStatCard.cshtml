@@ -1,0 +1,9 @@
+@model string[]
+<article class="editor-stat-card">
+    <div class="editor-stat-copy">
+        <p class="editor-stat-label">@Model[0]</p>
+        <strong class="editor-stat-value">@Model[1]</strong>
+        <span class="editor-stat-foot">@Model[2]</span>
+    </div>
+    <span class="editor-stat-icon @Model[3]">@await Html.PartialAsync("_DashboardIcon", Model[4])</span>
+</article>

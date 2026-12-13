@@ -1,0 +1,38 @@
+<section class="author-page-heading">
+    <div><p class="author-eyebrow">My Research</p><h1>My Manuscripts</h1><p>View and manage your research submissions. Sample records below are for design preview only.</p></div>
+    <a class="author-button" asp-area="Author" asp-controller="Dashboard" asp-action="SubmitManuscript">@await Html.PartialAsync("_DashboardIcon", "M12 5v14M5 12h14") Submit Manuscript</a>
+</section>
+
+<section class="author-stat-grid">
+    <article class="author-stat-card"><div><p class="author-stat-label">Total Submissions</p><strong class="author-stat-value">08</strong><span class="author-stat-foot">Sample preview</span></div><span class="author-stat-icon">@await Html.PartialAsync("_DashboardIcon", "M7 3h8l4 4v14H7zM15 3v5h5")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Under Review</p><strong class="author-stat-value">03</strong><span class="author-stat-foot">Sample preview</span></div><span class="author-stat-icon teal">@await Html.PartialAsync("_DashboardIcon", "M12 3v3m0 12v3M3 12h3m12 0h3m-9-4v4l3 2")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Revision Requested</p><strong class="author-stat-value">01</strong><span class="author-stat-foot">Sample preview</span></div><span class="author-stat-icon orange">@await Html.PartialAsync("_DashboardIcon", "M4 12a8 8 0 1 0 2-5m-2-4v4h4m4 1v4l3 2")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Published</p><strong class="author-stat-value">02</strong><span class="author-stat-foot">Sample preview</span></div><span class="author-stat-icon gold">@await Html.PartialAsync("_DashboardIcon", "M6 4h12v17l-6-4-6 4z")</span></article>
+</section>
+
+<section class="author-card">
+    <div class="author-card-header">
+        <div><h2>Submission records</h2><p>All entries shown are illustrative samples.</p></div>
+        <span class="author-preview-chip">Preview data</span>
+    </div>
+    <div class="author-card-body">
+        <div class="author-filter-row">
+            <input class="author-input" type="search" placeholder="Search by title or manuscript ID" aria-label="Search manuscripts" />
+            <select class="author-select" aria-label="Filter status"><option>All statuses</option><option>Submitted</option><option>Under Review</option><option>Revision Required</option><option>Accepted</option><option>Rejected</option><option>Published</option></select>
+            <select class="author-select" aria-label="Filter article type"><option>All article types</option><option>Research Article</option><option>Review Article</option><option>Case Comment</option></select>
+            <select class="author-select" aria-label="Sort manuscripts"><option>Recently updated</option><option>Oldest first</option><option>Title A–Z</option></select>
+        </div>
+        <div class="author-table-wrap">
+            <table class="author-table">
+                <thead><tr><th>Manuscript</th><th>Submission Date</th><th>Article Type</th><th>Status</th><th>Last Updated</th><th>Action</th></tr></thead>
+                <tbody>
+                    <tr><td><span class="author-table-id">SAMPLE · JLHR-024</span><span class="author-table-title">Human Rights Safeguards in Automated Decision Systems</span><span class="author-preview-note">Sample abstract: explores rights-based oversight mechanisms.</span></td><td>12 Mar 2025</td><td>Research Article</td><td><span class="author-status status-review">Under Review</span></td><td>18 Apr 2025</td><td><span class="author-preview-note">Sample preview</span></td></tr>
+                    <tr><td><span class="author-table-id">SAMPLE · JLHR-019</span><span class="author-table-title">Regulating Generative AI in Public Institutions</span><span class="author-preview-note">Sample abstract: examines governance models for public sector use.</span></td><td>28 Feb 2025</td><td>Research Article</td><td><span class="author-status status-revision">Revision Required</span></td><td>10 Apr 2025</td><td><span class="author-preview-note">Sample preview</span></td></tr>
+                    <tr><td><span class="author-table-id">SAMPLE · JLHR-011</span><span class="author-table-title">Data Governance and the Right to Privacy</span><span class="author-preview-note">Sample abstract: surveys privacy safeguards in data governance.</span></td><td>06 Jan 2025</td><td>Review Article</td><td><span class="author-status status-accepted">Accepted</span></td><td>02 Apr 2025</td><td><span class="author-preview-note">Sample preview</span></td></tr>
+                    <tr><td><span class="author-table-id">SAMPLE · JLHR-008</span><span class="author-table-title">Digital Evidence and Procedural Fairness</span><span class="author-preview-note">Sample abstract: considers evidentiary review in digital systems.</span></td><td>14 Nov 2024</td><td>Case Comment</td><td><span class="author-status status-published">Published</span></td><td>20 Mar 2025</td><td><span class="author-preview-note">Sample preview</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="author-table-footer"><span>Showing 1–4 of 8 illustrative sample records</span><div class="author-pagination" aria-label="Pagination preview"><button type="button" aria-label="Previous page" disabled>&lsaquo;</button><button type="button" class="active" aria-current="page" disabled>1</button><button type="button" disabled>2</button><button type="button" aria-label="Next page" disabled>&rsaquo;</button></div></div>
+    </div>
+</section>

@@ -1,0 +1,44 @@
+@{
+    var audience = Convert.ToString(ViewData["MessageAudience"]) ?? "Authors";
+    var authorMode = audience == "Authors";
+}
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Communication</p><h1>@(authorMode ? "Author Messages" : "Reviewer Messages")</h1><p>@(authorMode ? "Confidential editorial correspondence with sample authors." : "A dedicated sample workspace for reviewer invitations and review communications.") No messages can be sent.</p></div>
+    <div class="editor-heading-actions">
+        <a class="editor-button @(authorMode ? "" : "editor-button-secondary")" asp-area="Editor" asp-controller="Dashboard" asp-action="AuthorMessages">Authors</a>
+        <a class="editor-button @(!authorMode ? "" : "editor-button-secondary")" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerMessages">Reviewers</a>
+    </div>
+</section>
+<section class="editor-card editor-message-layout">
+    <aside class="editor-conversation-sidebar">
+        <div class="d-flex justify-content-between align-items-center mb-2"><h2 class="editor-section-title mb-0">Inbox</h2><span class="editor-preview-label">3 samples</span></div>
+        <input type="search" class="editor-input w-100" placeholder="Search conversations" aria-label="Search conversations" data-editor-message-search />
+        <div class="editor-filter-row mt-2"><select class="editor-select" aria-label="Conversation category" data-editor-message-category><option value="all">All Categories</option><option value="queries">Manuscript Queries</option><option value="revision">Revision Communication</option><option value="decisions">Editorial Decisions</option><option value="general">General Communication</option></select></div>
+        <div class="editor-conversation-list">
+            @if (authorMode)
+            {
+                <button class="editor-conversation active" type="button" data-editor-message-item data-message-category="revision" data-message-name="Dr. Amara Okafor" data-message-record="JLHR-024" data-message-role="Author" data-message-preview="Thank you for the update on our sample manuscript. We have reviewed the status and will follow the journal's guidance."><span class="editor-avatar editor-avatar-small">AO</span><span class="editor-conversation-copy"><strong>Dr. Amara Okafor</strong><span>Sample JLHR-024 · Thanks for the update…</span></span><time>10:14</time></button>
+                <button class="editor-conversation" type="button" data-editor-message-item data-message-category="queries" data-message-name="Prof. Leila Haddad" data-message-record="JLHR-021" data-message-role="Author" data-message-preview="The sample author asks for clarification about the revision timeline."><span class="editor-avatar editor-avatar-small">LM</span><span class="editor-conversation-copy"><strong>Prof. Leila Haddad</strong><span>Sample JLHR-021 · Revision question…</span></span><time>Yesterday</time></button>
+                <button class="editor-conversation" type="button" data-editor-message-item data-message-category="decisions" data-message-name="Daniel R. Mensah" data-message-record="JLHR-019" data-message-role="Author" data-message-preview="The sample author has a question about the editorial decision notice."><span class="editor-avatar editor-avatar-small">DR</span><span class="editor-conversation-copy"><strong>Daniel R. Mensah</strong><span>Sample JLHR-019 · Response letter…</span></span><time>12 Dec</time></button>
+            }
+            else
+            {
+                <button class="editor-conversation active" type="button" data-editor-message-item data-message-category="general" data-message-name="Dr. R. Kim" data-message-record="JLHR-024" data-message-role="Reviewer" data-message-preview="The sample reviewer confirms that the report has been submitted for editorial consideration."><span class="editor-avatar editor-avatar-small">RK</span><span class="editor-conversation-copy"><strong>Dr. R. Kim</strong><span>Sample JLHR-024 · Report submitted…</span></span><time>14 Dec</time></button>
+                <button class="editor-conversation" type="button" data-editor-message-item data-message-category="queries" data-message-name="Prof. M. Laurent" data-message-record="JLHR-022" data-message-role="Reviewer" data-message-preview="The sample reviewer asks to confirm the review deadline."><span class="editor-avatar editor-avatar-small">ML</span><span class="editor-conversation-copy"><strong>Prof. M. Laurent</strong><span>Sample JLHR-022 · Deadline query…</span></span><time>11 Dec</time></button>
+                <button class="editor-conversation" type="button" data-editor-message-item data-message-category="general" data-message-name="Dr. A. Shah" data-message-record="JLHR-017" data-message-role="Reviewer" data-message-preview="The sample reviewer has shared an update about availability."><span class="editor-avatar editor-avatar-small">AS</span><span class="editor-conversation-copy"><strong>Dr. A. Shah</strong><span>Sample JLHR-017 · Availability…</span></span><time>09 Dec</time></button>
+            }
+        </div>
+    </aside>
+    <section class="editor-message-content">
+        <header class="editor-message-header"><span class="editor-avatar">@(authorMode ? "AO" : "RK")</span><div><h2 data-editor-message-name>@(authorMode ? "Dr. Amara Okafor" : "Dr. R. Kim")</h2><p data-editor-message-record>Sample conversation · JLHR-024 · @(authorMode ? "Author" : "Reviewer")</p></div><span class="editor-preview-label ms-auto">@(authorMode ? "Revision Communication" : "Reviewer Communication")</span></header>
+        <div class="editor-message-thread" data-editor-message-thread>
+            <p class="editor-chat-date">14 December 2026 · sample timeline</p>
+            <article class="editor-message-bubble"><p>Dear Editor,</p><p>Thank you for the update on our sample manuscript. We have reviewed the status and will follow the journal's guidance.</p><time>09:42 · sample</time></article>
+            <article class="editor-message-bubble sent"><p>Thank you for your message. This is a sample response shown to illustrate a professional editorial conversation.</p><time>10:14 · sample</time></article>
+            <article class="editor-message-bubble"><p>Please let us know if any additional information is needed for the sample record.</p><time>10:27 · sample</time></article>
+            <div class="editor-file-card align-self-start"><span class="editor-file-icon">PDF</span><span><strong>sample-response-letter.pdf</strong><small>Attachment preview · fictional</small></span></div>
+        </div>
+        <div class="editor-message-composer"><label class="visually-hidden" for="editor-message">Compose message</label><textarea id="editor-message" class="editor-textarea" placeholder="Messaging is disabled in this preview" disabled></textarea><button type="button" class="editor-button" disabled>Send · Preview</button></div>
+    </section>
+</section>
+<p class="editor-form-help mt-2">Messages, attachments, identities, and manuscript references above are fictional samples. Author and reviewer conversations are kept in separate workspaces.</p>

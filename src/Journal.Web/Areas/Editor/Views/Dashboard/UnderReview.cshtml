@@ -1,0 +1,27 @@
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Review Management</p><h1>Manuscripts Under Review</h1><p>Monitor peer-review progress, deadlines, invitations, and reviewer workload.</p></div>
+    <a class="editor-button" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerAssignments">@await Html.PartialAsync("_DashboardIcon", "M12 5v14M5 12h14") Manage Assignments</a>
+</section>
+<section class="editor-stat-grid">
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Active Reviews", "24", "Sample assignments", "purple", "M12 3v3m0 12v3M3 12h3m12 0h3" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Invitations Sent", "18", "Sample count", "", "M12 5v14M5 12h14" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Accepted", "15", "Sample count", "teal", "m5 12 4 4L19 6" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Reviews Submitted", "31", "Sample count", "green", "M8 4h11v16H5V7h3zM9 13h6m-6 3h6" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Overdue Reviews", "03", "Sample count", "red", "M12 9v4m0 4h.01M10.3 3.9 1.8 18.5" })
+</section>
+<section class="editor-card">
+    <div class="editor-card-header"><div><h2>Peer-review monitoring</h2><p>Reviewer progress and deadlines are fictional preview data</p></div></div>
+    <div class="editor-card-body">
+        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search manuscripts or reviewer" aria-label="Search peer-review records" data-editor-table-search /><select class="editor-select"><option>All statuses</option><option>Under Review</option><option>Overdue</option></select></div>
+        <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Manuscript</th><th>Assigned Reviewers</th><th>Assigned</th><th>Review Deadline</th><th>Review Progress</th><th>Status</th><th>Action</th></tr></thead><tbody>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-024</span><span class="editor-table-title">Human Rights Safeguards in Automated Decision Systems</span></td><td>3 reviewers<br /><span class="editor-table-subtitle">1 complete · 1 active · 1 invited</span></td><td>18 Nov 2026</td><td>20 Dec 2026</td><td><span class="editor-progress-label">1 of 3 <span class="editor-progress"><span style="width:34%"></span></span></span></td><td>@await Html.PartialAsync("_EditorStatusBadge", "Under Review")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-024">View status</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-022</span><span class="editor-table-title">Digital Identity and Equal Access to Public Services</span></td><td>2 reviewers<br /><span class="editor-table-subtitle">2 reports complete</span></td><td>02 Nov 2026</td><td>02 Dec 2026</td><td><span class="editor-progress-label">2 of 2 <span class="editor-progress"><span style="width:100%"></span></span></span></td><td>@await Html.PartialAsync("_EditorStatusBadge", "Decision Pending")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="SAMPLE-JLHR-022">Review reports</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-017</span><span class="editor-table-title">Facial Recognition and Rights in Public Space</span></td><td>2 reviewers<br /><span class="editor-table-subtitle">1 report overdue</span></td><td>11 Oct 2026</td><td>24 Nov 2026</td><td><span class="editor-progress-label">1 of 2 <span class="editor-progress"><span style="width:50%;background:#d99a35"></span></span></span></td><td>@await Html.PartialAsync("_EditorStatusBadge", "Overdue")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerAssignments">Manage</a></td></tr>
+        </tbody></table></div>
+    </div>
+</section>
+<section class="editor-card mt-3"><div class="editor-card-header"><div><h2>Assignment progress · Sample JLHR-024</h2><p>Reviewer identities and assignment details are fictitious</p></div><span class="editor-preview-label">3 reviewer slots</span></div><div class="editor-card-body"><div class="editor-reviewer-grid">
+    <article class="editor-reviewer-card"><div class="editor-reviewer-head"><span class="editor-avatar">RK</span><div><h3>Dr. R. Kim</h3><p>Example University · AI &amp; equality</p></div></div><div class="editor-keywords"><span class="editor-keyword">Completed</span></div><p class="editor-form-help">Invited 18 Nov · Accepted 20 Nov · Submitted 14 Dec · sample dates</p></article>
+    <article class="editor-reviewer-card"><div class="editor-reviewer-head"><span class="editor-avatar">ML</span><div><h3>Prof. M. Laurent</h3><p>Example Institute · Human rights law</p></div></div><div class="editor-keywords"><span class="editor-keyword">In progress</span></div><p class="editor-form-help">Invited 18 Nov · Accepted 21 Nov · Due 20 Dec · sample dates</p></article>
+    <article class="editor-reviewer-card"><div class="editor-reviewer-head"><span class="editor-avatar">AS</span><div><h3>Dr. A. Shah</h3><p>Example Research Centre · Governance</p></div></div><div class="editor-keywords"><span class="editor-keyword">Awaiting response</span></div><p class="editor-form-help">Invitation sent 22 Nov · response due 29 Nov · sample dates</p></article>
+</div></div></section>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-labelledby="title desc">
+  <title id="title">Research and digital law illustration</title>
+  <desc id="desc">A calm abstract composition of an open journal, document pages, and connected research nodes.</desc>
+  <rect width="720" height="300" rx="18" fill="#eaf0f6"/>
+  <circle cx="602" cy="50" r="118" fill="#dce8f1"/>
+  <circle cx="80" cy="282" r="134" fill="#dcebe8"/>
+  <path d="M398 54h166v191H398z" fill="#fff" stroke="#c7d4e0" stroke-width="2"/>
+  <path d="M428 89h106M428 109h119M428 129h86M428 158h119M428 178h95M428 198h114" stroke="#9eb0c0" stroke-linecap="round" stroke-width="5"/>
+  <path d="M119 126c47-21 94-18 139 8v105c-44-26-92-29-139-8V126Zm139 8c45-26 92-29 139-8v105c-47-21-95-18-139 8V134Z" fill="#fff" stroke="#214e78" stroke-linejoin="round" stroke-width="3"/>
+  <path d="M145 158c30-10 57-7 83 7m-83 16c30-10 57-7 83 7m-83 15c30-10 57-7 83 7m57-45c28-14 55-17 84-7m-84 30c28-14 55-17 84-7m-84 30c28-14 55-17 84-7" fill="none" stroke="#7f9db5" stroke-linecap="round" stroke-width="4"/>
+  <path d="M258 134v105" stroke="#214e78" stroke-width="3"/>
+  <g fill="#269a91" stroke="#fff" stroke-width="4">
+    <circle cx="600" cy="218" r="12"/><circle cx="646" cy="174" r="10"/><circle cx="588" cy="143" r="9"/>
+  </g>
+  <path d="m600 218 46-44-58-31m12 75-12-75" fill="none" stroke="#5aa9a2" stroke-dasharray="4 7" stroke-linecap="round" stroke-width="3"/>
+  <circle cx="602" cy="50" r="7" fill="#c6a15b"/>
+  <circle cx="549" cy="91" r="5" fill="#c6a15b"/>
+</svg>

@@ -1,0 +1,31 @@
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Manuscript Management</p><h1>Revision Required</h1><p>Track author revisions, deadlines, and assessment history across sample records.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="RevisionEvaluation">Open Revision Evaluation</a>
+</section>
+<section class="editor-stat-grid">
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Minor Revision", "05", "Sample records", "amber", "M4 12a8 8 0 1 0 0-5m0-4v4h4" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Major Revision", "07", "Sample records", "purple", "M4 12a8 8 0 1 0 0-5m0-4v4h4" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Revision Overdue", "02", "Sample records", "red", "M12 9v4m0 4h.01" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Resubmitted", "04", "Sample records", "teal", "M12 5v14M5 12h14" })
+</section>
+<div class="editor-grid-2">
+    <section class="editor-card"><div class="editor-card-header"><div><h2>Revision queue</h2><p>All deadlines and author responses are sample preview data</p></div></div><div class="editor-card-body">
+        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search revision records" aria-label="Search revisions" data-editor-table-search /><select class="editor-select"><option>All statuses</option><option>Minor Revision</option><option>Major Revision</option><option>Overdue</option><option>Resubmitted</option></select></div>
+        <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Manuscript</th><th>Author</th><th>Revision Type</th><th>Decision Date</th><th>Deadline</th><th>Status</th><th>Action</th></tr></thead><tbody>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-019</span><span class="editor-table-title">Biometric Systems and Equality Before the Law</span></td><td>Daniel R. Mensah</td><td>Major Revision</td><td>18 Oct 2026</td><td>18 Dec 2026</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Resubmitted")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="RevisionEvaluation">Evaluate</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-015</span><span class="editor-table-title">Automated Hiring and Equality Duties</span></td><td>Prof. Elena Ruiz</td><td>Minor Revision</td><td>20 Oct 2026</td><td>20 Dec 2026</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Revision Required")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-015">View</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-010</span><span class="editor-table-title">AI Procurement and Public Accountability</span></td><td>Dr. Noor El-Sayed</td><td>Major Revision</td><td>12 Sep 2026</td><td>12 Nov 2026</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Overdue")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="RevisionEvaluation">Review history</a></td></tr>
+        </tbody></table></div>
+    </div></section>
+    <section class="editor-card"><div class="editor-card-header"><div><h2>Revision History</h2><p>Sample editorial timeline · JLHR-019</p></div></div><div class="editor-card-body editor-timeline">
+        <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Initial submission received</h3><p>Sample manuscript registered for initial screening.</p><time>14 Jun 2026 · sample</time></div></article>
+        <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>First review round completed</h3><p>Two sample reviewer reports received.</p><time>22 Aug 2026 · sample</time></div></article>
+        <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Major revision decision recorded</h3><p>Author response requested with sample deadline.</p><time>18 Oct 2026 · sample</time></div></article>
+        <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Revised manuscript received</h3><p>Response letter and revised file listed in sample record.</p><time>14 Dec 2026 · sample</time></div></article>
+        <a class="editor-row-link mt-2" asp-area="Editor" asp-controller="Dashboard" asp-action="RevisionEvaluation">Open comparison workspace →</a>
+    </div></section>
+</div>
+<section class="editor-card mb-3"><div class="editor-card-header"><div><h2>Revision comparison preview · JLHR-019</h2><p>Illustrative text differences only</p></div><span class="editor-preview-label">Previous vs revised</span></div><div class="editor-card-body"><div class="editor-comparison">
+    <article class="editor-comparison-column previous"><header>Previous manuscript <span class="editor-preview-label">V1 · sample</span></header><div class="editor-comparison-body">The policy should offer <span class="editor-diff-removed">an effective oversight mechanism</span> for decisions made using automated scoring.</div></article>
+    <article class="editor-comparison-column revised"><header>Revised manuscript <span class="editor-preview-label">V2 · sample</span></header><div class="editor-comparison-body">The policy should offer <span class="editor-diff-added">independent, accessible oversight and a reasoned human review</span> for decisions made using automated scoring.</div></article>
+</div><p class="editor-form-help mt-2">Files, reviewer comments, and response letter are illustrative previews and cannot be downloaded.</p></div></section>

@@ -1,0 +1,29 @@
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Publication Management</p><h1>Publication Queue</h1><p>Manage accepted sample manuscripts as they move toward publication.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="ProductionReview">Production Review</a>
+</section>
+<section class="editor-stat-grid">
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Awaiting Production", "06", "Sample records", "", "M7 3h8l4 4v14H7zM15 3v5h5" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Metadata Incomplete", "02", "Sample records", "amber", "M8 4h11v16H5V7h3z" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Production Review", "03", "Sample records", "purple", "M4 4h16v16H4zM8 8h8m-8 4h8" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Ready for Publication", "01", "Sample record", "green", "m5 12 4 4L19 6" })
+</section>
+<section class="editor-card">
+    <div class="editor-card-header"><div><h2>Production queue</h2><p>All article metadata, production states, and dates are examples</p></div><span class="editor-preview-label">Preview data</span></div>
+    <div class="editor-card-body">
+        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search title, author or ID" aria-label="Search publication queue" data-editor-table-search /><select class="editor-select"><option>All metadata states</option><option>Incomplete</option><option>Ready</option></select><select class="editor-select"><option>All production stages</option><option>Metadata Preparation</option><option>Copyediting</option><option>Proofreading</option><option>Ready for Publication</option></select></div>
+        <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Manuscript</th><th>Article Title</th><th>Accepted</th><th>Author</th><th>Metadata</th><th>Production Stage</th><th>Action</th></tr></thead><tbody>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-011</span></td><td><span class="editor-table-title">Digital Evidence and the Right to a Fair Hearing</span></td><td>06 Dec 2026</td><td>Prof. Elena Ruiz</td><td><span class="editor-status status-revision">Incomplete</span></td><td>Metadata Preparation</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ProductionDetails" asp-route-id="SAMPLE-JLHR-011">Open record</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-009</span></td><td><span class="editor-table-title">Public Sector AI and the Right to Explanation</span></td><td>30 Nov 2026</td><td>Dr. Amara Okafor</td><td><span class="editor-status status-accepted">Ready</span></td><td>Copyediting</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ProductionReview">Production review</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-006</span></td><td><span class="editor-table-title">Human Oversight in Automated Adjudication</span></td><td>21 Nov 2026</td><td>Prof. M. Laurent</td><td><span class="editor-status status-accepted">Ready</span></td><td>Author Proof Approval</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ProductionReview">Review proof</a></td></tr>
+        </tbody></table></div>
+    </div>
+</section>
+<section class="editor-card mt-3"><div class="editor-card-header"><div><h2>Production stages</h2><p>Illustrative queue distribution</p></div></div><div class="editor-card-body"><div class="editor-workflow" aria-label="Publication production stages">
+    <div class="editor-workflow-step complete"><span class="editor-workflow-node">1</span><strong>Acceptance</strong><small>09 samples</small></div>
+    <div class="editor-workflow-step current"><span class="editor-workflow-node">2</span><strong>Metadata Preparation</strong><small>02 samples</small></div>
+    <div class="editor-workflow-step"><span class="editor-workflow-node">3</span><strong>Copyediting</strong><small>03 samples</small></div>
+    <div class="editor-workflow-step"><span class="editor-workflow-node">4</span><strong>Proofreading</strong><small>02 samples</small></div>
+    <div class="editor-workflow-step"><span class="editor-workflow-node">5</span><strong>Author Proof Approval</strong><small>01 sample</small></div>
+    <div class="editor-workflow-step"><span class="editor-workflow-node">6</span><strong>Final Preparation</strong><small>01 sample</small></div>
+</div></div></section>

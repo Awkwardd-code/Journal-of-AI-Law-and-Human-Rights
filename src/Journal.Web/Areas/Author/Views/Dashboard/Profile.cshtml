@@ -1,0 +1,33 @@
+<section class="author-page-heading">
+    <div><p class="author-eyebrow">Account</p><h1>My Profile</h1><p>Preview of your personal account details. Profile edits are not saved.</p></div>
+    <span class="author-preview-chip">Sample profile</span>
+</section>
+
+<div class="author-two-column">
+    <section class="author-card">
+        <div class="author-card-header"><div><h2>Personal information</h2><p>Sample details for layout preview</p></div></div>
+        <div class="author-card-body">
+            <div class="author-profile-summary"><div class="author-avatar author-avatar-large">DA</div><div><h3>Demo Author</h3><p>Independent Researcher · Sample affiliation</p><span class="author-status status-accepted">Preview account</span></div></div>
+            <div class="author-form-grid">
+                <div class="author-form-field"><label for="profile-first">First Name</label><input class="author-form-control" id="profile-first" value="Demo" /></div>
+                <div class="author-form-field"><label for="profile-last">Last Name</label><input class="author-form-control" id="profile-last" value="Author" /></div>
+                <div class="author-form-field"><label for="profile-email">Email Address</label><input class="author-form-control" id="profile-email" type="email" value="author@example.org" /></div>
+                <div class="author-form-field"><label for="profile-phone">Phone Number</label><input class="author-form-control" id="profile-phone" placeholder="Add a phone number" /></div>
+                <div class="author-form-field"><label for="profile-country">Country / Region</label><select class="author-form-select" id="profile-country"><option>Select country</option><option>Not specified</option></select></div>
+                <div class="author-form-field"><label for="profile-language">Preferred Language</label><select class="author-form-select" id="profile-language"><option>English</option><option>Other</option></select></div>
+                <div class="author-form-field full"><label for="profile-bio">Short Biography</label><textarea class="author-form-textarea" id="profile-bio" placeholder="Add a short professional biography"></textarea></div>
+            </div>
+            <div class="author-wizard-actions"><span class="author-preview-note">Changes are not stored.</span><button type="button" class="author-button" disabled>Save profile · Preview only</button></div>
+        </div>
+    </section>
+    <div class="author-side-stack">
+        <section class="author-card">
+            <div class="author-card-header"><div><h2>Profile completeness</h2><p>Illustrative progress only</p></div></div>
+            <div class="author-card-body"><div class="author-completeness-value"><strong>68%</strong><span>Sample profile</span></div><div class="author-progress"><span style="width:68%"></span></div><ul class="author-completeness-list"><li class="complete">Basic information</li><li class="complete">Email address</li><li>Academic information</li><li>Research interests</li><li>ORCID iD</li></ul></div>
+        </section>
+        <section class="author-card">
+            <div class="author-card-header"><div><h2>Quick links</h2><p>Manage your author account</p></div></div>
+            <div class="author-card-body author-quick-links"><a asp-area="Author" asp-controller="Dashboard" asp-action="AcademicInformation">Academic Information <span>&rarr;</span></a><a asp-area="Author" asp-controller="Dashboard" asp-action="Settings">Account Settings <span>&rarr;</span></a><a asp-area="Author" asp-controller="Dashboard" asp-action="Help">Help &amp; Support <span>&rarr;</span></a></div>
+        </section>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+<section class="author-page-heading">
+    <div><p class="author-eyebrow">Editorial · Sample review RVW-009</p><h1>Review Manuscript</h1><p>Sample manuscript and review form for interface preview. Review inputs are not saved or sent.</p></div>
+    <a class="author-button author-button-secondary" asp-area="Author" asp-controller="Dashboard" asp-action="MyReviews">&larr; Back to my reviews</a>
+</section>
+
+<div class="author-two-column">
+    <div class="author-side-stack">
+        <section class="author-card">
+            <div class="author-card-header"><div><h2>Manuscript overview</h2><p>Confidential sample record · RVW-009</p></div><span class="author-status status-review">In Progress · Sample</span></div>
+            <div class="author-card-body">
+                <dl class="author-detail-list">
+                    <div><dt>Title</dt><dd>Platform Accountability and Content Moderation</dd></div>
+                    <div><dt>Article type</dt><dd>Research Article</dd></div>
+                    <div><dt>Research area</dt><dd>Digital Regulation</dd></div>
+                    <div><dt>Review due</dt><dd>30 May 2025 · Sample deadline</dd></div>
+                    <div><dt>Recommendation</dt><dd>Not submitted</dd></div>
+                </dl>
+            </div>
+        </section>
+        <section class="author-card">
+            <div class="author-card-header"><div><h2>Abstract</h2><p>Fictional sample content</p></div></div>
+            <div class="author-card-body"><p class="author-reading-copy">This sample manuscript considers how platform governance frameworks can address content moderation decisions while respecting freedom of expression, transparency, and access to remedy. It compares selected policy approaches and proposes a rights-based accountability model.</p></div>
+        </section>
+        <section class="author-card">
+            <div class="author-card-header"><div><h2>Review criteria</h2><p>Illustrative rating scale</p></div></div>
+            <div class="author-card-body author-criteria-list">
+                <label>Originality <select class="author-form-select"><option>Not rated</option><option>Excellent</option><option>Good</option><option>Needs improvement</option></select></label>
+                <label>Methodology <select class="author-form-select"><option>Not rated</option><option>Excellent</option><option>Good</option><option>Needs improvement</option></select></label>
+                <label>Clarity and organization <select class="author-form-select"><option>Not rated</option><option>Excellent</option><option>Good</option><option>Needs improvement</option></select></label>
+                <label>Relevance to journal <select class="author-form-select"><option>Not rated</option><option>Excellent</option><option>Good</option><option>Needs improvement</option></select></label>
+            </div>
+        </section>
+    </div>
+    <section class="author-card author-review-form">
+        <div class="author-card-header"><div><h2>Reviewer report</h2><p>Draft fields are local visual controls only</p></div><span class="author-preview-chip">Not saved</span></div>
+        <div class="author-card-body">
+            <div class="author-form-field"><label for="review-summary">Summary for the editor</label><textarea class="author-form-textarea" id="review-summary" placeholder="Summarize your assessment"></textarea></div>
+            <div class="author-form-field"><label for="review-authors">Comments for the author</label><textarea class="author-form-textarea author-textarea-tall" id="review-authors" placeholder="Provide constructive feedback"></textarea></div>
+            <div class="author-form-field"><label for="review-editor">Confidential comments for the editor</label><textarea class="author-form-textarea" id="review-editor" placeholder="Optional confidential comments"></textarea></div>
+            <fieldset class="author-form-field"><legend class="author-form-label">Recommendation</legend><div class="author-radio-list"><label><input type="radio" name="recommendation" /> Accept</label><label><input type="radio" name="recommendation" /> Minor revisions</label><label><input type="radio" name="recommendation" /> Major revisions</label><label><input type="radio" name="recommendation" /> Reject</label></div></fieldset>
+            <div class="author-button-row"><button type="button" class="author-button author-button-secondary" disabled>Save draft · Preview only</button><button type="button" class="author-button" disabled>Submit review · Preview only</button></div>
+            <p class="author-preview-note mt-3 mb-0">This prototype does not save review content or contact editorial staff.</p>
+        </div>
+    </section>
+</div>

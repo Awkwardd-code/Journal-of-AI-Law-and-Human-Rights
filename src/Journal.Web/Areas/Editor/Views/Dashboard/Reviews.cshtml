@@ -1,0 +1,36 @@
+@{
+    var reviewView = Convert.ToString(ViewData["ReviewView"]) ?? "Pending Reviews";
+    var overdue = reviewView == "Overdue Reviews";
+    var completed = reviewView == "Completed Reviews";
+}
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Review Management</p><h1>@reviewView</h1><p>@(overdue ? "Monitor review assignments past their sample due dates and view follow-up options." : completed ? "Browse sample reports submitted by peer reviewers." : "Track assignments awaiting reviewer reports and sample deadlines.")</p></div>
+    <div class="editor-heading-actions">
+        <a class="editor-button @(reviewView == "Pending Reviews" ? "" : "editor-button-secondary")" asp-area="Editor" asp-controller="Dashboard" asp-action="PendingReviews">Pending</a>
+        <a class="editor-button @(reviewView == "Completed Reviews" ? "" : "editor-button-secondary")" asp-area="Editor" asp-controller="Dashboard" asp-action="CompletedReviews">Completed</a>
+        <a class="editor-button @(reviewView == "Overdue Reviews" ? "editor-button-danger" : "editor-button-secondary")" asp-area="Editor" asp-controller="Dashboard" asp-action="OverdueReviews">Overdue</a>
+    </div>
+</section>
+<section class="editor-card">
+    <div class="editor-card-header"><div><h2>@reviewView register</h2><p>Reviewer names, manuscript references, deadlines, and review outcomes are sample data</p></div><span class="editor-preview-label">Illustrative records</span></div>
+    <div class="editor-card-body">
+        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search reviewer or manuscript" aria-label="Search review records" data-editor-table-search /><select class="editor-select"><option>All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option><option>Overdue</option></select></div>
+        <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Reviewer</th><th>Manuscript</th><th>Deadline / Submitted</th><th>Days Remaining / Overdue</th><th>Progress / Recommendation</th><th>Status</th><th>Action</th></tr></thead><tbody>
+            @if (completed)
+            {
+                <tr><td>Dr. R. Kim<br /><span class="editor-table-subtitle">Sample reviewer</span></td><td><span class="editor-table-id">SAMPLE · JLHR-024</span><span class="editor-table-title">Human Rights Safeguards in Automated Decision Systems</span></td><td>Submitted 14 Dec 2026</td><td>Completed on time</td><td>Major Revision</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Completed")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-024">View report</a></td></tr>
+                <tr><td>Prof. M. Laurent<br /><span class="editor-table-subtitle">Sample reviewer</span></td><td><span class="editor-table-id">SAMPLE · JLHR-022</span><span class="editor-table-title">Digital Identity and Equal Access to Public Services</span></td><td>Submitted 11 Dec 2026</td><td>3 days early</td><td>Minor Revision</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Completed")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-022">View report</a></td></tr>
+            }
+            else if (overdue)
+            {
+                <tr><td>Dr. A. Shah<br /><span class="editor-table-subtitle">Sample reviewer</span></td><td><span class="editor-table-id">SAMPLE · JLHR-017</span><span class="editor-table-title">Facial Recognition and Rights in Public Space</span></td><td>24 Nov 2026</td><td><span class="editor-priority high">16 days overdue</span></td><td>1 of 2 reviews · 50%</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Overdue")</td><td><button class="editor-button editor-button-secondary" type="button" disabled>Reminder · Preview</button></td></tr>
+                <tr><td>Prof. T. Adeyemi<br /><span class="editor-table-subtitle">Sample reviewer</span></td><td><span class="editor-table-id">SAMPLE · JLHR-010</span><span class="editor-table-title">AI Procurement and Public Accountability</span></td><td>02 Dec 2026</td><td><span class="editor-priority high">8 days overdue</span></td><td>Not submitted</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Overdue")</td><td><button class="editor-button editor-button-secondary" type="button" disabled>Manage · Preview</button></td></tr>
+            }
+            else
+            {
+                <tr><td>Prof. M. Laurent<br /><span class="editor-table-subtitle">Sample reviewer</span></td><td><span class="editor-table-id">SAMPLE · JLHR-024</span><span class="editor-table-title">Human Rights Safeguards in Automated Decision Systems</span></td><td>20 Dec 2026</td><td>8 days</td><td>In progress · sample</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Under Review")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-024">View assignment</a></td></tr>
+                <tr><td>Dr. L. Chen<br /><span class="editor-table-subtitle">Sample reviewer</span></td><td><span class="editor-table-id">SAMPLE · JLHR-025</span><span class="editor-table-title">Human Rights Impact Assessments for AI Systems</span></td><td>28 Dec 2026</td><td>16 days</td><td>Not started · sample</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Pending")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-025">View assignment</a></td></tr>
+            }
+        </tbody></table></div>
+    </div>
+</section>

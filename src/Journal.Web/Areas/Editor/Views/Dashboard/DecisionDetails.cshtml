@@ -1,0 +1,38 @@
+@{
+    var decisionId = Convert.ToString(ViewData["RecordId"]) ?? "SAMPLE-JLHR-021";
+}
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Editorial Decisions · @decisionId · sample record</p><h1>Editorial Decision</h1><p>Review anonymized reports and prepare a sample editorial recommendation.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionPending">&larr; Decision queue</a>
+</section>
+<section class="editor-card mb-3">
+    <div class="editor-card-header"><div><h2>Manuscript information</h2><p>Illustrative record · reviewer identities intentionally withheld in this blinded-review preview</p></div>@await Html.PartialAsync("_EditorStatusBadge", "Decision Pending")</div>
+    <div class="editor-card-body">
+        <span class="editor-table-id">SAMPLE · @decisionId · RESEARCH ARTICLE</span>
+        <h2 class="editor-record-title">Data Governance and the Right to Privacy</h2>
+        <div class="editor-detail-stats"><span>Corresponding author: <strong>Dr. A. Rahman</strong></span><span>Submitted: <strong>07 Nov 2026</strong></span><span>Handling editor: <strong>Dr. Editor Morgan</strong></span><span>Review round: <strong>1 · sample</strong></span></div>
+    </div>
+</section>
+<div class="editor-grid-2">
+    <div class="editor-stack">
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Reviewer Reports</h2><p>Sample reports · identities masked</p></div></div><div class="editor-card-body editor-stack">
+            <article class="editor-info-panel"><div class="d-flex justify-content-between gap-2"><h3>Reviewer A · Anonymous</h3><span class="editor-status status-revision">Major Revision</span></div><p>Sample report: the manuscript addresses an important topic. The conceptual framing would benefit from clearer links between data governance and the rights-based framework. Please expand discussion of remedies and clarify the comparative method.</p><p class="editor-form-help mt-2">Recommendation and comments are fictional preview content.</p></article>
+            <article class="editor-info-panel"><div class="d-flex justify-content-between gap-2"><h3>Reviewer B · Anonymous</h3><span class="editor-status status-revision">Minor Revision</span></div><p>Sample report: the analysis is promising and generally well structured. Please clarify two definitions, strengthen citation support for the comparative section, and address the limitations of the proposed framework.</p><p class="editor-form-help mt-2">Reviewer identity remains hidden in this blinded-review interface.</p></article>
+        </div></section>
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Previous Decision History</h2><p>Illustrative sample timeline</p></div></div><div class="editor-card-body editor-timeline">
+            <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Submission received</h3><p>Sample record entered initial assessment.</p><time>07 Nov 2026 · sample</time></div></article>
+            <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Peer review completed</h3><p>Two anonymized reports received.</p><time>08 Dec 2026 · sample</time></div></article>
+        </div></section>
+    </div>
+    <section class="editor-card">
+        <div class="editor-card-header"><div><h2>Editorial Assessment</h2><p>Author-visible and confidential notes are separated below</p></div><span class="editor-preview-label">Not saved</span></div>
+        <div class="editor-card-body">
+            <div class="editor-form-field mb-3"><label for="final-recommendation">Final Recommendation</label><select class="editor-select" id="final-recommendation"><option>Select a recommendation</option><option>Accept</option><option>Minor Revision</option><option>Major Revision</option><option>Reject</option><option>Request Additional Review</option></select></div>
+            <div class="editor-form-field mb-3"><label for="author-comments">Comments to Author · visible to author</label><textarea class="editor-textarea" id="author-comments" placeholder="Constructive editorial guidance · not saved"></textarea></div>
+            <div class="editor-form-field mb-3"><label for="confidential-comments">Confidential Editor Comments · internal only</label><textarea class="editor-textarea" id="confidential-comments" placeholder="Confidential editorial assessment · not saved"></textarea></div>
+            <div class="editor-form-field"><label for="decision-letter">Decision Letter Preview</label><div class="editor-announcement-preview"><span class="editor-table-id">SAMPLE DECISION NOTICE</span><h3>Editorial decision · JLHR-021</h3><p>Dear Author, thank you for submitting your manuscript. After editorial consideration of the anonymized reports, the journal invites a revision addressing the points summarized above. This is a fictional preview letter.</p></div></div>
+            <div class="editor-form-actions"><button class="editor-button editor-button-secondary" type="button" disabled>Save Draft · Preview</button><button class="editor-button" type="button" disabled>Record Decision · Preview</button></div>
+            <p class="editor-form-help mt-2">No decision, message, or letter is saved or sent.</p>
+        </div>
+    </section>
+</div>

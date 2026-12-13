@@ -1,0 +1,22 @@
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Manuscript Management</p><h1>Withdrawn Manuscripts</h1><p>Review closed sample records withdrawn by their authors. All entries are fictional and cannot be changed here.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="Manuscripts">All Manuscripts</a>
+</section>
+<section class="editor-stat-grid">
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Withdrawn Records", "03", "Sample records", "amber", "M4 7h16M4 12h16M4 17h16" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "This Period", "01", "Sample record", "", "M8 2v4m8-4v4M3 10h18" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Before Review", "02", "Sample records", "teal", "M12 3v3m0 12v3M3 12h3m12 0h3" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "After Review", "01", "Sample record", "purple", "M12 8v5l3 2" })
+</section>
+<section class="editor-card">
+    <div class="editor-card-header"><div><h2>Withdrawn record register</h2><p>Historical records are read-only preview entries</p></div><span class="editor-preview-label">Fictional data</span></div>
+    <div class="editor-card-body">
+        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search ID, title or author" aria-label="Search withdrawn manuscripts" data-editor-table-search /><select class="editor-select" aria-label="Filter withdrawal stage"><option>All stages</option><option>Initial Screening</option><option>Under Review</option><option>Revision Required</option></select></div>
+        <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Manuscript</th><th>Title</th><th>Corresponding Author</th><th>Withdrawal Date</th><th>Stage at Withdrawal</th><th>Reason</th><th>Record</th></tr></thead><tbody>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-013</span></td><td><span class="editor-table-title">Privacy Remedies in Digital Public Services</span></td><td>Dr. L. Mensah</td><td>11 Dec 2026</td><td>Initial Screening</td><td>Author request · sample</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-013">View record</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-005</span></td><td><span class="editor-table-title">Public Registers and Data Protection</span></td><td>Prof. E. Chen</td><td>21 Oct 2026</td><td>Under Review</td><td>Duplicate submission · sample</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-005">View record</a></td></tr>
+            <tr><td><span class="editor-table-id">SAMPLE · JLHR-002</span></td><td><span class="editor-table-title">Procedural Rights in Automated Benefits</span></td><td>Dr. S. Okoro</td><td>08 Aug 2026</td><td>Revision Required</td><td>Author request · sample</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-002">View record</a></td></tr>
+        </tbody></table></div>
+        <p class="editor-form-help mt-2">Withdrawal reasons and dates are illustrative. No live manuscript data or author information is connected.</p>
+    </div>
+</section>

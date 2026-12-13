@@ -1,0 +1,31 @@
+<section class="author-page-heading">
+    <div><p class="author-eyebrow">Support</p><h1>Help &amp; Support</h1><p>Find guidance for using the author portal preview and learn what is not yet connected.</p></div>
+</section>
+
+<section class="author-help-banner">
+    <div><p class="author-eyebrow">Author resources</p><h2>Need help with a submission?</h2><p>Browse the journal's public guidance or review these sample answers about the prototype.</p><a class="author-button author-button-light" href="/guidelines">View Author Guidelines <span aria-hidden="true">&rarr;</span></a></div>
+    <span class="author-help-symbol" aria-hidden="true">@await Html.PartialAsync("_DashboardIcon", "M9 9a3 3 0 1 1 5 2c-1.2.9-2 1.4-2 3m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")</span>
+</section>
+
+<div class="author-two-column author-help-grid">
+    <section class="author-card">
+        <div class="author-card-header"><div><h2>Frequently asked questions</h2><p>About this interface preview</p></div></div>
+        <div class="author-card-body author-faq-list">
+            <details open><summary>Is this a live author account?</summary><p>No. This is a UI-only design preview. All profile details, manuscript records, review assignments, messages, charts, and dates are illustrative sample content.</p></details>
+            <details><summary>Can I submit or revise a manuscript?</summary><p>The submission wizard is a visual prototype. It does not upload files to a server, save draft information, submit a manuscript, or create a revision.</p></details>
+            <details><summary>Are the dashboard figures real?</summary><p>No. Every displayed metric and chart is sample data and should not be used for editorial or operational decisions.</p></details>
+            <details><summary>Do account settings or profile edits persist?</summary><p>No. Profile, academic information, preference, and notification settings are not saved. Authentication and account management are not connected.</p></details>
+            <details><summary>Where can I find journal requirements?</summary><p>Use the public journal guidelines for current information about submissions, editorial policies, ethics, and formatting.</p></details>
+        </div>
+    </section>
+    <div class="author-side-stack">
+        <section class="author-card">
+            <div class="author-card-header"><div><h2>Helpful links</h2><p>Public journal pages</p></div></div>
+            <div class="author-card-body author-quick-links"><a href="/guidelines">Author Guidelines <span>&rarr;</span></a><a href="/call-for-papers">Call for Papers <span>&rarr;</span></a><a href="/about">About the Journal <span>&rarr;</span></a><a asp-area="Author" asp-controller="Dashboard" asp-action="Messages">Sample Messages <span>&rarr;</span></a></div>
+        </section>
+        <section class="author-card">
+            <div class="author-card-header"><div><h2>Contact</h2><p>Prototype limitation</p></div></div>
+            <div class="author-card-body"><p class="author-reading-copy">A support contact form or editorial mailbox has not been configured for this preview. Please refer to the public contact information on the journal website.</p><a class="author-inline-link" href="/about">Visit journal information</a></div>
+        </section>
+    </div>
+</div>

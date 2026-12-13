@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#123d34" />
+    <title>@ViewData["Title"] - Journal of AI Law and Human Rights</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/journal-mark.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/workspace.css" />
+</head>
+<body class="identity-body">
+    <header class="identity-topbar">
+        <div class="container identity-topbar-inner">
+            <a class="workspace-brand" href="/" aria-label="Journal of AI Law and Human Rights home">
+                <img src="~/images/journal-mark.svg" alt="" />
+                <span>Journal of AI Law <span>&amp; Human Rights</span></span>
+            </a>
+            <a class="identity-back-link" href="/">Back to journal</a>
+        </div>
+    </header>
+
+    <main class="identity-main">
+        @RenderBody()
+    </main>
+
+    <footer class="identity-footer">
+        <span>&copy; @DateTime.UtcNow.Year Journal of AI Law and Human Rights</span>
+        <a asp-area="" asp-controller="Home" asp-action="Index">Return to public journal</a>
+    </footer>
+</body>
+</html>

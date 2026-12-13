@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Journal of AI Law and Human Rights mark</title>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="#123d34"/>
+  <rect x="20" y="10" width="24" height="25" rx="5" fill="none" stroke="#d6b46a" stroke-width="2"/>
+  <path d="M25 29l4-12 4 12m-6.5-4h5M36 17v12M32 10V7m-12 10-3-2m27 0 3-2" fill="none" stroke="#f4f6ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+  <circle cx="32" cy="7" r="1.8" fill="#d6b46a"/>
+  <circle cx="17" cy="15" r="1.8" fill="#d6b46a"/>
+  <circle cx="47" cy="15" r="1.8" fill="#d6b46a"/>
+  <path d="M11 38c6.5-.5 12.5 1 17 4.5 1.5 1.2 2.8 2.7 4 4.5 1.2-1.8 2.5-3.3 4-4.5 4.5-3.5 10.5-5 17-4.5v14c-6-.4-11.2.9-15.5 4-2.2 1.5-4 3.2-5.5 5-1.5-1.8-3.3-3.5-5.5-5-4.3-3.1-9.5-4.4-15.5-4V38Z" fill="none" stroke="#f4f6ed" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <path d="M32 47v14M16 43c4.5.2 8.5 1.4 12 3.8M48 43c-4.5.2-8.5 1.4-12 3.8" fill="none" stroke="#d6b46a" stroke-linecap="round" stroke-width="1.5"/>
+</svg>

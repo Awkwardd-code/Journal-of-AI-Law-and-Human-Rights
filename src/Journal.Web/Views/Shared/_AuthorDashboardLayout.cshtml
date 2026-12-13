@@ -1,0 +1,150 @@
+@{
+    var activeItem = Convert.ToString(ViewData["ActiveDashboardItem"]);
+    var pageTitle = Convert.ToString(ViewData["Title"]) ?? "Dashboard";
+    var path = Context.Request.Path.Value ?? "/";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142b4a" />
+    <title>@pageTitle - Author Portal | Journal of AI Law and Human Rights</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/journal-mark.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/author-dashboard.css" />
+</head>
+<body class="author-dashboard">
+    <div class="author-shell">
+        <aside class="author-sidebar offcanvas-xl offcanvas-start" tabindex="-1"
+               id="authorSidebar" aria-label="Author portal navigation">
+            <div class="author-sidebar-brand">
+                <a href="/" class="author-brand-link" aria-label="Journal of AI Law and Human Rights">
+                    <img src="~/images/journal-mark.svg" alt="" />
+                    <span>Journal of AI Law <span>&amp; Human Rights</span></span>
+                </a>
+                <div class="author-portal-label">Author Portal</div>
+                <button class="btn-close author-sidebar-close d-xl-none" type="button"
+                        data-bs-dismiss="offcanvas" aria-label="Close navigation"></button>
+            </div>
+
+            <nav class="author-sidebar-nav" aria-label="Author workspace" data-workspace-sidebar-scroll="author">
+                <p class="author-nav-heading">Overview</p>
+                <ul class="author-nav-list">
+                    <li>
+                        <a class="author-nav-link @(activeItem == "Dashboard" ? "active" : "")"
+                           asp-area="Author" asp-controller="Dashboard" asp-action="Index">
+                            @await Html.PartialAsync("_DashboardIcon", "M3 10.5 12 3l9 7.5M5 9v11h14V9M9 20v-6h6v6")
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                </ul>
+
+                <p class="author-nav-heading">My Research</p>
+                <ul class="author-nav-list">
+                    <li><a class="author-nav-link @(activeItem == "My Manuscripts" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="Manuscripts">@await Html.PartialAsync("_DashboardIcon", "M7 3h8l4 4v14H7zM15 3v5h5M10 12h6M10 16h6")<span>My Manuscripts</span></a></li>
+                    <li><a class="author-nav-link @(activeItem == "Submit Manuscript" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="SubmitManuscript">@await Html.PartialAsync("_DashboardIcon", "M12 5v14M5 12h14")<span>Submit Manuscript</span></a></li>
+                    <li><a class="author-nav-link @(activeItem == "Saved Articles" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="SavedArticles">@await Html.PartialAsync("_DashboardIcon", "M6 4h12v17l-6-4-6 4z")<span>Saved Articles</span></a></li>
+                    <li><a class="author-nav-link @(activeItem == "Reading History" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="ReadingHistory">@await Html.PartialAsync("_DashboardIcon", "M3 5h18M5 3v4m14-4v4M5 9h14v12H5zM8 13h3m-3 4h8")<span>Reading History</span></a></li>
+                </ul>
+
+                <p class="author-nav-heading">Editorial</p>
+                <ul class="author-nav-list">
+                    <li><a class="author-nav-link @(activeItem == "Review Invitations" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="ReviewInvitations">@await Html.PartialAsync("_DashboardIcon", "M4 5h16M4 12h10M4 19h8m3-4 2 2 4-5")<span>Review Invitations</span><span class="author-nav-count">2</span></a></li>
+                    <li><a class="author-nav-link @(activeItem == "My Reviews" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="MyReviews">@await Html.PartialAsync("_DashboardIcon", "M8 4h11v16H5V7h3zM8 4v4h4V4M9 13h6m-6 3h6")<span>My Reviews</span></a></li>
+                </ul>
+
+                <p class="author-nav-heading">Communication</p>
+                <ul class="author-nav-list">
+                    <li><a class="author-nav-link @(activeItem == "Notifications" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="Notifications">@await Html.PartialAsync("_DashboardIcon", "M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4")<span>Notifications</span><span class="author-nav-count">3</span></a></li>
+                    <li><a class="author-nav-link @(activeItem == "Messages" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="Messages">@await Html.PartialAsync("_DashboardIcon", "M4 5h16v12H9l-5 4zM8 9h8m-8 4h5")<span>Messages</span></a></li>
+                </ul>
+
+                <p class="author-nav-heading">Account</p>
+                <ul class="author-nav-list">
+                    <li><a class="author-nav-link @(activeItem == "My Profile" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="Profile">@await Html.PartialAsync("_DashboardIcon", "M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8")<span>My Profile</span></a></li>
+                    <li><a class="author-nav-link @(activeItem == "Academic Information" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="AcademicInformation">@await Html.PartialAsync("_DashboardIcon", "M3 9 12 4l9 5-9 5zM6 11v5c3 2 9 2 12 0v-5m3-2v7")<span>Academic Information</span></a></li>
+                    <li><a class="author-nav-link @(activeItem == "Settings" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="Settings">@await Html.PartialAsync("_DashboardIcon", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0-5v2m0 14v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M3 12h2m14 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4")<span>Settings</span></a></li>
+                    <li><a class="author-nav-link @(activeItem == "Help & Support" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="Help">@await Html.PartialAsync("_DashboardIcon", "M9 9a3 3 0 1 1 5 2c-1.2.9-2 1.4-2 3m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")<span>Help &amp; Support</span></a></li>
+                </ul>
+            </nav>
+
+            <div class="author-sidebar-account">
+                <div class="author-avatar author-avatar-small">DA</div>
+                <div class="author-sidebar-account-copy">
+                    <strong>Demo Author</strong>
+                    <span>Preview account</span>
+                </div>
+                <a asp-area="Identity" asp-controller="Account" asp-action="Login" aria-label="Go to sign in" class="author-signout-link">
+                    @await Html.PartialAsync("_DashboardIcon", "M10 17l5-5-5-5m5 5H3m12-8h5v16h-5")
+                </a>
+            </div>
+        </aside>
+
+        <div class="author-main-column">
+            <header class="author-topbar">
+                <div class="author-topbar-left">
+                    <button class="author-menu-toggle d-xl-none" type="button" data-bs-toggle="offcanvas"
+                            data-bs-target="#authorSidebar" aria-controls="authorSidebar"
+                            aria-label="Open dashboard navigation">
+                        @await Html.PartialAsync("_DashboardIcon", "M4 6h16M4 12h16M4 18h16")
+                    </button>
+                    <nav class="author-breadcrumb" aria-label="Breadcrumb">
+                        <a href="/">Journal</a>
+                        <span aria-hidden="true">/</span>
+                        <span>Author Portal</span>
+                        <span aria-hidden="true">/</span>
+                        <span aria-current="page">@pageTitle</span>
+                    </nav>
+                </div>
+
+                <div class="author-topbar-actions">
+                    <form class="author-global-search" role="search" action="#" onsubmit="return false">
+                        <label class="visually-hidden" for="author-search">Search dashboard</label>
+                        @await Html.PartialAsync("_DashboardIcon", "M20 20l-4.5-4.5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0z")
+                        <input id="author-search" type="search" placeholder="Search portal" />
+                        <kbd>⌘ K</kbd>
+                    </form>
+                    <a class="author-icon-button" asp-area="Author" asp-controller="Dashboard" asp-action="Notifications"
+                       aria-label="Notifications">
+                        @await Html.PartialAsync("_DashboardIcon", "M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4")
+                        <span class="author-unread-dot"></span>
+                    </a>
+                    <a class="author-icon-button" asp-area="Author" asp-controller="Dashboard" asp-action="Help" aria-label="Help and support">
+                        @await Html.PartialAsync("_DashboardIcon", "M9 9a3 3 0 1 1 5 2c-1.2.9-2 1.4-2 3m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")
+                    </a>
+                    <div class="dropdown">
+                        <button class="author-user-menu dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                            <span class="author-avatar">DA</span>
+                            <span class="author-user-menu-copy"><strong>Demo Author</strong><small>Author</small></span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end author-user-dropdown">
+                            <li><a class="dropdown-item" asp-area="Author" asp-controller="Dashboard" asp-action="Profile">My profile</a></li>
+                            <li><a class="dropdown-item" asp-area="Author" asp-controller="Dashboard" asp-action="Settings">Settings</a></li>
+                            <li><hr class="dropdown-divider" /></li>
+                            <li><a class="dropdown-item" asp-area="Identity" asp-controller="Account" asp-action="Login">Sign-in preview</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <main class="author-content" id="main-content">
+                <div class="preview-banner">
+                    <span class="preview-banner-dot" aria-hidden="true"></span>
+                    <span><strong>Design preview</strong> — all account details, records, charts, and notices shown here are illustrative samples.</span>
+                </div>
+                @RenderBody()
+                <footer class="author-footer">
+                    <span>&copy; @DateTime.UtcNow.Year Journal of AI Law and Human Rights</span>
+                    <span>Author Portal <span aria-hidden="true">·</span> Preview interface</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/author-dashboard.js"></script>
+    <script src="~/js/workspace-sidebar.js"></script>
+</body>
+</html>

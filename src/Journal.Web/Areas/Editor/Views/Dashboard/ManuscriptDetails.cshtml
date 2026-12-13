@@ -1,0 +1,78 @@
+@{
+    var manuscriptId = Convert.ToString(ViewData["RecordId"]) ?? "SAMPLE-JLHR-024";
+}
+<section class="editor-detail-header">
+    <div>
+        <span class="editor-detail-id">SAMPLE · @manuscriptId · RESEARCH ARTICLE</span>
+        <h1>Human Rights Safeguards in Automated Decision Systems</h1>
+        <div class="editor-detail-stats"><span>Corresponding author: <strong>Dr. Amara Okafor</strong></span><span>Submitted: <strong>14 Nov 2026</strong></span><span>Handling editor: <strong>Dr. Jordan Morgan</strong></span></div>
+        <div class="mt-2">@await Html.PartialAsync("_EditorStatusBadge", "Under Review") <span class="editor-preview-label ms-1">Sample editorial record</span></div>
+    </div>
+    <div class="editor-heading-actions">
+        <button type="button" class="editor-button editor-button-secondary" disabled>View Manuscript · Preview</button>
+        <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerAssignments">Assign Reviewer</a>
+        <a class="editor-button" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="@manuscriptId">Editorial Decision</a>
+    </div>
+</section>
+<div class="editor-grid-2">
+    <section class="editor-card">
+        <div class="editor-card-body" data-editor-tabs>
+            <div class="editor-tabs" role="tablist" aria-label="Manuscript editorial record sections">
+                <button type="button" class="active" role="tab" aria-selected="true" data-editor-tab="overview">Overview</button>
+                <button type="button" role="tab" aria-selected="false" data-editor-tab="files">Manuscript Files</button>
+                <button type="button" role="tab" aria-selected="false" data-editor-tab="authors">Authors</button>
+                <button type="button" role="tab" aria-selected="false" data-editor-tab="reviewers">Reviewers</button>
+                <button type="button" role="tab" aria-selected="false" data-editor-tab="reports">Review Reports</button>
+                <button type="button" role="tab" aria-selected="false" data-editor-tab="history">Editorial History</button>
+                <button type="button" role="tab" aria-selected="false" data-editor-tab="communication">Communication</button>
+                <button type="button" role="tab" aria-selected="false" data-editor-tab="notes">Editorial Notes</button>
+            </div>
+            <section class="editor-tab-panel" data-editor-panel="overview">
+                <h2 class="editor-section-title">Abstract</h2>
+                <p class="editor-abstract">This illustrative manuscript examines safeguards for protecting human rights when automated systems support decisions in public services. It evaluates transparency, procedural fairness, equality review, and access to meaningful human oversight across a set of fictional comparative examples.</p>
+                <h3 class="editor-section-title mt-3">Keywords</h3><div class="editor-keywords"><span class="editor-keyword">Automated decision-making</span><span class="editor-keyword">Human rights</span><span class="editor-keyword">Public services</span><span class="editor-keyword">Accountability</span></div>
+                <div class="editor-profile-grid mt-3"><div class="editor-info-panel"><h3>Research Area</h3><p>AI Governance · Human Rights</p></div><div class="editor-info-panel"><h3>Article Type</h3><p>Research Article · Sample</p></div><div class="editor-info-panel"><h3>Submission Date</h3><p>14 Nov 2026 · Sample</p></div></div>
+                <h3 class="editor-section-title mt-3">Current Workflow Stage</h3>
+                <div class="editor-workflow"><div class="editor-workflow-step complete"><span class="editor-workflow-node">1</span><strong>Submission</strong></div><div class="editor-workflow-step complete"><span class="editor-workflow-node">2</span><strong>Screening</strong></div><div class="editor-workflow-step complete"><span class="editor-workflow-node">3</span><strong>Assignment</strong></div><div class="editor-workflow-step current"><span class="editor-workflow-node">4</span><strong>Peer Review</strong></div><div class="editor-workflow-step"><span class="editor-workflow-node">5</span><strong>Decision</strong></div><div class="editor-workflow-step"><span class="editor-workflow-node">6</span><strong>Revision</strong></div><div class="editor-workflow-step"><span class="editor-workflow-node">7</span><strong>Acceptance</strong></div><div class="editor-workflow-step"><span class="editor-workflow-node">8</span><strong>Production</strong></div><div class="editor-workflow-step"><span class="editor-workflow-node">9</span><strong>Publication</strong></div></div>
+            </section>
+            <section class="editor-tab-panel" data-editor-panel="files" hidden>
+                <h2 class="editor-section-title">Manuscript Files</h2>
+                <div class="editor-file-card"><span class="editor-file-icon">DOCX</span><span><strong>JLHR-024-original-manuscript.docx</strong><small>Original manuscript · Sample · 428 KB</small></span><span class="editor-preview-label ms-auto">Preview</span></div>
+                <div class="editor-file-card mt-2"><span class="editor-file-icon">PDF</span><span><strong>cover-letter.pdf</strong><small>Cover letter · Sample · 128 KB</small></span><span class="editor-preview-label ms-auto">Preview</span></div>
+                <div class="editor-file-card mt-2"><span class="editor-file-icon">PDF</span><span><strong>ethics-declaration.pdf</strong><small>Ethical declaration · Sample · 96 KB</small></span><span class="editor-preview-label ms-auto">Preview</span></div>
+                <div class="editor-file-card mt-2"><span class="editor-file-icon">DOCX</span><span><strong>author-response-letter.docx</strong><small>Response letter · Sample revision</small></span><span class="editor-preview-label ms-auto">Preview</span></div>
+                <div class="editor-document-preview mt-3"><article class="editor-document-page"><span class="editor-table-id">SAMPLE MANUSCRIPT PREVIEW</span><h3>Human Rights Safeguards in Automated Decision Systems</h3><p>Sample author names removed from this document preview.</p><div class="editor-document-lines"><span></span><span></span><span></span><span></span><span></span><span></span></div></article></div>
+            </section>
+            <section class="editor-tab-panel" data-editor-panel="authors" hidden>
+                <h2 class="editor-section-title">Authors &amp; Affiliations</h2>
+                <article class="editor-reviewer-card"><div class="editor-reviewer-head"><span class="editor-avatar">AO</span><div><h3>Dr. Amara Okafor</h3><p>Corresponding Author · Sample contact information</p></div></div><dl class="editor-definition-list mt-2"><div><dt>Affiliation</dt><dd>Institute for Digital Justice · Example University</dd></div><div><dt>Email</dt><dd>author@example.org · sample address</dd></div><div><dt>ORCID</dt><dd>0000-0000-0000-0024 · sample identifier</dd></div></dl></article>
+                <article class="editor-reviewer-card mt-2"><div class="editor-reviewer-head"><span class="editor-avatar">JP</span><div><h3>Dr. J. Patel</h3><p>Co-author · Sample contact information</p></div></div><dl class="editor-definition-list mt-2"><div><dt>Affiliation</dt><dd>Example School of Law</dd></div><div><dt>ORCID</dt><dd>0000-0000-0000-0025 · sample identifier</dd></div></dl></article>
+                <p class="editor-form-help mt-2">Author contact details are fictional. Access permissions are not implemented.</p>
+            </section>
+            <section class="editor-tab-panel" data-editor-panel="reviewers" hidden>
+                <h2 class="editor-section-title">Reviewer Assignments</h2>
+                <div class="editor-reviewer-grid"><article class="editor-reviewer-card"><div class="editor-reviewer-head"><span class="editor-avatar">RA</span><div><h3>Reviewer A · Anonymous</h3><p>AI governance · Sample</p></div></div><div class="editor-keywords"><span class="editor-keyword">Report received</span></div><p class="editor-form-help">Assigned 18 Nov · Due 20 Dec · sample dates</p></article><article class="editor-reviewer-card"><div class="editor-reviewer-head"><span class="editor-avatar">RB</span><div><h3>Reviewer B · Anonymous</h3><p>Human rights law · Sample</p></div></div><div class="editor-keywords"><span class="editor-keyword">In progress</span></div><p class="editor-form-help">Assigned 18 Nov · Due 20 Dec · sample dates</p></article><article class="editor-reviewer-card"><div class="editor-reviewer-head"><span class="editor-avatar">RC</span><div><h3>Reviewer C · Anonymous</h3><p>Public law · Sample</p></div></div><div class="editor-keywords"><span class="editor-keyword">Awaiting response</span></div><p class="editor-form-help">Invitation 22 Nov · sample date</p></article></div>
+            </section>
+            <section class="editor-tab-panel" data-editor-panel="reports" hidden>
+                <h2 class="editor-section-title">Review Reports</h2>
+                <article class="editor-info-panel mb-2"><div class="d-flex justify-content-between gap-2"><h3>Reviewer A · Anonymous</h3><span class="editor-status status-revision">Major Revision</span></div><p>Sample report: clarify the relationship between the rights framework and institutional accountability. Expand the discussion of remedies and explain the comparative method.</p></article>
+                <article class="editor-info-panel"><div class="d-flex justify-content-between gap-2"><h3>Reviewer B · Anonymous</h3><span class="editor-status status-revision">Minor Revision</span></div><p>Sample report: improve definitions and strengthen support for the comparative analysis. The manuscript makes a useful contribution to the topic.</p></article>
+                <div class="editor-warning mt-3">Reviewer identities are withheld in this blinded-review preview.</div>
+            </section>
+            <section class="editor-tab-panel" data-editor-panel="history" hidden>
+                <h2 class="editor-section-title">Editorial History</h2>
+                <div class="editor-timeline"><article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Submission received</h3><p>Sample manuscript and initial files added.</p><time>14 Nov 2026 · sample</time></div></article><article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Initial screening completed</h3><p>Scope and technical checks marked complete.</p><time>19 Nov 2026 · sample</time></div></article><article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Reviewer invitations issued</h3><p>Three sample reviewer slots opened.</p><time>20 Nov 2026 · sample</time></div></article><article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Review report received</h3><p>Anonymous sample report made available.</p><time>14 Dec 2026 · sample</time></div></article></div>
+            </section>
+            <section class="editor-tab-panel" data-editor-panel="communication" hidden>
+                <h2 class="editor-section-title">Communication</h2><p class="editor-abstract">Author and reviewer conversations are separated according to sample communication permissions.</p><div class="editor-button-row"><a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="AuthorMessages">Author Messages</a><a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerMessages">Reviewer Messages</a></div><div class="editor-info-panel mt-3"><h3>Sample conversation snippet</h3><p>“Thank you for the editorial update. We will prepare the requested response.” · fictional preview message</p></div>
+            </section>
+            <section class="editor-tab-panel" data-editor-panel="notes" hidden>
+                <h2 class="editor-section-title">Editorial Notes</h2><div class="editor-form-field"><label for="editor-notes">Editor-only notes</label><textarea class="editor-textarea" id="editor-notes" placeholder="Confidential internal notes · not saved" disabled></textarea><span class="editor-form-help">Notes are internal in this visual preview but no access controls or persistence are implemented.</span></div><div class="editor-form-actions"><button class="editor-button editor-button-secondary" type="button" disabled>Save Note · Preview</button></div>
+            </section>
+        </div>
+    </section>
+    <aside class="editor-stack">
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Record Summary</h2><p>Sample details</p></div></div><div class="editor-card-body"><dl class="editor-definition-list"><div><dt>Manuscript ID</dt><dd>@manuscriptId</dd></div><div><dt>Category</dt><dd>AI Governance</dd></div><div><dt>Submission date</dt><dd>14 Nov 2026</dd></div><div><dt>Current stage</dt><dd>Peer Review</dd></div><div><dt>Review deadline</dt><dd>20 Dec 2026 · sample</dd></div><div><dt>Assigned editor</dt><dd>Dr. Jordan Morgan</dd></div></dl></div></section>
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Quick Actions</h2><p>Visual navigation only</p></div></div><div class="editor-card-body editor-stack"><a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerAssignments">Manage Reviewers</a><a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="RevisionEvaluation">Revision Evaluation</a><a class="editor-button" asp-area="Editor" asp-controller="Dashboard" asp-action="DecisionDetails" asp-route-id="@manuscriptId">Prepare Decision</a></div></section>
+    </aside>
+</div>

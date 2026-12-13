@@ -1,0 +1,26 @@
+<section class="author-page-heading">
+    <div><p class="author-eyebrow">Editorial</p><h1>Review Invitations</h1><p>Review and respond to sample invitations. No reviewer assignment or response is sent from this prototype.</p></div>
+</section>
+
+<section class="author-stat-grid">
+    <article class="author-stat-card"><div><p class="author-stat-label">Awaiting Response</p><strong class="author-stat-value">02</strong><span class="author-stat-foot">Illustrative sample</span></div><span class="author-stat-icon orange">@await Html.PartialAsync("_DashboardIcon", "M12 8v5l3 2m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Accepted</p><strong class="author-stat-value">03</strong><span class="author-stat-foot">Illustrative sample</span></div><span class="author-stat-icon teal">@await Html.PartialAsync("_DashboardIcon", "m5 12 4 4L19 6")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Declined</p><strong class="author-stat-value">01</strong><span class="author-stat-foot">Illustrative sample</span></div><span class="author-stat-icon">@await Html.PartialAsync("_DashboardIcon", "M18 6 6 18M6 6l12 12")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Completed Reviews</p><strong class="author-stat-value">05</strong><span class="author-stat-foot">Illustrative sample</span></div><span class="author-stat-icon gold">@await Html.PartialAsync("_DashboardIcon", "M8 4h11v16H5V7h3zM8 4v4h4V4M9 13h6m-6 3h6")</span></article>
+</section>
+
+<section class="author-card">
+    <div class="author-card-header"><div><h2>Invitations</h2><p>Sample invitation records and dates</p></div><span class="author-preview-chip">Preview data</span></div>
+    <div class="author-card-body">
+        <div class="author-filter-row"><input class="author-input" type="search" placeholder="Search invitations" aria-label="Search invitations" /><select class="author-select" aria-label="Filter invitations"><option>All invitations</option><option>Awaiting response</option><option>Accepted</option><option>Declined</option></select></div>
+        <div class="author-table-wrap"><table class="author-table">
+            <thead><tr><th>Manuscript</th><th>Research Area</th><th>Invited</th><th>Response Due</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                <tr><td><span class="author-table-id">SAMPLE REVIEW · RVW-018</span><span class="author-table-title">Automated Risk Scoring and Equality Before the Law</span></td><td>AI &amp; Equality</td><td>14 May 2025</td><td>28 May 2025</td><td><span class="author-status status-revision">Awaiting Response</span></td><td><a class="author-row-action" asp-area="Author" asp-controller="Dashboard" asp-action="ReviewInvitation">Review invitation</a></td></tr>
+                <tr><td><span class="author-table-id">SAMPLE REVIEW · RVW-015</span><span class="author-table-title">Biometric Surveillance in Public Space: A Rights Analysis</span></td><td>Privacy &amp; Surveillance</td><td>11 May 2025</td><td>25 May 2025</td><td><span class="author-status status-revision">Awaiting Response</span></td><td><a class="author-row-action" asp-area="Author" asp-controller="Dashboard" asp-action="ReviewInvitation">Review invitation</a></td></tr>
+                <tr><td><span class="author-table-id">SAMPLE REVIEW · RVW-009</span><span class="author-table-title">Platform Accountability and Content Moderation</span></td><td>Digital Regulation</td><td>02 Apr 2025</td><td>16 Apr 2025</td><td><span class="author-status status-accepted">Accepted</span></td><td><a class="author-row-action" asp-area="Author" asp-controller="Dashboard" asp-action="MyReviews">View review</a></td></tr>
+            </tbody>
+        </table></div>
+        <p class="author-preview-note mt-3 mb-0">Invitation deadlines and manuscript details above are fictitious preview content.</p>
+    </div>
+</section>

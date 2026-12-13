@@ -1,0 +1,23 @@
+@{
+    var reviewerId = Convert.ToString(ViewData["RecordId"]) ?? "REV-042";
+}
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Reviewer Database · @reviewerId · sample profile</p><h1>Reviewer Profile</h1><p>Fictional academic record shown for editorial interface preview.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerDatabase">&larr; Reviewer database</a>
+</section>
+<div class="editor-grid-2">
+    <div class="editor-stack">
+        <section class="editor-profile-summary"><span class="editor-profile-photo">RK</span><div><h2>Dr. Riley Kim</h2><p>Associate Professor of Law &amp; Technology · Example University</p><p>Sample region · ORCID 0000-0000-0000-0042 · <span class="editor-status status-accepted">Available</span></p></div></section>
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Academic Profile</h2><p>Illustrative professional information</p></div></div><div class="editor-card-body"><dl class="editor-definition-list"><div><dt>Department</dt><dd>Law and Emerging Technologies · Example University</dd></div><div><dt>Country / Region</dt><dd>Sample region</dd></div><div><dt>Academic identifier</dt><dd>0000-0000-0000-0042 · sample ORCID</dd></div><div><dt>Completed reviews</dt><dd>18 sample assignments</dd></div><div><dt>Current workload</dt><dd>4 active sample assignments</dd></div><div><dt>Availability</dt><dd>Available for sample invitations</dd></div></dl></div></section>
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Research Interests</h2><p>Sample reviewer expertise</p></div></div><div class="editor-card-body"><div class="editor-keywords"><span class="editor-keyword">AI governance</span><span class="editor-keyword">Equality law</span><span class="editor-keyword">Automated decision-making</span><span class="editor-keyword">Administrative law</span><span class="editor-keyword">Human rights</span></div><p class="editor-abstract">Sample biography: Riley Kim researches the relationship between public law, automated decision systems, and procedural fairness.</p></div></section>
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Current Assignments</h2><p>Fictional workload overview</p></div></div><div class="editor-card-body"><div class="editor-action-list"><div class="editor-action-item"><span class="editor-action-dot"></span><div><h3>SAMPLE · JLHR-024</h3><p>Human Rights Safeguards · due 20 Dec</p></div><span class="editor-status status-review">In Review</span></div><div class="editor-action-item"><span class="editor-action-dot"></span><div><h3>SAMPLE · JLHR-018</h3><p>Automated Decisions and Due Process · due 23 Dec</p></div><span class="editor-status status-pending">Pending</span></div></div><p class="editor-form-help mt-2">Assignment state is illustrative; reviewer actions and workload are not live.</p></div></section>
+    </div>
+    <div class="editor-stack">
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Publication Highlights</h2><p>Fictional publications · samples</p></div></div><div class="editor-card-body editor-timeline">
+            <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Procedural safeguards for automated administration</h3><p>Example Journal of Digital Law · sample citation · 2025</p></div></article>
+            <article class="editor-timeline-item"><span class="editor-timeline-dot"></span><div><h3>Equality review in algorithmic public services</h3><p>Example Human Rights Review · sample citation · 2023</p></div></article>
+        </div></section>
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Previous Reviews</h2><p>Sample history · blinded titles summarized</p></div></div><div class="editor-card-body"><div class="editor-action-list"><div class="editor-action-item"><span class="editor-action-dot"></span><div><h3>Review completed · sample JLHR-024</h3><p>Submitted 14 Dec 2026 · Recommendation: Major revision</p></div></div><div class="editor-action-item"><span class="editor-action-dot"></span><div><h3>Review completed · sample JLHR-018</h3><p>Submitted 02 Nov 2026 · Recommendation: Minor revision</p></div></div></div></div></section>
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Editorial Notes</h2><p>Preview of confidential notes area</p></div></div><div class="editor-card-body"><textarea class="editor-textarea w-100" placeholder="Editor-only notes · not saved" disabled></textarea><p class="editor-form-help">Notes are not persisted in this design preview.</p></div></section>
+    </div>
+</div>

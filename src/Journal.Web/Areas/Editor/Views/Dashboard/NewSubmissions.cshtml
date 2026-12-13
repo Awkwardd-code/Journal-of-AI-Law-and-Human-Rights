@@ -1,0 +1,49 @@
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Manuscript Management</p><h1>New Submissions</h1><p>Review newly received manuscripts and assess readiness for editorial processing.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="Manuscripts">All Manuscripts</a>
+</section>
+
+<section class="editor-stat-grid">
+    @await Html.PartialAsync("_EditorStatCard", new[] { "New Submissions", "08", "Sample queue", "teal", "M12 5v14M5 12h14" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Unassigned", "03", "Sample records", "amber", "M12 5v14M5 12h14" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Awaiting Screening", "05", "Sample records", "purple", "M9 12l2 2 4-4" })
+    @await Html.PartialAsync("_EditorStatCard", new[] { "Received Today", "02", "Sample count", "", "M4 4h16v16H4zM8 8h8m-8 4h8" })
+</section>
+
+<div class="editor-submission-card">
+    <section class="editor-card">
+        <div class="editor-card-header"><div><h2>Submission queue</h2><p>All author names, manuscript records, and uploaded files are sample previews</p></div><span class="editor-preview-label">8 sample records</span></div>
+        <div class="editor-card-body">
+            <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search new submissions" aria-label="Search new submissions" data-editor-table-search /><select class="editor-select" aria-label="Filter submission state"><option>All statuses</option><option>Submitted</option><option>Initial Screening</option></select></div>
+            <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Manuscript</th><th>Corresponding Author</th><th>Received</th><th>Suggested Editor</th><th>Status</th><th>Action</th></tr></thead><tbody>
+                <tr><td><span class="editor-table-id">SAMPLE · JLHR-016</span><span class="editor-table-title">Procedural Fairness in Automated Public Services</span></td><td>Priya S. Raman<br /><span class="editor-table-subtitle">Example University</span></td><td>18 Oct 2026</td><td>Dr. Editor Morgan</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Submitted")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-016">View submission</a></td></tr>
+                <tr><td><span class="editor-table-id">SAMPLE · JLHR-014</span><span class="editor-table-title">Rights-Based Frameworks for Automated Welfare Decisions</span></td><td>Dr. Amara Okafor<br /><span class="editor-table-subtitle">Institute for Digital Justice</span></td><td>16 Oct 2026</td><td>Dr. Editor Morgan</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Submitted")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-014">View submission</a></td></tr>
+                <tr><td><span class="editor-table-id">SAMPLE · JLHR-013</span><span class="editor-table-title">Children's Privacy and Generative AI in Education</span></td><td>Prof. Elena Ruiz<br /><span class="editor-table-subtitle">Example Law School</span></td><td>15 Oct 2026</td><td>Unassigned</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Submitted")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-013">View submission</a></td></tr>
+            </tbody></table></div>
+            <div class="editor-table-footer"><span>Showing 3 of 8 illustrative sample submissions</span><button class="editor-button editor-button-secondary" type="button" disabled>Next page</button></div>
+        </div>
+    </section>
+
+    <aside class="editor-stack">
+        <section class="editor-card">
+            <div class="editor-card-header"><div><h2>Selected Submission</h2><p>Sample preview · JLHR-016</p></div>@await Html.PartialAsync("_EditorStatusBadge", "Submitted")</div>
+            <div class="editor-card-body">
+                <span class="editor-table-id">SAMPLE · JLHR-016 · RESEARCH ARTICLE</span>
+                <h2 class="editor-record-title">Procedural Fairness in Automated Public Services</h2>
+                <p class="editor-record-meta"><span><strong>Author:</strong> Priya S. Raman</span><span><strong>Affiliation:</strong> Example University</span><span><strong>Received:</strong> 18 Oct 2026</span><span><strong>Suggested editor:</strong> Dr. Editor Morgan</span></p>
+                <p class="editor-abstract">This illustrative abstract examines procedural safeguards and access to meaningful review when public agencies rely on automated decision systems. It proposes a rights-based framework for notice, explanation, and human oversight.</p>
+                <div class="editor-keywords"><span class="editor-keyword">Administrative law</span><span class="editor-keyword">AI governance</span><span class="editor-keyword">Due process</span></div>
+                <h3 class="editor-section-title">Uploaded documents · sample</h3>
+                <div class="editor-file-card"><span class="editor-file-icon">DOCX</span><span><strong>JLHR-016-manuscript.docx</strong><small>Sample file · 428 KB · preview only</small></span></div>
+                <div class="editor-file-card mt-2"><span class="editor-file-icon">PDF</span><span><strong>JLHR-016-cover-letter.pdf</strong><small>Sample file · 124 KB · preview only</small></span></div>
+                <h3 class="editor-section-title mt-3">Submission checklist</h3>
+                <ul class="editor-check-list"><li>Journal scope information provided</li><li>Abstract and keywords present</li><li>Author declaration received</li><li class="pending">Similarity review pending · sample</li></ul>
+                <div class="editor-warning mt-3"><strong>Suggested handling editor:</strong> Dr. Editor Morgan · generated sample suggestion, not an assignment.</div>
+                <div class="editor-form-actions">
+                    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="InitialScreening">Start Initial Screening</a>
+                    <button class="editor-button" type="button" disabled>Send for Screening · Preview</button>
+                </div>
+            </div>
+        </section>
+    </aside>
+</div>

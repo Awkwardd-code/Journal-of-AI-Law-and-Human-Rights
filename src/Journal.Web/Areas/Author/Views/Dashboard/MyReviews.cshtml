@@ -1,0 +1,23 @@
+<section class="author-page-heading">
+    <div><p class="author-eyebrow">Editorial</p><h1>My Reviews</h1><p>Track sample review assignments and due dates. These records are illustrative and not active assignments.</p></div>
+</section>
+
+<section class="author-stat-grid">
+    <article class="author-stat-card"><div><p class="author-stat-label">In Progress</p><strong class="author-stat-value">02</strong><span class="author-stat-foot">Illustrative sample</span></div><span class="author-stat-icon orange">@await Html.PartialAsync("_DashboardIcon", "M12 8v5l3 2m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Submitted</p><strong class="author-stat-value">05</strong><span class="author-stat-foot">Illustrative sample</span></div><span class="author-stat-icon teal">@await Html.PartialAsync("_DashboardIcon", "m5 12 4 4L19 6")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Upcoming Due</p><strong class="author-stat-value">01</strong><span class="author-stat-foot">Illustrative sample</span></div><span class="author-stat-icon gold">@await Html.PartialAsync("_DashboardIcon", "M8 2v4m8-4v4M3 10h18M5 4h14v17H5z")</span></article>
+</section>
+
+<section class="author-card">
+    <div class="author-card-header"><div><h2>Review assignments</h2><p>Sample assignments only · no review can be submitted here</p></div><span class="author-preview-chip">Preview data</span></div>
+    <div class="author-card-body"><div class="author-filter-row"><input class="author-input" type="search" placeholder="Search reviews" aria-label="Search reviews" /><select class="author-select" aria-label="Filter review status"><option>All reviews</option><option>In progress</option><option>Submitted</option></select></div>
+        <div class="author-table-wrap"><table class="author-table">
+            <thead><tr><th>Manuscript</th><th>Research Area</th><th>Accepted</th><th>Due Date</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                <tr><td><span class="author-table-id">SAMPLE · RVW-009</span><span class="author-table-title">Platform Accountability and Content Moderation</span></td><td>Digital Regulation</td><td>05 Apr 2025</td><td>30 May 2025</td><td><span class="author-status status-review">In Progress</span></td><td><a class="author-row-action" asp-area="Author" asp-controller="Dashboard" asp-action="ReviewDetails">Continue</a></td></tr>
+                <tr><td><span class="author-table-id">SAMPLE · RVW-006</span><span class="author-table-title">Children's Rights in AI-Assisted Education</span></td><td>Children &amp; Technology</td><td>22 Mar 2025</td><td>04 Jun 2025</td><td><span class="author-status status-review">In Progress</span></td><td><a class="author-row-action" asp-area="Author" asp-controller="Dashboard" asp-action="ReviewDetails">Continue</a></td></tr>
+                <tr><td><span class="author-table-id">SAMPLE · RVW-003</span><span class="author-table-title">Data Protection Impact Assessments for AI</span></td><td>Privacy Law</td><td>02 Feb 2025</td><td>12 Mar 2025</td><td><span class="author-status status-accepted">Submitted</span></td><td><a class="author-row-action" asp-area="Author" asp-controller="Dashboard" asp-action="ReviewDetails">View</a></td></tr>
+            </tbody>
+        </table></div>
+    </div>
+</section>

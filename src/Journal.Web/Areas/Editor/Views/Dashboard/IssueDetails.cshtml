@@ -1,0 +1,20 @@
+@{
+    var issueId = Convert.ToString(ViewData["RecordId"]) ?? "VOL-04-ISS-01";
+}
+<section class="editor-page-heading">
+    <div><p class="editor-eyebrow">Issues &amp; Volumes · @issueId · sample issue</p><h1>Issue Details</h1><p>Manage article order and editorial introduction in this illustrative issue record.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="IssuesAndVolumes">&larr; Issues &amp; Volumes</a>
+</section>
+<div class="editor-grid-2">
+    <section class="editor-card"><div class="editor-card-body">
+        <span class="editor-table-id">JOURNAL OF AI LAW AND HUMAN RIGHTS · 2026</span><h2 class="editor-record-title">Volume 4 · Issue 1</h2>
+        <p class="editor-abstract">Sample issue title: Rights, Algorithms &amp; Public Life. This issue page is a private editorial preview; no public publication has been created.</p>
+        <dl class="editor-definition-list"><div><dt>Volume</dt><dd>4 · sample</dd></div><div><dt>Issue</dt><dd>1 · sample</dd></div><div><dt>Publication date</dt><dd>04 Dec 2026 · illustrative</dd></div><div><dt>Status</dt><dd><span class="editor-status status-published">Published · Preview</span></dd></div><div><dt>Article count</dt><dd>6 sample entries</dd></div></dl>
+        <div class="editor-form-actions"><button class="editor-button editor-button-secondary" type="button" disabled>Edit Issue · Preview</button><button class="editor-button" type="button" disabled>Preview Public Issue · Preview</button></div>
+    </div></section>
+    <section class="editor-card"><div class="editor-card-header"><div><h2>Editorial Introduction</h2><p>Sample issue introduction</p></div></div><div class="editor-card-body"><p class="editor-abstract">This illustrative issue brings together scholarship on rights, algorithmic systems, and public accountability. The sample introduction reflects the journal's multidisciplinary focus and is provided solely to demonstrate the issue layout.</p><p class="editor-form-help">No issue cover or introduction is published from this interface.</p></div></section>
+</div>
+<section class="editor-card mt-3"><div class="editor-card-header"><div><h2>Articles &amp; Ordering</h2><p>Article sequence is sample data</p></div><button class="editor-button editor-button-secondary" type="button" disabled>Add Article · Preview</button></div><div class="editor-card-body"><div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Order</th><th>Article</th><th>Authors</th><th>Type</th><th>Publication State</th><th>Action</th></tr></thead><tbody>
+    <tr><td>01</td><td><span class="editor-table-title">Transparency Standards for High-Impact Artificial Intelligence</span></td><td>Dr. Noor El-Sayed</td><td>Research Article</td><td>Published · sample</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ArticleDetails" asp-route-id="SAMPLE-JLHR-008">Open</a></td></tr>
+    <tr><td>02</td><td><span class="editor-table-title">Human Oversight in Automated Adjudication</span></td><td>Prof. M. Laurent</td><td>Review Article</td><td>Published · sample</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ArticleDetails" asp-route-id="SAMPLE-JLHR-006">Open</a></td></tr>
+</tbody></table></div></div></section>

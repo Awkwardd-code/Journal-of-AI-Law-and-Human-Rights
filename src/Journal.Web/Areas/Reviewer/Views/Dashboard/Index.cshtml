@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Reviewer Overview";
+}
+
+<section>
+    <div class="workspace-page-heading">
+        <div>
+            <p class="workspace-eyebrow">Reviewer Workspace</p>
+            <h1>Overview</h1>
+            <p>A prepared space for review assignments, review history, and reviewer information.</p>
+        </div>
+    </div>
+
+    <div class="workspace-notice" role="status">
+        <span aria-hidden="true">i</span>
+        <span><strong>UI preview only.</strong> Sign-in, manuscript assignments, and review actions are not connected.</span>
+    </div>
+
+    <div class="workspace-card-grid">
+        <a class="workspace-card" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments">
+            <div>
+                <h2>Assigned Manuscripts</h2>
+                <p>Future workspace for invited and active manuscript reviews.</p>
+            </div>
+            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="workspace-card" asp-area="Reviewer" asp-controller="Dashboard" asp-action="History">
+            <div>
+                <h2>Review History</h2>
+                <p>Future archive of completed reviews and recommendations.</p>
+            </div>
+            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="workspace-card" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Profile">
+            <div>
+                <h2>Reviewer Profile</h2>
+                <p>Future profile and areas of research expertise.</p>
+            </div>
+            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="workspace-card" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Notifications">
+            <div>
+                <h2>Notifications</h2>
+                <p>Future review requests and journal notifications.</p>
+            </div>
+            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
+        </a>
+    </div>
+</section>

@@ -1,0 +1,63 @@
+@{
+    ViewData["Title"] = "Admin Overview";
+}
+
+<section>
+    <div class="workspace-page-heading">
+        <div>
+            <p class="workspace-eyebrow">Admin Workspace</p>
+            <h1>Overview</h1>
+            <p>Prepare and organize the journal’s editorial and publishing operations.</p>
+        </div>
+    </div>
+
+    <div class="workspace-notice" role="status">
+        <span aria-hidden="true">i</span>
+        <span><strong>UI preview only.</strong> Authentication, data, and administrative actions are not connected.</span>
+    </div>
+
+    <div class="workspace-card-grid">
+        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="Users">
+            <div>
+                <h2>Users &amp; Roles</h2>
+                <p>Future user, role, and permission management.</p>
+            </div>
+            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="EditorialBoard">
+            <div>
+                <h2>Editorial Board</h2>
+                <p>Future editorial team and board management.</p>
+            </div>
+            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="Publications">
+            <div>
+                <h2>Articles &amp; Issues</h2>
+                <p>Future publication, volume, and issue preparation.</p>
+            </div>
+            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="Content">
+            <div>
+                <h2>Website Content</h2>
+                <p>Future journal pages and announcement management.</p>
+            </div>
+            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="Settings">
+            <div>
+                <h2>Journal Settings</h2>
+                <p>Future journal and application configuration.</p>
+            </div>
+            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
+        </a>
+        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="Activity">
+            <div>
+                <h2>Activity Log</h2>
+                <p>Future operational and administrative activity records.</p>
+            </div>
+            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
+        </a>
+    </div>
+</section>
