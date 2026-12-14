@@ -1,0 +1,39 @@
+@model Journal.Web.Controllers.ReviewerApplicationFormModel
+@{
+    ViewData["Title"] = "Apply as Reviewer";
+}
+<section class="journal-page-hero">
+    <div class="container">
+        <p class="journal-page-eyebrow">Peer review</p>
+        <h1>Apply as a Reviewer</h1>
+        <p>Join the journal's scholarly review community by providing your expertise and qualifications.</p>
+    </div>
+</section>
+<section class="container journal-page-content public-form-layout">
+    <aside>
+        <h2>Reviewer responsibilities</h2>
+        <p>Reviewers are asked to provide timely, confidential, evidence-based assessments in their areas of expertise.</p>
+        <a class="story-link" href="/peer-review">Read peer review policy <span aria-hidden="true">&rarr;</span></a>
+    </aside>
+    <form method="post" enctype="multipart/form-data" class="journal-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        @if (TempData["Success"] is string success) { <div class="journal-success-inline">@success</div> }
+        <div class="form-row">
+            <div><label asp-for="FullName"></label><input asp-for="FullName" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+            <div><label asp-for="Email"></label><input asp-for="Email" type="email" /><span asp-validation-for="Email" class="text-danger"></span></div>
+        </div>
+        <div class="form-row">
+            <div><label asp-for="Affiliation"></label><input asp-for="Affiliation" /></div>
+            <div><label asp-for="AcademicPosition"></label><input asp-for="AcademicPosition" /></div>
+        </div>
+        <label asp-for="AreasOfExpertise">Areas of expertise (comma-separated)</label><input asp-for="AreasOfExpertise" /><span asp-validation-for="AreasOfExpertise" class="text-danger"></span>
+        <label asp-for="Qualifications"></label><textarea asp-for="Qualifications" rows="3"></textarea>
+        <label asp-for="Biography"></label><textarea asp-for="Biography" rows="6"></textarea><span asp-validation-for="Biography" class="text-danger"></span>
+        <label asp-for="ProfileUrl">ORCID or professional profile URL</label><input asp-for="ProfileUrl" type="url" /><span asp-validation-for="ProfileUrl" class="text-danger"></span>
+        <label asp-for="CvFile">CV</label><input asp-for="CvFile" type="file" accept=".pdf,.doc,.docx" /><span asp-validation-for="CvFile" class="text-danger"></span>
+        <label class="check-label"><input asp-for="Declaration" type="checkbox" /> I confirm that the information provided is accurate and that I can assess confidential manuscripts responsibly.</label>
+        <span asp-validation-for="Declaration" class="text-danger"></span>
+        <button type="submit" class="btn btn-reviewer">Submit application</button>
+    </form>
+</section>

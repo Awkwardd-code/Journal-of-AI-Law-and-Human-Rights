@@ -14,6 +14,7 @@ public static class DependencyInjection
             configuration.GetSection(MongoDbSettings.SectionName));
         services.AddSingleton<MongoDbContext>();
         services.AddSingleton<MongoIndexConfiguration>();
+        services.AddSingleton<Journal.Core.IPublicJournalRepository, MongoPublicJournalRepository>();
 
         return services;
     }

@@ -1,0 +1,42 @@
+@model Journal.Core.Author
+@{
+    ViewData["Title"] = Model.Name;
+    var articles = ViewData["Articles"] as IReadOnlyList<Journal.Core.Article> ?? [];
+}
+<section class="journal-page-hero">
+    <div class="container">
+        <p class="journal-page-eyebrow">Author profile</p>
+        <h1>@Model.Name</h1>
+        @if (!string.IsNullOrWhiteSpace(Model.Affiliation)) { <p>@Model.Affiliation</p> }
+    </div>
+</section>
+<section class="container journal-page-content">
+    <nav aria-label="Breadcrumb" class="breadcrumb-trail"><a href="/authors">Authors</a> / @Model.Name</nav>
+    <div class="author-profile-grid">
+        <div>
+            @if (!string.IsNullOrWhiteSpace(Model.Biography))
+            { <section class="journal-content-section"><h2>Biography</h2><p>@Model.Biography</p></section> }
+            @if (Model.ResearchInterests.Length > 0)
+            { <section class="journal-content-section"><h2>Research interests</h2><p>@string.Join(", ", Model.ResearchInterests)</p></section> }
+        </div>
+        <aside class="article-sidebar">
+            @if (!string.IsNullOrWhiteSpace(Model.Orcid))
+            { <p><strong>ORCID:</strong> <a href="@Model.Orcid" target="_blank" rel="noopener">@Model.Orcid</a></p> }
+            <p><strong>Published articles:</strong> @articles.Count</p>
+        </aside>
+    </div>
+    <section class="journal-content-section">
+        <h2>Published articles</h2>
+        @if (articles.Count == 0)
+        { <div class="journal-empty-state">No published articles are associated with this profile.</div> }
+        else
+        {
+            <div class="article-list">
+                @foreach (var article in articles)
+                {
+                    <article><p class="story-category">@article.Category</p><h3><a href="/articles/@article.Slug">@article.Title</a></h3></article>
+                }
+            </div>
+        }
+    </section>
+</section>

@@ -1,0 +1,40 @@
+@model Journal.Core.JournalIssue
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["ActiveNavigation"] = "Archive";
+    var articles = ViewData["Articles"] as IReadOnlyList<Journal.Core.Article> ?? [];
+}
+<section class="journal-page-hero">
+    <div class="container">
+        <p class="journal-page-eyebrow">Volume @Model.Volume · Issue @Model.IssueNumber</p>
+        <h1>@Model.Title</h1>
+        @if (Model.PublicationDate.HasValue)
+        { <p>Published @Model.PublicationDate.Value.ToString("MMMM d, yyyy")</p> }
+    </div>
+</section>
+<section class="container journal-page-content">
+    <nav aria-label="Breadcrumb" class="breadcrumb-trail"><a href="/archive">Archive</a> / @Model.Title</nav>
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    { <section class="journal-content-section"><p class="lead">@Model.Description</p></section> }
+    <section class="journal-content-section">
+        <h2>Articles</h2>
+        @if (articles.Count == 0)
+        { <div class="journal-empty-state">No published articles are assigned to this issue.</div> }
+        else
+        {
+            <div class="article-list">
+                @foreach (var article in articles)
+                {
+                    <article>
+                        <p class="story-category">@article.Category</p>
+                        <h3><a href="/articles/@article.Slug">@article.Title</a></h3>
+                        <p>@string.Join(", ", article.AuthorNames)</p>
+                        <a class="story-link" href="/articles/@article.Slug">Read article <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+    @if (!string.IsNullOrWhiteSpace(Model.PdfUrl))
+    { <section class="journal-content-section"><a class="btn btn-reviewer" href="@Model.PdfUrl" target="_blank" rel="noopener">Download issue PDF</a></section> }
+</section>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title desc">
+  <title id="title">Digital rights</title>
+  <desc id="desc">A secure digital network represented by connected nodes and a protected data symbol.</desc>
+  <defs>
+    <linearGradient id="network" x2="1" y2="1">
+      <stop stop-color="#173d45"/>
+      <stop offset="1" stop-color="#172b33"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" fill="url(#network)"/>
+  <path d="M0 285 160 185l105 59 150-145 185 103" fill="none" stroke="#3b7773" stroke-width="3" opacity=".55"/>
+  <g fill="#4f8e84" opacity=".65">
+    <circle cx="75" cy="94" r="45"/><circle cx="506" cy="68" r="60"/><circle cx="450" cy="285" r="84"/>
+  </g>
+  <g stroke="#9cc5b2" stroke-width="3" opacity=".6">
+    <path d="m96 120 90 65 104-86 94 82 75-83M186 185l20 82 84-83 43 89m-43-172 34-51m-34 51-76-67m76 67 83-46"/>
+  </g>
+  <g fill="#d6b46a" stroke="#f3f0e5" stroke-width="4">
+    <circle cx="96" cy="120" r="10"/><circle cx="186" cy="185" r="11"/><circle cx="290" cy="99" r="13"/>
+    <circle cx="384" cy="181" r="10"/><circle cx="459" cy="98" r="12"/><circle cx="206" cy="267" r="9"/><circle cx="333" cy="273" r="9"/>
+  </g>
+  <path d="M269 174v-15a21 21 0 0 1 42 0v15" fill="none" stroke="#f3f0e5" stroke-width="8"/>
+  <rect x="258" y="169" width="64" height="52" rx="8" fill="#f3f0e5"/>
+  <circle cx="290" cy="190" r="6" fill="#4d806e"/>
+  <path d="M290 196v11" stroke="#4d806e" stroke-linecap="round" stroke-width="5"/>
+</svg>

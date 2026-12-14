@@ -1,0 +1,12 @@
+@{
+    ViewData["Title"] = "Submission received";
+}
+<section class="container journal-page-content">
+    <div class="journal-success-state">
+        <p class="journal-page-eyebrow">Submission received</p>
+        <h1>Thank you for your submission</h1>
+        <p>Your manuscript has been saved. Keep this reference for correspondence:</p>
+        <strong class="submission-reference">@ViewData["ReferenceNumber"]</strong>
+        <div class="mt-4"><a class="btn btn-reviewer" href="/guideline">Review author guidelines</a></div>
+    </div>
+</section>

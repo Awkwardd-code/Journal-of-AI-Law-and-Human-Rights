@@ -1,63 +1,178 @@
 @{
-    ViewData["Title"] = "Admin Overview";
+    ViewData["Title"] = "Dashboard";
+    ViewData["AdminPageId"] = "dashboard";
+    var today = DateTime.Now.ToString("dddd, MMMM d, yyyy");
 }
 
-<section>
-    <div class="workspace-page-heading">
+<section class="admin-page">
+    <header class="admin-page-heading admin-dashboard-welcome">
         <div>
-            <p class="workspace-eyebrow">Admin Workspace</p>
-            <h1>Overview</h1>
-            <p>Prepare and organize the journal’s editorial and publishing operations.</p>
+            <p class="admin-eyebrow">Platform overview</p>
+            <h1>Welcome back, Administrator</h1>
+            <p>Manage journal operations, users, publications and platform administration from one place.</p>
         </div>
+        <div class="admin-welcome-actions">
+            <span class="admin-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>@today</span>
+            <a class="admin-button admin-button-primary" href="/Admin/Dashboard/Workspace/add-user"><span aria-hidden="true">+</span> Add New User</a>
+            <a class="admin-button admin-button-secondary" href="/" target="_blank" rel="noopener">View Website <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
+
+    <section class="admin-editorial-feature" aria-label="Journal visual preview">
+        <div class="admin-editorial-copy">
+            <span class="admin-feature-kicker"><span></span> Journal workspace</span>
+            <h2>Law, technology<br />&amp; human rights.</h2>
+            <p>Explore the journal’s research themes and visual assets from one administrative workspace.</p>
+            <a class="admin-feature-link" href="/Admin/Dashboard/Workspace/categories">Explore research areas <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="admin-feature-artwork">
+            <a href="/Admin/Dashboard/Workspace/categories" aria-label="Explore the digital rights research area">
+                <img src="~/images/topic-digital-rights.svg" alt="Abstract digital network artwork" />
+                <span>Digital rights</span>
+            </a>
+            <a href="/Admin/Dashboard/Workspace/categories" aria-label="Explore the constitutional law research area">
+                <img src="~/images/topic-constitutional-law.svg" alt="Illustrative constitutional law artwork" />
+                <span>Constitutional law</span>
+            </a>
+            <a href="/Admin/Dashboard/Workspace/categories" aria-label="Explore the digital evidence research area">
+                <img src="~/images/topic-evidence-law.svg" alt="Illustrative evidence law artwork" />
+                <span>Digital evidence</span>
+            </a>
+        </div>
+    </section>
+
+    <div class="admin-section-heading">
+        <div><h2>Journal snapshot</h2><p>Live identity and workflow records are not connected in this preview.</p></div>
+        <span class="admin-preview-chip"><span></span> Preview data</span>
     </div>
 
-    <div class="workspace-notice" role="status">
-        <span aria-hidden="true">i</span>
-        <span><strong>UI preview only.</strong> Authentication, data, and administrative actions are not connected.</span>
+    <section class="admin-kpi-grid" aria-label="Platform summary metrics">
+        <article class="admin-kpi-card">
+            <div class="admin-kpi-top"><span>Total users</span><span class="admin-kpi-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/></svg></span></div>
+            <strong>—</strong><p>Account records not connected</p>
+        </article>
+        <article class="admin-kpi-card">
+            <div class="admin-kpi-top"><span>Active authors</span><span class="admin-kpi-icon teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20a8 8 0 0 1 16 0M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg></span></div>
+            <strong>—</strong><p>Author account data unavailable</p>
+        </article>
+        <article class="admin-kpi-card">
+            <div class="admin-kpi-top"><span>Registered reviewers</span><span class="admin-kpi-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M3 21v-2a6 6 0 0 1 12 0v2m3-13 2 2 4-4"/></svg></span></div>
+            <strong>—</strong><p>Reviewer account data unavailable</p>
+        </article>
+        <article class="admin-kpi-card">
+            <div class="admin-kpi-top"><span>Active editors</span><span class="admin-kpi-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 4 4 4M4 20l4-1 12-12a2.8 2.8 0 0 0-4-4L4 15Z"/></svg></span></div>
+            <strong>—</strong><p>Editor account data unavailable</p>
+        </article>
+        <article class="admin-kpi-card">
+            <div class="admin-kpi-top"><span>Total manuscripts</span><span class="admin-kpi-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v5h5M10 12h6m-6 4h6"/></svg></span></div>
+            <strong>—</strong><p>Submission records unavailable</p>
+        </article>
+        <article class="admin-kpi-card">
+            <div class="admin-kpi-top"><span>Published articles</span><span class="admin-kpi-icon teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span></div>
+            <strong>—</strong><p>Publication records not connected</p>
+        </article>
+        <article class="admin-kpi-card">
+            <div class="admin-kpi-top"><span>Pending applications</span><span class="admin-kpi-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+            <strong>—</strong><p>Application records unavailable</p>
+        </article>
+        <article class="admin-kpi-card">
+            <div class="admin-kpi-top"><span>Admin actions</span><span class="admin-kpi-icon rose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/><path d="M12 8v5m0 3h.01"/></svg></span></div>
+            <strong>—</strong><p>Approval queue unavailable</p>
+        </article>
+    </section>
+
+    <div class="admin-section-heading admin-analytics-heading">
+        <div><h2>Platform analytics</h2><p>Illustrative visualizations only; not based on journal activity.</p></div>
+        <label class="admin-select-label">Period
+            <select class="admin-select" data-admin-chart-range aria-label="Illustrative chart range">
+                <option value="6m">Last 6 months</option><option value="12m">Last 12 months</option><option value="year">This year</option>
+            </select>
+        </label>
     </div>
 
-    <div class="workspace-card-grid">
-        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="Users">
-            <div>
-                <h2>Users &amp; Roles</h2>
-                <p>Future user, role, and permission management.</p>
+    <section class="admin-chart-grid" aria-label="Illustrative analytics">
+        <article class="admin-panel admin-chart-panel admin-chart-wide">
+            <div class="admin-panel-heading"><div><h3>User registration overview</h3><p data-admin-chart-caption>Illustrative sample · not journal registration data</p></div><button class="admin-icon-button" type="button" aria-label="More chart options" data-preview-action>···</button></div>
+            <div class="admin-chart-area">
+                <div class="admin-chart-ylabels"><span>40</span><span>30</span><span>20</span><span>10</span><span>0</span></div>
+                <svg class="admin-line-chart" viewBox="0 0 720 210" role="img" aria-label="Illustrative sample chart showing author, reviewer, and editor trends">
+                    <defs><linearGradient id="adminChartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#356fa5" stop-opacity=".18"/><stop offset="1" stop-color="#356fa5" stop-opacity="0"/></linearGradient></defs>
+                    <path class="admin-grid-line" d="M0 12H720M0 55H720M0 98H720M0 141H720M0 184H720"/>
+                    <g data-admin-series="authors">
+                        <path data-admin-area d="M0 146 90 126 180 137 270 87 360 105 450 54 540 74 630 35 720 51V184H0Z" fill="url(#adminChartFill)"/>
+                        <path class="admin-line-primary" data-admin-line d="M0 146 90 126 180 137 270 87 360 105 450 54 540 74 630 35 720 51"/>
+                        <g class="admin-line-dots" data-admin-dots></g>
+                    </g>
+                    <g data-admin-series="reviewers"><path class="admin-line-secondary" data-admin-line d="M0 164 90 151 180 158 270 131 360 140 450 112 540 124 630 97 720 108"/></g>
+                    <g data-admin-series="editors"><path class="admin-line-tertiary" data-admin-line d="M0 176 90 171 180 174 270 161 360 167 450 149 540 158 630 142 720 151"/></g>
+                </svg>
+                <div class="admin-chart-xlabels" data-admin-chart-labels><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span></div>
             </div>
-            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="EditorialBoard">
-            <div>
-                <h2>Editorial Board</h2>
-                <p>Future editorial team and board management.</p>
+            <div class="admin-chart-legend" aria-label="Toggle sample chart series">
+                <button type="button" data-admin-series-toggle="authors" aria-pressed="true"><i class="legend-blue"></i>Authors · sample</button>
+                <button type="button" data-admin-series-toggle="reviewers" aria-pressed="true"><i class="legend-teal"></i>Reviewers · sample</button>
+                <button type="button" data-admin-series-toggle="editors" aria-pressed="true"><i class="legend-violet"></i>Editors · sample</button>
             </div>
-            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="Publications">
-            <div>
-                <h2>Articles &amp; Issues</h2>
-                <p>Future publication, volume, and issue preparation.</p>
+            <span class="visually-hidden" data-admin-chart-status aria-live="polite"></span>
+        </article>
+
+        <article class="admin-panel admin-chart-panel">
+            <div class="admin-panel-heading"><div><h3>Manuscript overview</h3><p>Sample distribution · not live records</p></div><button class="admin-icon-button" type="button" aria-label="More chart options" data-preview-action>···</button></div>
+            <div class="admin-donut-wrap">
+                <div class="admin-donut"><div><strong>Preview</strong><span>sample only</span></div></div>
+                <ul class="admin-legend-list">
+                    <li><i class="legend-blue"></i>Submitted <span>—</span></li>
+                    <li><i class="legend-teal"></i>Under review <span>—</span></li>
+                    <li><i class="legend-amber"></i>Revision required <span>—</span></li>
+                    <li><i class="legend-violet"></i>Accepted <span>—</span></li>
+                    <li><i class="legend-rose"></i>Rejected / published <span>—</span></li>
+                </ul>
             </div>
-            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="Content">
-            <div>
-                <h2>Website Content</h2>
-                <p>Future journal pages and announcement management.</p>
+            <p class="admin-chart-footnote">Connect submission records to display actual status totals.</p>
+        </article>
+
+        <article class="admin-panel admin-chart-panel">
+            <div class="admin-panel-heading"><div><h3>Publication activity</h3><p>Illustrative monthly sample</p></div><span class="admin-status admin-status-neutral">Preview</span></div>
+            <div class="admin-bar-chart" role="img" aria-label="Illustrative monthly publication activity sample">
+                <div><i style="--bar-height: 34%" title="January · illustrative"></i><span>Jan</span></div><div><i style="--bar-height: 48%" title="February · illustrative"></i><span>Feb</span></div><div><i style="--bar-height: 41%" title="March · illustrative"></i><span>Mar</span></div><div><i style="--bar-height: 66%" title="April · illustrative"></i><span>Apr</span></div><div><i style="--bar-height: 54%" title="May · illustrative"></i><span>May</span></div><div><i style="--bar-height: 80%" title="June · illustrative"></i><span>Jun</span></div><div><i style="--bar-height: 62%" title="July · illustrative"></i><span>Jul</span></div><div><i style="--bar-height: 92%" title="August · illustrative"></i><span>Aug</span></div>
             </div>
-            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="Settings">
-            <div>
-                <h2>Journal Settings</h2>
-                <p>Future journal and application configuration.</p>
+        </article>
+
+        <article class="admin-panel admin-chart-panel">
+            <div class="admin-panel-heading"><div><h3>User distribution</h3><p>Role data unavailable</p></div><span class="admin-status admin-status-neutral">Not connected</span></div>
+            <div class="admin-role-empty"><span class="admin-role-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87"/></svg></span><div><strong>No role metrics yet</strong><p>Connect account data to display role distribution.</p></div></div>
+        </article>
+    </section>
+
+    <section class="admin-dashboard-lower">
+        <article class="admin-panel admin-activity-panel">
+            <div class="admin-panel-heading"><div><h2>Recent administrative activity</h2><p>Examples only · no audit events recorded</p></div><a class="admin-inline-link" href="/Admin/Dashboard/Workspace/audit-logs">View audit logs <span aria-hidden="true">→</span></a></div>
+            <div class="admin-activity-list">
+                <div class="admin-activity-row"><span class="admin-activity-icon blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg></span><div><strong>New user registration</strong><p>Illustrative activity item · actor and timestamp unavailable</p></div><span class="admin-status admin-status-info">User</span></div>
+                <div class="admin-activity-row"><span class="admin-activity-icon amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16h16V8Z"/><path d="M14 2v6h6"/></svg></span><div><strong>Reviewer application</strong><p>Illustrative activity item · no application record connected</p></div><span class="admin-status admin-status-warning">Application</span></div>
+                <div class="admin-activity-row"><span class="admin-activity-icon teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg></span><div><strong>Website content update</strong><p>Illustrative activity item · no content event recorded</p></div><span class="admin-status admin-status-neutral">Content</span></div>
+                <div class="admin-activity-row"><span class="admin-activity-icon violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/></svg></span><div><strong>Administrative settings change</strong><p>Illustrative activity item · no audit record available</p></div><span class="admin-status admin-status-info">Settings</span></div>
             </div>
-            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="workspace-card" asp-area="Admin" asp-controller="Dashboard" asp-action="Activity">
-            <div>
-                <h2>Activity Log</h2>
-                <p>Future operational and administrative activity records.</p>
-            </div>
-            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
-        </a>
-    </div>
+        </article>
+
+        <aside class="admin-panel admin-pending-panel">
+            <div class="admin-panel-heading"><div><h2>Pending actions</h2><p>Queues are not connected to live records.</p></div><span class="admin-pending-count">—</span></div>
+            <a class="admin-pending-item" href="/Admin/Dashboard/Workspace/user-applications"><span class="admin-pending-mark amber">!</span><span><strong>User applications</strong><small>Application records unavailable</small></span><span aria-hidden="true">→</span></a>
+            <a class="admin-pending-item" href="/Admin/Dashboard/Workspace/pending-approvals"><span class="admin-pending-mark blue">◷</span><span><strong>Pending approvals</strong><small>Approval status unavailable</small></span><span aria-hidden="true">→</span></a>
+            <a class="admin-pending-item" href="/Admin/Dashboard/Workspace/announcements"><span class="admin-pending-mark teal">i</span><span><strong>Content requiring attention</strong><small>No attention items connected</small></span><span aria-hidden="true">→</span></a>
+            <a class="admin-pending-item" href="/Admin/Dashboard/Workspace/security-settings"><span class="admin-pending-mark rose">!</span><span><strong>Security settings</strong><small>Authentication status unavailable</small></span><span aria-hidden="true">→</span></a>
+        </aside>
+    </section>
+
+    <section class="admin-quick-actions">
+        <div class="admin-section-heading"><div><h2>Quick actions</h2><p>Frontend navigation previews; actions do not change platform data.</p></div></div>
+        <div class="admin-quick-grid">
+            <a href="/Admin/Dashboard/Workspace/add-user"><span class="admin-quick-icon blue">+</span><span><strong>Add new user</strong><small>Open the account form preview</small></span><span aria-hidden="true">↗</span></a>
+            <a href="/Admin/Dashboard/Workspace/editors"><span class="admin-quick-icon violet">E</span><span><strong>Create editor account</strong><small>Review editor account interface</small></span><span aria-hidden="true">↗</span></a>
+            <a href="/Admin/Dashboard/Workspace/user-applications"><span class="admin-quick-icon amber">✓</span><span><strong>Review applications</strong><small>Open the review queue preview</small></span><span aria-hidden="true">↗</span></a>
+            <a href="/Admin/Dashboard/Workspace/roles-permissions"><span class="admin-quick-icon teal">⌘</span><span><strong>Manage roles</strong><small>View the permission matrix</small></span><span aria-hidden="true">↗</span></a>
+            <a href="/Admin/Dashboard/Workspace/articles"><span class="admin-quick-icon blue">▤</span><span><strong>Manage journal content</strong><small>Browse journal management</small></span><span aria-hidden="true">↗</span></a>
+            <a href="/Admin/Dashboard/Workspace/audit-logs"><span class="admin-quick-icon rose">≡</span><span><strong>View audit logs</strong><small>Open the audit interface preview</small></span><span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
 </section>

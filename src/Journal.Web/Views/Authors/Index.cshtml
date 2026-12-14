@@ -1,0 +1,36 @@
+@model IReadOnlyList<Journal.Core.Author>
+@{
+    ViewData["Title"] = "Authors";
+}
+<section class="journal-page-hero">
+    <div class="container">
+        <p class="journal-page-eyebrow">Contributors</p>
+        <h1>Authors</h1>
+        <p>Explore the scholars contributing research to the journal.</p>
+    </div>
+</section>
+<section class="container journal-page-content">
+    @if (Model.Count == 0)
+    {
+        <div class="journal-empty-state">
+            <h2>No author records available</h2>
+            <p>Author profiles and publication records will appear after they are added to the journal.</p>
+        </div>
+    }
+    else
+    {
+        <div class="author-grid">
+            @foreach (var author in Model)
+            {
+                <article class="author-card">
+                    <h2><a href="/authors/@author.Id">@author.Name</a></h2>
+                    @if (!string.IsNullOrWhiteSpace(author.Affiliation))
+                    { <p>@author.Affiliation</p> }
+                    @if (!string.IsNullOrWhiteSpace(author.Biography))
+                    { <p>@(author.Biography.Length > 180 ? author.Biography[..180] + "..." : author.Biography)</p> }
+                    <a class="story-link" href="/authors/@author.Id">View profile <span aria-hidden="true">&rarr;</span></a>
+                </article>
+            }
+        </div>
+    }
+</section>

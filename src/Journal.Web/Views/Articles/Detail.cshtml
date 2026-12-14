@@ -1,0 +1,53 @@
+@model Journal.Core.Article
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["ActiveNavigation"] = "Archive";
+    var related = ViewData["Related"] as IReadOnlyList<Journal.Core.Article> ?? [];
+}
+<article class="container article-detail">
+    <nav aria-label="Breadcrumb" class="breadcrumb-trail"><a href="/articles">Articles</a> / @Model.Title</nav>
+    <header class="article-detail-header">
+        <p class="story-category">@Model.Category</p>
+        <h1>@Model.Title</h1>
+        <p class="article-authors">@string.Join(", ", Model.AuthorNames)</p>
+        @if (Model.PublicationDate.HasValue)
+        { <p>Published @Model.PublicationDate.Value.ToString("MMMM d, yyyy")</p> }
+    </header>
+    <div class="article-detail-grid">
+        <div>
+            @if (!string.IsNullOrWhiteSpace(Model.Abstract))
+            {
+                <section class="journal-content-section"><h2>Abstract</h2><p>@Model.Abstract</p></section>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.FullText))
+            {
+                <section class="journal-content-section"><h2>Article</h2><div class="article-full-text">@Model.FullText</div></section>
+            }
+            else
+            { <section class="journal-content-section"><h2>Article text</h2><p>The full article text or PDF will be published with this record.</p></section> }
+        </div>
+        <aside class="article-sidebar">
+            <h2>Article information</h2>
+            @if (!string.IsNullOrWhiteSpace(Model.Doi)) { <p><strong>DOI:</strong> @Model.Doi</p> }
+            @if (!string.IsNullOrWhiteSpace(Model.ArticleType)) { <p><strong>Type:</strong> @Model.ArticleType</p> }
+            @if (Model.Keywords.Length > 0) { <p><strong>Keywords:</strong><br />@string.Join(", ", Model.Keywords)</p> }
+            @if (!string.IsNullOrWhiteSpace(Model.PdfUrl))
+            { <a class="btn btn-reviewer w-100" href="@Model.PdfUrl" target="_blank" rel="noopener">Download PDF</a> }
+        </aside>
+    </div>
+    @if (related.Count > 0)
+    {
+        <section class="journal-content-section">
+            <h2>Related articles</h2>
+            <div class="publication-grid">
+                @foreach (var article in related)
+                {
+                    <article class="publication-card">
+                        <p class="story-category">@article.Category</p>
+                        <h3><a href="/articles/@article.Slug">@article.Title</a></h3>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+</article>

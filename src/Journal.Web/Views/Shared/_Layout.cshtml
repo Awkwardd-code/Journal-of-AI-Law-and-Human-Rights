@@ -59,68 +59,76 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container footer-main">
-            <div class="row gy-5">
-                <div class="col-12 col-md-6 col-xl-3 footer-about">
-                    <a class="footer-brand" href="/" aria-label="Journal of AI Law and Human Rights home">
-                        <img src="~/images/journal-mark.svg" alt="" class="footer-brand-mark" />
-                        <span>Journal of AI Law<br />and Human Rights</span>
+        <section class="footer-update-band" aria-labelledby="footer-update-title">
+            <div class="container footer-update-inner">
+                <div>
+                    <p class="home-eyebrow">A thoughtful read, occasionally</p>
+                    <h2 id="footer-update-title">Ideas worth keeping up with.</h2>
+                    <p>Updates on new research, calls for papers, and perspectives from the journal.</p>
+                </div>
+                <form class="footer-subscribe-form" aria-describedby="footer-newsletter-note">
+                    <label class="visually-hidden" for="footer-newsletter-email">Your email address</label>
+                    <input id="footer-newsletter-email" type="email" placeholder="Your email address" disabled />
+                    <button type="button" disabled>Coming soon</button>
+                    <p id="footer-newsletter-note" class="footer-newsletter-message">Newsletter sign-up is not available yet. We will share updates here when it is ready.</p>
+                </form>
+                <div class="footer-update-links">
+                    <span>Have an idea to share?</span>
+                    <a href="/submissions">Become a contributor <span aria-hidden="true">&rarr;</span></a>
+                    <a href="/about">Explore the journal <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container footer-main-dark">
+            <div class="footer-about-dark">
+                <a class="footer-brand footer-brand-light" href="/" aria-label="Journal of AI Law and Human Rights home">
+                    <img src="~/images/journal-mark.svg" alt="" class="footer-brand-mark" />
+                    <span>Journal of AI Law<br />&amp; Human Rights</span>
+                </a>
+                <p class="footer-tagline">Research. Ethics. Humanity.</p>
+                <p class="footer-description">An independent scholarly home for law, artificial intelligence, and human rights.</p>
+                <div class="footer-socials footer-socials-dark" aria-label="Journal links">
+                    <a href="/about" aria-label="About the journal">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
                     </a>
-                    <p class="footer-description">
-                        A scholarly journal exploring the intersection of artificial intelligence,
-                        law, human rights, and digital society.
-                    </p>
-                    <div class="footer-socials" aria-label="Journal links">
-                        <a href="/about" aria-label="About the journal">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
-                        </a>
-                        <a href="/authors" aria-label="Information for authors">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-                        </a>
-                        <a href="/archive" aria-label="Journal archive">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></svg>
-                        </a>
-                    </div>
+                    <a href="/authors" aria-label="Author directory">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
+                    </a>
+                    <a href="/archive" aria-label="Journal archive">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></svg>
+                    </a>
                 </div>
+            </div>
 
-                <div class="col-6 col-md-3 col-xl-2 footer-column">
-                    <h2>Quick Links</h2>
-                    <ul>
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/articles">Articles</a></li>
-                        <li><a href="/authors">Authors</a></li>
-                        <li><a href="/archive">Archive</a></li>
-                        <li><a href="/about">About</a></li>
-                        <li><a asp-area="Identity" asp-controller="Account" asp-action="Login">Sign in</a></li>
-                    </ul>
-                </div>
+            <nav class="footer-column" aria-label="Quick links">
+                <h2>Quick links</h2>
+                <a href="/">Home</a>
+                <a href="/articles">Articles</a>
+                <a href="/authors">Authors</a>
+                <a href="/archive">Archive</a>
+                <a href="/about">About</a>
+            </nav>
 
-                <div class="col-6 col-md-3 col-xl-2 footer-column">
-                    <h2>Resources</h2>
-                    <ul>
-                        <li><a href="/about">About the Journal</a></li>
-                        <li><a href="/about#policies">Policies</a></li>
-                        <li><a href="/about#ethics">Publication Ethics</a></li>
-                        <li><a href="/about#privacy">Privacy</a></li>
-                    </ul>
-                </div>
+            <nav class="footer-column" aria-label="Resources">
+                <h2>Resources</h2>
+                <a href="/guidelines">Author guidelines</a>
+                <a href="/call-for-papers">Call for papers</a>
+                <a href="/editorial-board">Editorial board</a>
+                <a href="/ethics">Publication ethics</a>
+                <a href="/peer-review">Peer review</a>
+            </nav>
 
-                <div class="col-12 col-md-6 col-xl-2 footer-column footer-contact">
-                    <h2>Contact Us</h2>
-                    <p>Questions, feedback, or collaboration enquiries are welcome.</p>
-                </div>
+            <div class="footer-column footer-contact">
+                <h2>Contact us</h2>
+                <p>Questions, feedback, or collaboration enquiries are welcome.</p>
+                <a href="/contact">Send us a message <span aria-hidden="true">&rarr;</span></a>
+            </div>
 
-                <div class="col-12 col-md-6 col-xl-3 footer-column footer-newsletter">
-                    <h2>Journal Updates</h2>
-                    <p>Stay informed about new issues and journal announcements.</p>
-                    <form>
-                        <label class="visually-hidden" for="newsletter-email">Your email address</label>
-                        <input id="newsletter-email" class="form-control" type="email"
-                               placeholder="Your email address" disabled />
-                        <button class="btn btn-reviewer w-100" type="button" disabled>Coming Soon</button>
-                    </form>
-                    <small>Newsletter sign-up will be available in a future release.</small>
-                </div>
+            <div class="footer-column footer-newsletter">
+                <h2>Journal updates</h2>
+                <p>Occasional notes on new research and journal news.</p>
+                <a class="footer-updates-link" href="/articles">Browse the latest articles <span aria-hidden="true">&rarr;</span></a>
             </div>
         </div>
 
@@ -128,9 +136,9 @@
             <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
                 <p>&copy; @DateTime.UtcNow.Year Journal of AI Law and Human Rights. All rights reserved.</p>
                 <div class="footer-legal">
-                    <a href="/about#privacy">Privacy</a>
+                    <a href="/privacy">Privacy</a>
                     <span aria-hidden="true">&bull;</span>
-                    <a href="/about#terms">Terms</a>
+                    <a href="/terms">Terms</a>
                     <span aria-hidden="true">&bull;</span>
                     <a href="/contact">Contact</a>
                 </div>

@@ -1,0 +1,53 @@
+@model IReadOnlyList<Journal.Core.Article>
+@{
+    ViewData["Title"] = "Articles";
+    ViewData["ActiveNavigation"] = "Archive";
+    var categories = ViewData["Categories"] as IReadOnlyList<string> ?? [];
+}
+<section class="journal-page-hero articles-hero">
+    <div class="container">
+        <p class="journal-page-eyebrow">Research library</p>
+        <h1>Articles</h1>
+        <p>Discover published research on AI law, governance, digital rights, and human rights.</p>
+    </div>
+</section>
+<section class="container journal-page-content">
+    <form method="get" action="/articles" class="article-search">
+        <label for="q">Search articles</label>
+        <div class="article-search-row">
+            <input id="q" name="q" value="@ViewData["Query"]" placeholder="Title, abstract, or keywords" />
+            <select name="category" aria-label="Filter by category">
+                <option value="">All categories</option>
+                @foreach (var category in categories)
+                {
+                    <option value="@category" selected="@(ViewData["Category"] as string == category)">@category</option>
+                }
+            </select>
+            <input name="year" type="number" min="2000" max="2100" value="@ViewData["Year"]" placeholder="Year" aria-label="Publication year" />
+            <button type="submit" class="btn btn-reviewer">Search</button>
+        </div>
+    </form>
+    @if (Model.Count == 0)
+    {
+        <div class="journal-empty-state">
+            <h2>No articles found</h2>
+            <p>No published articles match the current search. Try clearing the filters or check back after a new publication.</p>
+        </div>
+    }
+    else
+    {
+        <div class="publication-grid">
+            @foreach (var article in Model)
+            {
+                <article class="publication-card article-result">
+                    <p class="story-category">@article.Category</p>
+                    <h2><a href="/articles/@article.Slug">@article.Title</a></h2>
+                    <p class="article-authors">@string.Join(", ", article.AuthorNames)</p>
+                    @if (!string.IsNullOrWhiteSpace(article.Abstract))
+                    { <p>@(article.Abstract.Length > 220 ? article.Abstract[..220] + "..." : article.Abstract)</p> }
+                    <a class="story-link" href="/articles/@article.Slug">Read article <span aria-hidden="true">&rarr;</span></a>
+                </article>
+            }
+        </div>
+    }
+</section>

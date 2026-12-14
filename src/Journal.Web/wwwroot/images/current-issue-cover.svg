@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 560" role="img" aria-labelledby="title desc">
+  <title id="title">Journal of AI Law and Human Rights, inaugural issue</title>
+  <desc id="desc">A deep green journal cover with a gold balance scale and the journal title.</desc>
+  <defs>
+    <linearGradient id="cover" x2="0" y2="1">
+      <stop stop-color="#1b5948"/>
+      <stop offset="1" stop-color="#0d332c"/>
+    </linearGradient>
+  </defs>
+  <rect width="420" height="560" fill="url(#cover)"/>
+  <path d="M0 0h420v560H0z" fill="none" stroke="#d6b46a" stroke-width="5"/>
+  <path d="M28 28h364v504H28z" fill="none" stroke="#d6b46a" stroke-opacity=".48" stroke-width="2"/>
+  <text x="210" y="88" fill="#f3f0e5" font-family="Georgia,serif" font-size="24" text-anchor="middle">JOURNAL OF</text>
+  <text x="210" y="129" fill="#f3f0e5" font-family="Georgia,serif" font-size="32" text-anchor="middle">AI LAW &amp;</text>
+  <text x="210" y="168" fill="#f3f0e5" font-family="Georgia,serif" font-size="31" text-anchor="middle">HUMAN RIGHTS</text>
+  <path d="M210 219v151m-91-118h182m-153 0-30 82h60l-30-82Zm122 0-30 82h60l-30-82ZM168 370h84m-104 18h124" fill="none" stroke="#d6b46a" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+  <circle cx="210" cy="219" r="10" fill="#d6b46a"/>
+  <text x="210" y="458" fill="#dce8df" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" text-anchor="middle">LAW · TECHNOLOGY · HUMANITY</text>
+  <text x="210" y="493" fill="#c6d6cb" font-family="Arial,sans-serif" font-size="15" text-anchor="middle">INAUGURAL ISSUE</text>
+</svg>

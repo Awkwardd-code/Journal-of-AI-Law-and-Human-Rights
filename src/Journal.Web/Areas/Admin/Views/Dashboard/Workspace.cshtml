@@ -1,0 +1,306 @@
+@{
+    var pageId = Convert.ToString(ViewData["AdminPageId"]) ?? "";
+    var title = Convert.ToString(ViewData["Title"]) ?? "Admin workspace";
+    var description = Convert.ToString(ViewData["Description"]) ?? "Administrative workspace preview.";
+    var directories = new[] { "all-users", "administrators", "editors", "reviewers", "authors" };
+    var queues = new[] { "user-applications", "pending-approvals", "suspended-users" };
+    var oversight = new[] { "all-manuscripts", "submission-overview", "editorial-activity", "reviewer-activity", "publication-overview" };
+    var journalTables = new[] { "articles", "issues-volumes", "archives", "categories", "editorial-board" };
+    var settings = new[] { "general-settings", "journal-settings", "appearance-settings", "contact-information", "preferences" };
+    var addItemModalKind = pageId == "navigation" ? "navigation-create" : "item-create";
+    var navigationItems = new[]
+    {
+        (Key: "home", Label: "Home", Url: "/"),
+        (Key: "archive", Label: "Archive", Url: "/archive"),
+        (Key: "current", Label: "Current Issue", Url: "/current-issue"),
+        (Key: "guidelines", Label: "Guidelines", Url: "/guidelines"),
+        (Key: "call-for-papers", Label: "Call for Papers", Url: "/call-for-papers"),
+        (Key: "about", Label: "About", Url: "/about")
+    };
+}
+
+<section class="admin-page admin-module-page">
+    <header class="admin-page-heading">
+        <div>
+            <p class="admin-eyebrow">Admin Panel <span aria-hidden="true">/</span> @title</p>
+            <h1>@title</h1>
+            <p>@description</p>
+        </div>
+        <div class="admin-page-actions">
+            @if (pageId is "all-users" or "administrators" or "editors" or "reviewers" or "authors")
+            {
+                <a class="admin-button admin-button-primary" href="/Admin/Dashboard/Workspace/add-user"><span aria-hidden="true">+</span> Add User</a>
+            }
+            else if (pageId is "announcements" or "navigation")
+            {
+                <button class="admin-button admin-button-primary" type="button" data-preview-action data-admin-modal-kind="@addItemModalKind"><span aria-hidden="true">+</span> Add Item</button>
+            }
+            else if (pageId is "audit-logs")
+            {
+                <button class="admin-button admin-button-secondary" type="button" data-preview-action>Export preview</button>
+            }
+        </div>
+    </header>
+
+    @if (pageId == "analytics")
+    {
+        <div class="admin-info-strip"><span class="admin-status-dot"></span><span>Analytics are unavailable until an approved source supplies verified platform data.</span></div>
+        <section class="admin-metric-strip">
+            @foreach (var metric in new[] { "User registrations", "Submission activity", "Publication activity", "Application queue" })
+            {
+                <article class="admin-panel admin-mini-metric"><span>@metric</span><strong>—</strong><small>Data not connected</small></article>
+            }
+        </section>
+        <section class="admin-chart-grid">
+            @foreach (var chart in new[] { "User registrations over time", "Submission stages", "Publication activity", "User role distribution" })
+            {
+                <article class="admin-panel admin-chart-panel"><div class="admin-panel-heading"><div><h2>@chart</h2><p>No verified metrics available</p></div><span class="admin-status admin-status-neutral">Not connected</span></div><div class="admin-analytics-placeholder"><span aria-hidden="true">—</span><p>Chart will appear when an approved data source is connected.</p></div></article>
+            }
+        </section>
+    }
+    else if (directories.Contains(pageId))
+    {
+        <div class="admin-info-strip"><span class="admin-status-dot"></span><span>Preview table — account records, statuses and activity are not connected to the application.</span></div>
+        <section class="admin-panel admin-directory-panel">
+            <div class="admin-table-toolbar">
+                <label class="admin-table-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="visually-hidden">Search records</span><input type="search" placeholder="Search name or email…" data-admin-search /></label>
+                <select class="admin-select" aria-label="Filter by role" data-admin-filter><option value="">All roles</option><option>Administrator</option><option>Editor</option><option>Reviewer</option><option>Author</option></select>
+                <select class="admin-select" aria-label="Filter by status" data-admin-filter><option value="">All statuses</option><option>Active</option><option>Pending</option><option>Suspended</option><option>Deactivated</option></select>
+                <input class="admin-date-input" type="date" aria-label="Filter by registration date" />
+                <button class="admin-button admin-button-secondary" type="button" data-preview-action>Export</button>
+            </div>
+            <div class="admin-bulk-toolbar" data-admin-bulk hidden><span><strong data-admin-selected-count>0</strong> selected</span><button class="admin-button admin-button-secondary" type="button" data-preview-action>Bulk action</button><button class="admin-text-button" type="button" data-admin-clear-selection>Clear selection</button></div>
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead><tr><th><input type="checkbox" aria-label="Select all rows" data-admin-select-all /></th><th>Profile</th><th><button type="button" class="admin-sort-button" data-admin-sort>Name ↕</button></th><th>Email</th><th>Role</th><th>Registration date</th><th>Status</th><th>Last activity</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        @for (var index = 0; index < 5; index++)
+                        {
+                            var role = pageId switch
+                            {
+                                "administrators" => "Administrator",
+                                "editors" => "Editor",
+                                "reviewers" => "Reviewer",
+                                "authors" => "Author",
+                                _ => index % 2 == 0 ? "Author" : "Reviewer"
+                            };
+                            <tr data-admin-filter-row data-admin-role="@role" data-admin-status="Preview">
+                                <td><input type="checkbox" aria-label="Select illustrative @role record" data-admin-row-select /></td>
+                                <td><span class="admin-avatar admin-table-avatar">@role[..1]</span></td>
+                                <td><a class="admin-table-primary" href="/Admin/Dashboard/Workspace/user-details">Illustrative @role record</a><small>Preview record · not a real account</small></td>
+                                <td>sample-@(index + 1)&#64;example.invalid</td>
+                                <td><span class="admin-role-pill">@role</span></td>
+                                <td><span class="admin-data-unavailable">Not connected</span></td>
+                                <td><span class="admin-status admin-status-neutral">Preview only</span></td>
+                                <td><span class="admin-data-unavailable">Not available</span></td>
+                                <td><details class="admin-row-menu"><summary aria-label="Open row actions">•••</summary><div><a href="/Admin/Dashboard/Workspace/user-details">View profile</a><button type="button" data-preview-action data-admin-modal-kind="user-edit">Edit preview</button><button type="button" data-preview-action data-admin-modal-kind="user-status">Change status</button></div></details></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            <div class="admin-table-footer"><span>Illustrative records only. No account data is connected.</span><nav class="admin-pagination" aria-label="Preview pagination"><button disabled aria-label="Previous page">‹</button><button class="current" aria-current="page">1</button><button type="button" data-preview-action>2</button><button type="button" data-preview-action>3</button><button type="button" data-preview-action aria-label="Next page">›</button></nav></div>
+        </section>
+    }
+    else if (pageId == "add-user")
+    {
+        <div class="admin-form-layout">
+            <form class="admin-panel admin-form-panel" data-admin-preview-form>
+                <div class="admin-panel-heading"><div><h2>Account information</h2><p>Fields are for layout preview only. Submitting will not create an account.</p></div><span class="admin-status admin-status-neutral">Preview form</span></div>
+                <div class="admin-form-grid">
+                    <label class="admin-field">Full name <span>*</span><input required minlength="2" placeholder="Enter full name" /><small>Use the name associated with the person's academic profile.</small></label>
+                    <label class="admin-field">Email address <span>*</span><input required type="email" placeholder="name@institution.edu" /></label>
+                    <label class="admin-field">Role <span>*</span><select required><option value="">Select a role</option><option>Administrator</option><option>Editor</option><option>Reviewer</option><option>Author</option></select></label>
+                    <label class="admin-field">Account status<select><option>Pending</option><option>Active</option></select></label>
+                    <label class="admin-field">Institutional affiliation<input placeholder="University or organization" /></label>
+                    <label class="admin-field">Designation<input placeholder="Academic or professional title" /></label>
+                    <label class="admin-field admin-field-full">Profile image<input type="file" accept="image/*" disabled /><small>File upload is disabled in this preview.</small></label>
+                </div>
+                <div class="admin-form-actions"><a class="admin-button admin-button-secondary" href="/Admin/Dashboard/Workspace/all-users">Cancel</a><button class="admin-button admin-button-primary" type="submit">Save preview</button></div>
+            </form>
+            <aside class="admin-panel admin-form-aside"><span class="admin-aside-icon">i</span><h3>Before you continue</h3><p>This form demonstrates the intended account fields. Account creation, invitations, and permission assignment are not enabled.</p><ul><li>Role policies remain unchanged.</li><li>No user data is written.</li><li>All sample content is illustrative.</li></ul></aside>
+        </div>
+    }
+    else if (pageId == "user-details")
+    {
+        <div class="admin-detail-grid">
+            <section class="admin-panel admin-profile-card"><div class="admin-profile-hero"><span class="admin-avatar admin-avatar-large">U</span><div><span class="admin-status admin-status-neutral">Illustrative profile</span><h2>Sample account record</h2><p>sample-user@example.invalid</p></div></div><dl class="admin-detail-list"><div><dt>Role</dt><dd>Not connected</dd></div><div><dt>Account status</dt><dd>Not connected</dd></div><div><dt>Registration date</dt><dd>Not available</dd></div><div><dt>Last activity</dt><dd>Not available</dd></div><div><dt>Institution</dt><dd>Not provided</dd></div><div><dt>Designation</dt><dd>Not provided</dd></div></dl></section>
+            <aside class="admin-panel admin-action-panel"><h2>Administrative controls</h2><p>Preview controls only. They do not change accounts.</p><button class="admin-button admin-button-secondary" type="button" data-preview-action data-admin-modal-kind="user-edit">Edit profile preview</button><button class="admin-button admin-button-secondary" type="button" data-preview-action data-admin-modal-kind="user-role">Change role preview</button><button class="admin-button admin-button-danger-outline" type="button" data-preview-action data-admin-modal-kind="confirm">Suspend account preview</button></aside>
+            <section class="admin-panel admin-history-panel"><div class="admin-panel-heading"><div><h2>Account history</h2><p>No actual events are connected.</p></div></div><div class="admin-empty-state"><span class="admin-empty-icon">↗</span><h3>History unavailable</h3><p>Account history and administrative notes will appear when an approved data source is connected.</p></div></section>
+        </div>
+    }
+    else if (pageId == "roles-permissions")
+    {
+        <div class="admin-info-strip"><span class="admin-status-dot"></span><span>Read-only role preview. This matrix does not change application authorization.</span></div>
+        <section class="admin-panel admin-permission-panel">
+            <div class="admin-panel-heading"><div><h2>Permission matrix</h2><p>Illustrative capabilities for discussion. No permission policies are modified.</p></div><label class="admin-select-label">Selected role<select class="admin-select" data-admin-preview-control><option>Administrator (preview)</option><option>Editor (preview)</option><option>Reviewer (preview)</option><option>Author (preview)</option></select></label></div>
+            <div class="admin-table-wrap"><table class="admin-table admin-permission-table"><thead><tr><th>Permission area</th><th>View</th><th>Create</th><th>Edit</th><th>Manage</th><th>Preview note</th></tr></thead><tbody>
+                <tr class="admin-permission-category"><th colspan="6">User management</th></tr><tr><td>View user directory</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>Preview only</td></tr><tr><td>Create and edit accounts</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>Not enabled</td></tr><tr><td>Manage role assignments</td><td>✓</td><td>—</td><td>—</td><td>✓</td><td>Policy unchanged</td></tr>
+                <tr class="admin-permission-category"><th colspan="6">Editorial oversight</th></tr><tr><td>View workflow summaries</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>No confidential review content</td></tr><tr><td>Manage editorial decisions</td><td>—</td><td>—</td><td>—</td><td>—</td><td>Editor workspace only</td></tr>
+                <tr class="admin-permission-category"><th colspan="6">Journal and website</th></tr><tr><td>Manage articles and issues</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>Preview controls</td></tr><tr><td>Manage pages and media</td><td>✓</td><td>✓</td><td>✓</td><td>—</td><td>Not persisted</td></tr><tr class="admin-permission-category"><th colspan="6">Administration</th></tr><tr><td>View audit and system status</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>No events recorded</td></tr>
+            </tbody></table></div>
+            <div class="admin-form-actions"><button class="admin-button admin-button-secondary" type="button" data-preview-action>Cancel</button><button class="admin-button admin-button-primary" type="button" data-preview-action>Save preview</button></div>
+        </section>
+    }
+    else if (queues.Contains(pageId))
+    {
+        <div class="admin-info-strip"><span class="admin-status-dot"></span><span>Queue preview — applications and account status are not connected to live records.</span></div>
+        <section class="admin-panel">
+            <div class="admin-table-toolbar"><label class="admin-table-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="visually-hidden">Search queue</span><input type="search" placeholder="Search applications…" data-admin-search /></label><select class="admin-select" data-admin-filter aria-label="Filter application type"><option value="">All application types</option><option>Reviewer</option><option>Editor</option><option>Author account</option></select><select class="admin-select" data-admin-filter aria-label="Filter queue status"><option value="">All statuses</option><option>Pending</option><option>Under review</option><option>Approved</option></select></div>
+            <div class="admin-review-queue">
+                @for (var index = 1; index <= 3; index++)
+                {
+                    <article class="admin-queue-card" data-admin-filter-row data-admin-role="Reviewer" data-admin-status="Preview">
+                        <div class="admin-queue-avatar">R</div><div class="admin-queue-main"><div class="admin-queue-title"><div><span class="admin-status admin-status-neutral">Illustrative application</span><h2>Reviewer application example @index</h2></div><span class="admin-status admin-status-warning">Preview status</span></div><p>Applicant identity, affiliation, expertise, submission date, and application details are not connected.</p><div class="admin-queue-meta"><span>Type: Reviewer</span><span>Received: Not available</span><span>Application ID: Preview only</span></div></div><div class="admin-queue-actions"><a class="admin-button admin-button-secondary" href="/Admin/Dashboard/Workspace/user-details">View details</a><button class="admin-button admin-button-primary" type="button" data-preview-action>Review preview</button></div>
+                    </article>
+                }
+            </div>
+            <div class="admin-empty-note">Sample cards illustrate the review queue; no applications are shown or processed.</div>
+        </section>
+    }
+    else if (pageId == "all-manuscripts" || oversight.Contains(pageId))
+    {
+        <div class="admin-info-strip"><span class="admin-status-dot"></span><span>Oversight only — manuscript and peer-review data are not connected. Blinded review content is intentionally excluded.</span></div>
+        <section class="admin-metric-strip">
+            @foreach (var metric in new[] { ("Submissions", "Not connected"), ("Under review", "Not connected"), ("Awaiting decision", "Not connected"), ("Published", "Not connected") })
+            {
+                <article class="admin-panel admin-mini-metric"><span>@metric.Item1</span><strong>—</strong><small>@metric.Item2</small></article>
+            }
+        </section>
+        @if (pageId == "all-manuscripts")
+        {
+            <section class="admin-panel"><div class="admin-table-toolbar"><label class="admin-table-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="visually-hidden">Search manuscripts</span><input type="search" placeholder="Search title or ID…" data-admin-search /></label><select class="admin-select" aria-label="Filter manuscript stage"><option>All stages</option><option>Submitted</option><option>Under review</option><option>Accepted</option></select><button class="admin-button admin-button-secondary" type="button" data-preview-action>Filters</button></div><div class="admin-empty-state"><span class="admin-empty-icon">▤</span><h3>Manuscript data is not connected</h3><p>High-level submission summaries will appear here when an approved source is available. Reviewer identities and confidential review files are excluded.</p></div></section>
+        }
+        else
+        {
+            <div class="admin-chart-grid">
+                <article class="admin-panel admin-chart-panel"><div class="admin-panel-heading"><div><h2>Workflow stages</h2><p>Illustrative stages · no live totals</p></div></div><div class="admin-stage-list"><div><span>Submitted</span><i><b style="width: 72%"></b></i><strong>—</strong></div><div><span>Under review</span><i><b style="width: 54%"></b></i><strong>—</strong></div><div><span>Revision requested</span><i><b style="width: 38%"></b></i><strong>—</strong></div><div><span>Accepted</span><i><b style="width: 28%"></b></i><strong>—</strong></div><div><span>Published</span><i><b style="width: 20%"></b></i><strong>—</strong></div></div></article>
+                <article class="admin-panel admin-chart-panel"><div class="admin-panel-heading"><div><h2>Operational status</h2><p>Service data is not available</p></div></div><div class="admin-status-stack"><div><span class="admin-status-dot unknown"></span><span><strong>Editorial processing</strong><small>No workflow data connected</small></span><b>Unknown</b></div><div><span class="admin-status-dot unknown"></span><span><strong>Reviewer activity</strong><small>No review metrics connected</small></span><b>Unknown</b></div><div><span class="admin-status-dot unknown"></span><span><strong>Publication pipeline</strong><small>No publication data connected</small></span><b>Unknown</b></div></div></article>
+            </div>
+        }
+    }
+    else if (journalTables.Contains(pageId))
+    {
+        <div class="admin-info-strip"><span class="admin-status-dot"></span><span>Journal content preview. No publishing, article editing, or visibility changes are persisted.</span></div>
+        @if (pageId == "issues-volumes")
+        {
+            <div class="admin-issue-grid">
+                @for (var i = 1; i <= 3; i++)
+                {
+                    <article class="admin-panel admin-issue-card"><div class="admin-issue-cover"><img src="~/images/current-issue-cover.svg" alt="" loading="lazy" /></div><div><span class="admin-status admin-status-neutral">Illustrative issue</span><h2>Volume — · Issue —</h2><p>Publication year and date not connected</p><button class="admin-text-button" type="button" data-preview-action>Open issue preview →</button></div></article>
+                }
+            </div>
+        }
+        else
+        {
+            <section class="admin-panel">
+                <div class="admin-table-toolbar"><label class="admin-table-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="visually-hidden">Search content</span><input type="search" placeholder="Search @title.ToLowerInvariant()…" data-admin-search /></label><select class="admin-select" aria-label="Filter by status"><option>All visibility</option><option>Visible</option><option>Hidden</option></select><button class="admin-button admin-button-secondary" type="button" data-preview-action>Export preview</button></div>
+                @if (pageId == "categories")
+                {
+                    <div class="admin-category-grid">
+                        @foreach (var category in new[] { "Artificial Intelligence and Law", "Human Rights", "Data Protection", "Cybersecurity", "Digital Governance", "AI Ethics", "Algorithmic Accountability", "Digital Evidence", "International Technology Law" })
+                        {
+                            <article class="admin-category-card" data-admin-filter-row><span class="admin-category-mark">#</span><div><h3>@category</h3><p>Article count unavailable · visibility preview</p></div><button type="button" class="admin-icon-button" data-preview-action data-admin-modal-kind="item-edit" data-admin-item-title="@category" aria-label="Edit @category">···</button></article>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Title / record</th><th>Route or category</th><th>Updated</th><th>Visibility</th><th>Status</th><th>Preview</th></tr></thead><tbody>
+                    @foreach (var label in pageId == "articles" ? new[] { "Article preview record", "Publication details unavailable" } : pageId == "archives" ? new[] { "Journal archive", "Current issue archive" } : new[] { "Editorial board directory", "Editorial board profile" })
+                    {
+                        <tr data-admin-filter-row><td><strong>@label</strong><small>Illustrative item · no live record</small></td><td>Not connected</td><td>Not available</td><td><span class="admin-status admin-status-neutral">Unknown</span></td><td>Preview</td><td><button class="admin-text-button" type="button" data-preview-action>Open preview</button></td></tr>
+                    }
+                    </tbody></table></div>
+                }
+            </section>
+        }
+    }
+    else if (pageId == "navigation")
+    {
+        <div class="admin-info-strip"><span class="admin-status-dot"></span><span>Navigation changes are local previews. Drag items to reorder, edit their labels, or toggle visibility; nothing is saved.</span></div>
+        <section class="admin-two-column admin-navigation-layout">
+            <article class="admin-panel">
+                <div class="admin-panel-heading">
+                    <div><h2>Public navigation</h2><p>Drag items to reorder. Use Edit to adjust a label or destination.</p></div>
+                    <span class="admin-status admin-status-neutral"><span data-admin-nav-count>@navigationItems.Length</span> items</span>
+                </div>
+                <div class="admin-sortable-list" data-admin-sortable-list>
+                    @foreach (var item in navigationItems)
+                    {
+                        <div class="admin-sortable-row" data-admin-nav-item data-admin-nav-key="@item.Key" draggable="true">
+                            <span class="admin-drag-handle" aria-label="Drag to reorder">⠿</span>
+                            <strong data-admin-nav-label>@item.Label</strong>
+                            <code data-admin-nav-url>@item.Url</code>
+                            <button class="admin-switch-static is-on" type="button" data-admin-nav-toggle aria-label="Hide @item.Label in preview" aria-pressed="true"></button>
+                            <button class="admin-icon-button" type="button" data-preview-action data-admin-modal-kind="navigation-item" aria-label="Edit @item.Label">Edit</button>
+                        </div>
+                    }
+                </div>
+            </article>
+            <aside class="admin-panel">
+                <div class="admin-panel-heading"><div><h2>Menu preview</h2><p>Visible items follow the order shown here.</p></div></div>
+                <nav class="admin-menu-preview" aria-label="Preview public navigation" data-admin-menu-preview>
+                    @foreach (var item in navigationItems)
+                    {
+                        <a href="@item.Url" target="_blank" rel="noopener" data-admin-nav-link data-admin-nav-key="@item.Key">@item.Label</a>
+                    }
+                </nav>
+                <p class="admin-preview-note">Preview links open the public destination in a new tab.</p>
+            </aside>
+        </section>
+    }
+    else if (settings.Contains(pageId))
+    {
+        <div class="admin-settings-layout">
+            <nav class="admin-settings-nav" aria-label="Settings sections"><a class="@(pageId == "general-settings" ? "active" : "")" href="/Admin/Dashboard/Workspace/general-settings">General</a><a class="@(pageId == "journal-settings" ? "active" : "")" href="/Admin/Dashboard/Workspace/journal-settings">Journal</a><a class="@(pageId == "appearance-settings" ? "active" : "")" href="/Admin/Dashboard/Workspace/appearance-settings">Appearance</a><a href="/Admin/Dashboard/Workspace/notification-settings">Notifications</a><a href="/Admin/Dashboard/Workspace/security-settings">Security</a><a class="@(pageId == "contact-information" ? "active" : "")" href="/Admin/Dashboard/Workspace/contact-information">Contact information</a></nav>
+            <form class="admin-panel admin-settings-form" data-admin-preview-form><div class="admin-panel-heading"><div><h2>@title</h2><p>Settings are shown for preview. Saving does not update the journal configuration.</p></div><span class="admin-status admin-status-neutral">Not saved</span></div>
+                @if (pageId == "appearance-settings")
+                {
+                    <div class="admin-brand-preview"><img src="~/images/journal-mark.svg" alt="Journal mark" /><div><strong>Journal of AI Law and Human Rights</strong><span>Public identity preview</span></div></div><div class="admin-color-grid"><label class="admin-field">Primary colour<input type="color" value="#245a91" disabled /><small>Royal Blue · public identity</small></label><label class="admin-field">Secondary colour<input type="color" value="#aeb9c4" disabled /><small>Silver · public identity</small></label></div><div class="admin-typography-preview"><span>Typography preview</span><h3>Research. Ethics. Humanity.</h3><p>Readable editorial typography across the public journal.</p></div>
+                }
+                else if (pageId == "journal-settings")
+                {
+                    <div class="admin-form-grid"><label class="admin-field">Journal title<input value="Journal of AI Law and Human Rights" readonly /></label><label class="admin-field">Journal short name<input placeholder="Not supplied" /></label><label class="admin-field">ISSN / e-ISSN<input placeholder="Not verified — leave blank" /></label><label class="admin-field">Publisher<input placeholder="Not verified — leave blank" /></label><label class="admin-field">Publication frequency<input placeholder="Not supplied" /></label><label class="admin-field">Citation style<select><option>Not specified</option><option>Other — confirm before use</option></select></label><label class="admin-field admin-field-full">Journal scope<textarea rows="4" placeholder="Describe the approved journal scope"></textarea></label></div>
+                }
+                else
+                {
+                    <div class="admin-form-grid"><label class="admin-field">Journal name<input value="Journal of AI Law and Human Rights" readonly /></label><label class="admin-field">Website URL<input value="http://localhost:5178" readonly /></label><label class="admin-field">Contact email<input placeholder="Not provided" /></label><label class="admin-field">Time zone<select><option>Not configured</option><option>UTC</option></select></label><label class="admin-field">Language<select><option>English</option></select></label><label class="admin-field">Logo preview<div class="admin-inline-logo"><img src="~/images/journal-mark.svg" alt="" /> Current journal mark</div></label><label class="admin-field admin-field-full">Journal description<textarea rows="4" placeholder="A scholarly journal exploring law, AI and human rights."></textarea></label></div>
+                }
+                <div class="admin-form-actions"><button class="admin-button admin-button-secondary" type="reset">Reset preview</button><button class="admin-button admin-button-primary" type="submit">Save preview</button></div>
+            </form>
+        </div>
+    }
+    else if (pageId == "announcements")
+    {
+        <div class="admin-two-column"><section class="admin-panel"><div class="admin-panel-heading"><div><h2>Announcement editor</h2><p>Draft interface only. Nothing will be published or saved.</p></div><span class="admin-status admin-status-neutral">Draft preview</span></div><form class="admin-form-grid" data-admin-preview-form><label class="admin-field admin-field-full">Announcement title<input required placeholder="Write a concise announcement title" data-admin-announcement-title /></label><label class="admin-field admin-field-full">Short description<textarea rows="5" placeholder="Share a clear, accessible update" data-admin-announcement-description></textarea></label><label class="admin-field">Display date<input type="date" /></label><label class="admin-field">Visibility<select><option>Draft preview</option><option>Visible preview</option></select></label><label class="admin-field admin-field-full admin-check-field"><input type="checkbox" /> Feature announcement in homepage preview</label><div class="admin-form-actions admin-field-full"><button class="admin-button admin-button-secondary" type="button" data-preview-action data-admin-modal-kind="announcement-preview">Preview announcement</button><button class="admin-button admin-button-primary" type="submit">Save draft preview</button></div></form></section><aside class="admin-panel"><h2>Preview state</h2><div class="admin-announcement-preview-list" data-admin-announcement-preview-list><div class="admin-empty-state" data-admin-announcement-empty><span class="admin-empty-icon">✎</span><h3>No saved announcements</h3><p>Announcements and publication states are not connected to storage.</p></div></div></aside></div>
+    }
+    else if (pageId == "notification-settings")
+    {
+        <section class="admin-panel admin-preference-list"><div class="admin-panel-heading"><div><h2>Notification preferences</h2><p>Controls are illustrative and are not saved.</p></div></div>@foreach (var setting in new[] { ("Administrative notices", "Account and platform administration updates"), ("User applications", "Notifications when a new application is submitted"), ("Editorial summaries", "High-level workflow summaries without confidential review content"), ("System alerts", "Service notices when monitoring information is available") }) { <label class="admin-preference-row"><span><strong>@setting.Item1</strong><small>@setting.Item2</small></span><input type="checkbox" checked data-preview-control /></label> }<div class="admin-form-actions"><button class="admin-button admin-button-primary" type="button" data-preview-action>Save preference preview</button></div></section>
+    }
+    else if (pageId == "security-settings")
+    {
+        <section class="admin-status-cards"><article class="admin-panel admin-status-card"><span class="admin-status-dot unknown"></span><div><h2>Two-factor authentication</h2><p>Authentication status is not connected.</p></div><span class="admin-status admin-status-neutral">Unknown</span></article><article class="admin-panel admin-status-card"><span class="admin-status-dot unknown"></span><div><h2>Active sessions</h2><p>Session inventory is unavailable in this preview.</p></div><span class="admin-status admin-status-neutral">Unavailable</span></article><article class="admin-panel admin-status-card"><span class="admin-status-dot unknown"></span><div><h2>Password security</h2><p>Security settings are managed outside this frontend.</p></div><span class="admin-status admin-status-neutral">Not connected</span></article></section><section class="admin-panel admin-security-notice"><h2>Security controls are not active here</h2><p>This page does not authenticate users, update credentials, or change account security settings.</p><a class="admin-inline-link" href="/Admin/Dashboard/Workspace/help">Read admin help →</a></section>
+    }
+    else if (pageId == "notifications")
+    {
+        <section class="admin-panel"><div class="admin-notification-tabs" role="tablist" aria-label="Notification filters"><button class="active" type="button" role="tab" aria-selected="true" data-admin-tab="all">All</button><button type="button" role="tab" aria-selected="false" data-admin-tab="unread">Unread</button><button type="button" role="tab" aria-selected="false" data-admin-tab="administrative">Administrative</button><button type="button" role="tab" aria-selected="false" data-admin-tab="editorial">Editorial</button><button type="button" role="tab" aria-selected="false" data-admin-tab="system">System</button><button class="admin-text-button admin-mark-all" type="button" data-preview-action data-admin-modal-kind="confirm">Mark all as read</button></div><div class="admin-notification-list">@foreach (var item in new[] { ("Administrative", "New user application", "Illustrative notification. No application record is connected.", "user-applications"), ("Editorial", "Submission overview updated", "Sample notification preview. No editorial event was recorded.", "submission-overview"), ("System", "Service status unavailable", "System monitoring is not connected in this preview.", "security-settings"), ("Administrative", "Review permissions", "Role and permission details are shown in read-only preview mode.", "roles-permissions") }) { <article class="admin-notification-row" data-admin-notification="@item.Item1.ToLowerInvariant()"><span class="admin-notification-mark">@item.Item1[..1]</span><div><span class="admin-status admin-status-neutral">@item.Item1 · preview</span><h3>@item.Item2</h3><p>@item.Item3</p><small>Date and time unavailable</small></div><a href="/Admin/Dashboard/Workspace/@item.Item4" aria-label="Open @item.Item2">→</a></article> }</div><div class="admin-empty-note">Illustrative notification cards only. No notification records are connected.</div></section>
+    }
+    else if (pageId == "audit-logs")
+    {
+        <div class="admin-info-strip"><span class="admin-status-dot"></span><span>This is an audit-log UI preview. The application does not record or expose audit events.</span></div><section class="admin-panel"><div class="admin-table-toolbar"><label class="admin-table-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="visually-hidden">Search audit preview</span><input type="search" placeholder="Search activities…" data-admin-search /></label><select class="admin-select" aria-label="Filter actor"><option>All actors</option><option>Administrator</option></select><select class="admin-select" aria-label="Filter category"><option>All activity types</option><option>User created</option><option>Role changed</option><option>Settings updated</option></select><input class="admin-date-input" type="date" aria-label="Filter by date" /></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Activity ID</th><th>Actor</th><th>Activity type</th><th>Description</th><th>Affected resource</th><th>Date and time</th><th>Status</th><th></th></tr></thead><tbody>@foreach (var eventName in new[] { "User created", "User updated", "Role changed", "Account status changed", "Settings updated", "Content updated", "Navigation updated", "Administrative login" }) { <tr data-admin-filter-row><td>PREVIEW</td><td>Not supplied</td><td><span class="admin-role-pill">@eventName</span></td><td>Illustrative event type only</td><td>Not connected</td><td>Not available</td><td><span class="admin-status admin-status-neutral">Not recorded</span></td><td><button class="admin-text-button" type="button" data-preview-action>Details</button></td></tr> }</tbody></table></div><div class="admin-empty-note">The rows above illustrate the requested table shape; they are not audit records.</div></section>
+    }
+    else if (pageId is "admin-profile" or "preferences")
+    {
+        <div class="admin-profile-layout"><aside class="admin-panel admin-profile-summary"><span class="admin-avatar admin-avatar-large">A</span><h2>Administrator</h2><p>Admin Panel · preview profile</p><span class="admin-status admin-status-neutral">Profile data unavailable</span><nav><a class="@(pageId == "admin-profile" ? "active" : "")" href="/Admin/Dashboard/Workspace/admin-profile">Personal information</a><a href="/Admin/Dashboard/Workspace/general-settings">Account settings</a><a href="/Admin/Dashboard/Workspace/security-settings">Security</a><a class="@(pageId == "preferences" ? "active" : "")" href="/Admin/Dashboard/Workspace/preferences">Preferences</a></nav></aside><form class="admin-panel admin-profile-form" data-admin-preview-form><div class="admin-panel-heading"><div><h2>@(pageId == "admin-profile" ? "Personal information" : "Workspace preferences")</h2><p>Profile values are not connected to authenticated account data.</p></div></div>@if (pageId == "admin-profile") { <div class="admin-form-grid"><label class="admin-field">Full name<input placeholder="Not available" /></label><label class="admin-field">Email address<input type="email" placeholder="Not available" /></label><label class="admin-field">Administrative role<input value="Administrator" readonly /></label><label class="admin-field">Institution<input placeholder="Not provided" /></label></div> } else { <div class="admin-preference-list"><label class="admin-preference-row"><span><strong>Compact navigation</strong><small>Reduce spacing in workspace navigation</small></span><input type="checkbox" data-preview-control /></label><label class="admin-preference-row"><span><strong>Reduced motion</strong><small>Prefer fewer animated transitions</small></span><input type="checkbox" data-preview-control /></label><label class="admin-preference-row"><span><strong>Default dashboard period</strong><small>Initial chart date range</small></span><select class="admin-select"><option>Last 6 months</option><option>Last 12 months</option></select></label></div> }<div class="admin-form-actions"><button class="admin-button admin-button-primary" type="submit">Save preview</button></div></form></div>
+    }
+    else if (pageId == "help")
+    {
+        <section class="admin-help-layout"><div class="admin-help-search"><label class="admin-table-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="visually-hidden">Search help articles</span><input type="search" placeholder="Search the admin help centre…" data-admin-search /></label></div><div class="admin-help-grid">@foreach (var topic in new[] { ("Dashboard overview", "Understand the dashboard and preview metrics."), ("User management guide", "Account operations are not connected in this preview."), ("Roles and permissions", "Review the read-only permission matrix."), ("Journal management", "Browse articles, issues, and categories."), ("Website management", "Preview public pages and homepage sections."), ("Administrative settings", "Review settings without saving configuration.") }) { <article class="admin-panel admin-help-card" data-admin-filter-row><span class="admin-help-icon">?</span><h2>@topic.Item1</h2><p>@topic.Item2</p><button class="admin-text-button" type="button" data-preview-action>Open guide →</button></article> }</div><section class="admin-panel admin-faq"><h2>Frequently asked questions</h2><details><summary>Are actions on these pages saved?</summary><p>No. Admin pages are frontend previews and do not write data.</p></details><details><summary>Are sample statistics live?</summary><p>No. Any illustrative chart values are labelled; unavailable metrics show as unavailable.</p></details><details><summary>Does this workspace make editorial decisions?</summary><p>No. Manuscript decisions and review workflows belong to the separate Editor workspace.</p></details></section></section>
+    }
+    else
+    {
+        <section class="admin-panel admin-empty-state"><span class="admin-empty-icon">⌕</span><h2>@title is ready for preview</h2><p>This interface is available, but its source data and operations are not connected. No changes will be saved.</p><a class="admin-button admin-button-secondary" href="/Admin/Dashboard/Index">Return to dashboard</a></section>
+    }
+</section>

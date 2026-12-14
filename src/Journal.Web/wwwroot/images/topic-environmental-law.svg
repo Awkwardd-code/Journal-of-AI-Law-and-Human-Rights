@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" role="img" aria-labelledby="title desc">
+  <title id="title">Environmental law</title>
+  <desc id="desc">A resilient green plant rises above a landscape of hills and water.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#93b3a5"/>
+      <stop offset="1" stop-color="#e0d9b8"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="340" fill="url(#sky)"/>
+  <circle cx="454" cy="72" r="43" fill="#e8cf8a"/>
+  <path d="M0 221 132 127l97 84 124-121 132 117 115-82v215H0z" fill="#668675"/>
+  <path d="m0 254 163-72 104 73 111-95 110 83 112-66v163H0z" fill="#315f4c"/>
+  <path d="M0 296c107-30 187-27 279 1 107 33 205 14 321-19v62H0z" fill="#1a463a"/>
+  <path d="M299 252c-4-55 6-99 31-142m-28 68c-46-8-71-34-81-75 41-4 74 9 91 45m22 13c37-13 57-40 61-81-39 4-66 23-76 56m-8 71c-29-24-58-30-92-19 18 32 46 48 81 42" fill="none" stroke="#dbe5b0" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+  <path d="M90 302h420" stroke="#d6b46a" stroke-linecap="round" stroke-width="5"/>
+</svg>

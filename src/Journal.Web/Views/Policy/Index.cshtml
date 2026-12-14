@@ -1,0 +1,38 @@
+@{
+    var title = ViewData["PolicyTitle"] as string ?? "Journal Policy";
+    var description = ViewData["PolicyDescription"] as string ?? "";
+}
+<section class="journal-page-hero">
+    <div class="container">
+        <p class="journal-page-eyebrow">Journal information</p>
+        <h1>@title</h1>
+        <p>@description</p>
+    </div>
+</section>
+<section class="container journal-page-content policy-layout">
+    <article>
+        <section class="journal-content-section">
+            <h2>Scope</h2>
+            <p>This policy page sets out the journal's approach to @title.ToLowerInvariant(). The final approved policy should be maintained by the editorial administrator.</p>
+        </section>
+        <section class="journal-content-section">
+            <h2>Editorial responsibility</h2>
+            <p>Editorial decisions and policy interpretation remain the responsibility of the authorized editorial team.</p>
+        </section>
+        <section class="journal-content-section">
+            <h2>Questions and updates</h2>
+            <p>Policy questions may be directed through the <a href="/contact">contact page</a>. Approved changes will be published here.</p>
+        </section>
+    </article>
+    <aside>
+        <h2>Related policies</h2>
+        <nav aria-label="Related policies">
+            <a href="/ethics">Publication Ethics</a>
+            <a href="/peer-review">Peer Review</a>
+            <a href="/open-access">Open Access</a>
+            <a href="/copyright">Copyright</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+        </nav>
+    </aside>
+</section>

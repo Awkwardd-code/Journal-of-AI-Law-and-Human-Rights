@@ -1,0 +1,29 @@
+@model Journal.Web.Controllers.ContactFormModel
+@{
+    ViewData["Title"] = "Contact";
+}
+<section class="journal-page-hero">
+    <div class="container">
+        <p class="journal-page-eyebrow">Editorial office</p>
+        <h1>Contact the Journal</h1>
+        <p>Send enquiries to the editorial office.</p>
+    </div>
+</section>
+<section class="container journal-page-content public-form-layout">
+    <aside>
+        <h2>Editorial enquiries</h2>
+        <p>Use this form for general questions, submission enquiries, and publication information.</p>
+    </aside>
+    <form method="post" class="journal-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        @if (TempData["Success"] is string success) { <div class="journal-success-inline">@success</div> }
+        <div class="form-row">
+            <div><label asp-for="Name"></label><input asp-for="Name" /><span asp-validation-for="Name" class="text-danger"></span></div>
+            <div><label asp-for="Email"></label><input asp-for="Email" type="email" /><span asp-validation-for="Email" class="text-danger"></span></div>
+        </div>
+        <label asp-for="Subject"></label><input asp-for="Subject" /><span asp-validation-for="Subject" class="text-danger"></span>
+        <label asp-for="Message"></label><textarea asp-for="Message" rows="7"></textarea><span asp-validation-for="Message" class="text-danger"></span>
+        <button type="submit" class="btn btn-reviewer">Send message</button>
+    </form>
+</section>

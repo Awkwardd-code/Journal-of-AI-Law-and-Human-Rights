@@ -1,0 +1,186 @@
+@{
+    var pageId = Convert.ToString(ViewData["AdminPageId"]) ?? "dashboard";
+    var pageTitle = Convert.ToString(ViewData["Title"]) ?? "Dashboard";
+    string Active(string id) => pageId == id ? "active" : "";
+    string Nav(string id) => $"/Admin/Dashboard/Workspace/{id}";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142b45" />
+    <title>@pageTitle - Admin Panel | Journal of AI Law and Human Rights</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/journal-mark.svg" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/admin-dashboard.css" />
+</head>
+<body class="admin-body" data-admin-page="@pageId">
+    <div class="admin-shell">
+        <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin panel navigation">
+            <div class="admin-brand">
+                <a class="admin-brand-link" href="/" aria-label="Journal of AI Law and Human Rights">
+                    <img src="~/images/journal-mark.svg" alt="" />
+                    <span>Journal of AI Law <span>&amp; Human Rights</span></span>
+                </a>
+                <div class="admin-brand-caption"><span class="admin-brand-dot"></span> Admin Panel</div>
+                <button class="admin-sidebar-close" type="button" data-admin-sidebar-close aria-label="Close admin navigation">×</button>
+            </div>
+
+            <nav class="admin-sidebar-nav" data-workspace-sidebar-scroll="admin-panel">
+                <a class="admin-nav-item @Active("dashboard")" href="/Admin/Dashboard/Index" title="Dashboard">
+                    <span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg></span>
+                    <span class="admin-nav-label">Dashboard</span>
+                </a>
+
+                <details class="admin-nav-group" open>
+                    <summary><span>Users &amp; access</span><span class="admin-chevron" aria-hidden="true"></span></summary>
+                    <a class="admin-nav-item @Active("analytics")" href="@Nav("analytics")" title="Analytics"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/></svg></span><span class="admin-nav-label">Analytics</span></a>
+                    <a class="admin-nav-item @Active("all-users")" href="@Nav("all-users")" title="All Users"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="admin-nav-label">All Users</span></a>
+                    <a class="admin-nav-item @Active("administrators")" href="@Nav("administrators")" title="Administrators"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="admin-nav-label">Administrators</span></a>
+                    <a class="admin-nav-item @Active("editors")" href="@Nav("editors")" title="Editors"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></span><span class="admin-nav-label">Editors</span></a>
+                    <a class="admin-nav-item @Active("reviewers")" href="@Nav("reviewers")" title="Reviewers"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M3 21v-2a6 6 0 0 1 12 0v2m3-13 2 2 4-4"/></svg></span><span class="admin-nav-label">Reviewers</span></a>
+                    <a class="admin-nav-item @Active("authors")" href="@Nav("authors")" title="Authors"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20a8 8 0 0 1 16 0M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg></span><span class="admin-nav-label">Authors</span></a>
+                    <a class="admin-nav-item @Active("user-applications")" href="@Nav("user-applications")" title="User Applications"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h6"/></svg></span><span class="admin-nav-label">User Applications</span></a>
+                    <a class="admin-nav-item @Active("pending-approvals")" href="@Nav("pending-approvals")" title="Pending Approvals"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="admin-nav-label">Pending Approvals</span></a>
+                    <a class="admin-nav-item @Active("suspended-users")" href="@Nav("suspended-users")" title="Suspended Users"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg></span><span class="admin-nav-label">Suspended Users</span></a>
+                </details>
+
+                <details class="admin-nav-group" open>
+                    <summary><span>Editorial oversight</span><span class="admin-chevron" aria-hidden="true"></span></summary>
+                    <a class="admin-nav-item @Active("all-manuscripts")" href="@Nav("all-manuscripts")" title="All Manuscripts"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h5M10 12h6m-6 4h6"/></svg></span><span class="admin-nav-label">All Manuscripts</span></a>
+                    <a class="admin-nav-item @Active("submission-overview")" href="@Nav("submission-overview")" title="Submission Overview"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5m0 14h17M8 15l3-4 3 2 5-7"/></svg></span><span class="admin-nav-label">Submission Overview</span></a>
+                    <a class="admin-nav-item @Active("editorial-activity")" href="@Nav("editorial-activity")" title="Editorial Activity"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="admin-nav-label">Editorial Activity</span></a>
+                    <a class="admin-nav-item @Active("reviewer-activity")" href="@Nav("reviewer-activity")" title="Reviewer Activity"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 12 3-3 3 3 5-6 3 3 6-3M5 19h14"/></svg></span><span class="admin-nav-label">Reviewer Activity</span></a>
+                    <a class="admin-nav-item @Active("publication-overview")" href="@Nav("publication-overview")" title="Publication Overview"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8m-8 4h8m-8 4h5"/></svg></span><span class="admin-nav-label">Publication Overview</span></a>
+                </details>
+
+                <details class="admin-nav-group" open>
+                    <summary><span>Journal management</span><span class="admin-chevron" aria-hidden="true"></span></summary>
+                    <a class="admin-nav-item @Active("articles")" href="@Nav("articles")" title="Articles"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM15 3v5h5M10 12h6m-6 4h6"/></svg></span><span class="admin-nav-label">Articles</span></a>
+                    <a class="admin-nav-item @Active("issues-volumes")" href="@Nav("issues-volumes")" title="Issues and Volumes"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 10h16M4 15h10m-9-12v18m14-18v18"/></svg></span><span class="admin-nav-label">Issues &amp; Volumes</span></a>
+                    <a class="admin-nav-item @Active("archives")" href="@Nav("archives")" title="Archives"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM3 3h18v2H3zm5 7h8m-8 4h8"/></svg></span><span class="admin-nav-label">Archives</span></a>
+                    <a class="admin-nav-item @Active("categories")" href="@Nav("categories")" title="Categories and Research Areas"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg></span><span class="admin-nav-label">Categories &amp; Research Areas</span></a>
+                    <a class="admin-nav-item @Active("announcements")" href="@Nav("announcements")" title="Announcements"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11v2h4l5 4V7l-5 4zm9-2 8-4v14l-8-4m-5-1 1 5h4"/></svg></span><span class="admin-nav-label">Announcements</span></a>
+                    <a class="admin-nav-item @Active("editorial-board")" href="@Nav("editorial-board")" title="Editorial Board"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2"/><path d="M3 20a6 6 0 0 1 12 0m1-5a4 4 0 0 1 5 4"/></svg></span><span class="admin-nav-label">Editorial Board</span></a>
+                </details>
+
+                <details class="admin-nav-group" open>
+                    <summary><span>Website management</span><span class="admin-chevron" aria-hidden="true"></span></summary>
+                    <a class="admin-nav-item @Active("navigation")" href="@Nav("navigation")" title="Navigation Management"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="10" cy="18" r="1"/></svg></span><span class="admin-nav-label">Navigation Management</span></a>
+                    <a class="admin-nav-item @Active("contact-information")" href="@Nav("contact-information")" title="Contact Information"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span class="admin-nav-label">Contact Information</span></a>
+                </details>
+
+                <details class="admin-nav-group" open>
+                    <summary><span>Administration</span><span class="admin-chevron" aria-hidden="true"></span></summary>
+                    <a class="admin-nav-item @Active("roles-permissions")" href="@Nav("roles-permissions")" title="Roles and Permissions"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 20 7v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="admin-nav-label">Roles &amp; Permissions</span></a>
+                    <a class="admin-nav-item @Active("general-settings")" href="@Nav("general-settings")" title="Administrative Settings"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg></span><span class="admin-nav-label">Administrative Settings</span></a>
+                    <a class="admin-nav-item @Active("notifications")" href="@Nav("notifications")" title="Notifications"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg></span><span class="admin-nav-label">Notifications</span></a>
+                    <a class="admin-nav-item @Active("audit-logs")" href="@Nav("audit-logs")" title="Audit Logs"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/></svg></span><span class="admin-nav-label">Audit Logs</span></a>
+                </details>
+
+                <details class="admin-nav-group" open>
+                    <summary><span>Account</span><span class="admin-chevron" aria-hidden="true"></span></summary>
+                    <a class="admin-nav-item @Active("admin-profile")" href="@Nav("admin-profile")" title="Admin Profile"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="admin-nav-label">Admin Profile</span></a>
+                    <a class="admin-nav-item @Active("preferences")" href="@Nav("preferences")" title="Preferences"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M3 12h2m14 0h2"/></svg></span><span class="admin-nav-label">Preferences</span></a>
+                    <a class="admin-nav-item @Active("help")" href="@Nav("help")" title="Help and Support"><span class="admin-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1.2.9-2 1.4-2 3m-2 3h.01"/></svg></span><span class="admin-nav-label">Help &amp; Support</span></a>
+                </details>
+            </nav>
+
+            <div class="admin-sidebar-bottom">
+                <span class="admin-avatar admin-avatar-small">A</span>
+                <span class="admin-sidebar-user"><strong>Administrator</strong><small>Preview workspace</small></span>
+                <button type="button" class="admin-icon-button admin-collapse-button" data-admin-collapse aria-label="Collapse sidebar" title="Collapse sidebar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 18-6-6 6-6"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <button class="admin-sidebar-scrim" type="button" data-admin-sidebar-close aria-label="Close admin navigation"></button>
+        <div class="admin-main-column">
+            <header class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button class="admin-icon-button admin-menu-button" type="button" data-admin-menu aria-label="Open admin navigation" aria-controls="adminSidebar" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    </button>
+                    <button class="admin-icon-button admin-desktop-sidebar-toggle" type="button" data-admin-collapse aria-label="Collapse sidebar" title="Collapse sidebar">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 18-6-6 6-6"/></svg>
+                    </button>
+                    <nav class="admin-breadcrumb" aria-label="Breadcrumb">
+                        <a href="/Admin/Dashboard/Index">Admin</a>
+                        <span aria-hidden="true">/</span>
+                        <span aria-current="page">@pageTitle</span>
+                    </nav>
+                </div>
+
+                <div class="admin-topbar-actions">
+                    <label class="admin-global-search">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+                        <span class="visually-hidden">Search this admin page</span>
+                        <input type="search" placeholder="Search this page…" data-admin-search />
+                        <kbd>Ctrl K</kbd>
+                    </label>
+                    <a class="admin-icon-button admin-notification-button" href="@Nav("notifications")" aria-label="Notifications">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12h4"/></svg>
+                        <span class="admin-unread-dot"></span>
+                    </a>
+                    <a class="admin-icon-button admin-help-button" href="@Nav("help")" aria-label="Help and support">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1.2.9-2 1.4-2 3m-2 3h.01"/></svg>
+                    </a>
+                    <details class="admin-profile-menu">
+                        <summary aria-label="Administrator profile menu">
+                            <span class="admin-avatar">A</span>
+                            <span class="admin-profile-copy"><strong>Administrator</strong><small>Admin Panel</small></span>
+                            <span class="admin-chevron" aria-hidden="true"></span>
+                        </summary>
+                        <div class="admin-profile-dropdown">
+                            <a href="@Nav("admin-profile")">My Profile</a>
+                            <a href="@Nav("general-settings")">Account Settings</a>
+                            <a href="@Nav("security-settings")">Security</a>
+                            <a href="/">View Public Website</a>
+                            <span class="admin-dropdown-divider"></span>
+                            <a href="#" data-preview-action>Sign Out <small>Preview only</small></a>
+                        </div>
+                    </details>
+                </div>
+            </header>
+
+            <main class="admin-content" id="main-content">
+                <div class="admin-preview-banner" role="status">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+                    <span><strong>Frontend preview</strong> — sample UI only. Administrative actions are not saved and no account data is connected.</span>
+                </div>
+                @RenderBody()
+                <footer class="admin-footer">
+                    <span>&copy; @DateTime.UtcNow.Year Journal of AI Law and Human Rights</span>
+                    <span>Secure administration · preview interface</span>
+                </footer>
+            </main>
+        </div>
+    </div>
+
+    <div class="admin-toast" role="status" aria-live="polite" data-admin-toast></div>
+    <dialog class="admin-dialog" data-admin-dialog aria-labelledby="adminDialogTitle" aria-describedby="adminDialogDescription">
+        <div class="admin-dialog-panel">
+            <header class="admin-dialog-header">
+                <span class="admin-dialog-mark" aria-hidden="true">✦</span>
+                <div>
+                    <p class="admin-eyebrow">Admin preview</p>
+                    <h2 id="adminDialogTitle" data-admin-dialog-title>Preview action</h2>
+                    <p id="adminDialogDescription" data-admin-dialog-description></p>
+                </div>
+                <button class="admin-icon-button" type="button" data-admin-dialog-close aria-label="Close dialog">×</button>
+            </header>
+            <div class="admin-dialog-body" data-admin-dialog-body></div>
+            <footer class="admin-dialog-footer">
+                <span>Preview only · nothing is saved</span>
+                <div>
+                    <button class="admin-button admin-button-secondary" type="button" data-admin-dialog-close>Cancel</button>
+                    <button class="admin-button admin-button-primary" type="button" data-admin-dialog-confirm>Apply preview</button>
+                </div>
+            </footer>
+        </div>
+    </dialog>
+    <script src="~/js/admin-dashboard.js"></script>
+</body>
+</html>

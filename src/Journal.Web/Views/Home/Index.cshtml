@@ -1,49 +1,369 @@
+@model IReadOnlyList<Journal.Core.Article>
 @{
     ViewData["Title"] = "Home";
     ViewData["ActiveNavigation"] = "Home";
+
+    var articles = Model ?? [];
+    var authors = ViewData["Authors"] as IReadOnlyList<Journal.Core.Author> ?? [];
+    var board = ViewData["Board"] as IReadOnlyList<Journal.Core.EditorialBoardMember> ?? [];
+    var calls = ViewData["Calls"] as IReadOnlyList<Journal.Core.CallForPapers> ?? [];
+    var issues = ViewData["Issues"] as IReadOnlyList<Journal.Core.JournalIssue> ?? [];
+    var currentIssue = ViewData["Issue"] as Journal.Core.JournalIssue;
+    var featuredArticle = articles.FirstOrDefault(article => article.IsFeatured) ?? articles.FirstOrDefault();
+    var selectedArticle = articles.FirstOrDefault(article => article.IsEditorsSelection) ?? featuredArticle;
+    var latestArticles = articles.Where(article => article != featuredArticle).Take(4).ToList();
+    var trendingArticles = articles.Take(3).ToList();
+    var latestCall = calls.FirstOrDefault();
+    var categoryArt = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Constitutional Law"] = "/images/topic-constitutional-law.svg",
+        ["Digital Rights"] = "/images/topic-digital-rights.svg",
+        ["Environmental Law"] = "/images/topic-environmental-law.svg",
+        ["Evidence Law"] = "/images/topic-evidence-law.svg"
+    };
 }
 
-<section class="home-hero">
-    <div class="container">
-        <div class="row min-vh-75 align-items-center">
-            <div class="col-lg-8">
-                <p class="text-uppercase fw-semibold text-primary mb-3">Academic Journal</p>
-                <h1 class="display-4 fw-bold mb-4">Journal of AI Law and Human Rights</h1>
-                <p class="lead mb-4">
-                    A scholarly platform for research on artificial intelligence, law,
-                    human rights, digital governance, and interdisciplinary technology policy.
-                </p>
-                <a class="btn btn-primary btn-lg" href="#journal-overview">Explore the Journal</a>
+<div class="home-page">
+    <section class="home-editorial container" aria-label="Featured research">
+        <article class="home-featured-story">
+            <a class="home-featured-image" href="@(featuredArticle is null ? "/about" : $"/articles/{featuredArticle.Slug}")" aria-label="@(featuredArticle?.Title ?? "Learn about the journal's research")">
+                <img src="@(featuredArticle?.CoverImageUrl ?? "/images/topic-evidence-law.svg")"
+                     alt="" fetchpriority="high" />
+            </a>
+            @if (featuredArticle is not null)
+            {
+                <p class="home-kicker">@featuredArticle.Category</p>
+                <h1><a href="/articles/@featuredArticle.Slug">@featuredArticle.Title</a></h1>
+                <p class="home-story-deck">@featuredArticle.Abstract</p>
+                <a class="home-text-link" href="/articles/@featuredArticle.Slug">Read the article <span aria-hidden="true">&rarr;</span></a>
+            }
+            else
+            {
+                <p class="home-kicker">Law · Technology · Human Rights</p>
+                <h1>Thoughtful law for a world shaped by artificial intelligence</h1>
+                <p class="home-story-deck">Independent scholarship on technology, legal institutions, and the rights and freedoms that make a just society.</p>
+                <a class="home-text-link" href="/about">Discover the journal <span aria-hidden="true">&rarr;</span></a>
+            }
+        </article>
+
+        <section class="home-latest-column" aria-labelledby="latest-analysis-title">
+            <div class="home-section-heading home-section-heading-compact">
+                <h2 id="latest-analysis-title">@(latestArticles.Count > 0 ? "Latest analysis" : "Explore our focus")</h2>
+                <a href="@(articles.Count > 0 ? "/articles" : "/about")">@(articles.Count > 0 ? "All articles" : "Our scope") <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            @if (latestArticles.Count > 0)
+            {
+                <div class="home-latest-list">
+                    @foreach (var article in latestArticles)
+                    {
+                        <article class="home-latest-item">
+                            <a class="home-latest-art" href="/articles/@article.Slug" aria-hidden="true" tabindex="-1">
+                                <img src="@(article.CoverImageUrl ?? "/images/topic-digital-rights.svg")" alt="" loading="lazy" />
+                            </a>
+                            <div>
+                                <p class="home-kicker">@article.Category</p>
+                                <h3><a href="/articles/@article.Slug">@article.Title</a></h3>
+                            </div>
+                        </article>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="home-focus-list">
+                    <a href="#legal-fields"><span>01</span> Artificial intelligence and public law</a>
+                    <a href="#legal-fields"><span>02</span> Human rights in digital spaces</a>
+                    <a href="#legal-fields"><span>03</span> Accountability and emerging technology</a>
+                    <a href="#legal-fields"><span>04</span> Evidence, fairness, and due process</a>
+                </div>
+            }
+        </section>
+
+        <aside class="home-selection-column" aria-labelledby="editors-selection-title">
+            <div class="home-section-heading home-section-heading-compact">
+                <h2 id="editors-selection-title">Editor's selection</h2>
+                <a href="@(selectedArticle is null ? "/articles" : $"/articles/{selectedArticle.Slug}")">Discover <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            @if (selectedArticle is not null)
+            {
+                <article class="home-selection-feature">
+                    <a class="home-selection-image" href="/articles/@selectedArticle.Slug">
+                        <img src="@(selectedArticle.CoverImageUrl ?? "/images/topic-evidence-law.svg")" alt="" loading="lazy" />
+                    </a>
+                    <p class="home-kicker">@selectedArticle.Category</p>
+                    <h3><a href="/articles/@selectedArticle.Slug">@selectedArticle.Title</a></h3>
+                    @if (!string.IsNullOrWhiteSpace(selectedArticle.Abstract))
+                    {
+                        <p>@selectedArticle.Abstract</p>
+                    }
+                </article>
+                @foreach (var article in articles.Where(article => article != selectedArticle).Take(3))
+                {
+                    <article class="home-selection-small">
+                        <p class="home-kicker">@article.Category</p>
+                        <h3><a href="/articles/@article.Slug">@article.Title</a></h3>
+                    </article>
+                }
+            }
+            else
+            {
+                <a class="home-selection-image home-selection-placeholder" href="/call-for-papers" aria-label="Read the call for papers">
+                    <img src="/images/author-research-banner.svg" alt="" loading="lazy" />
+                </a>
+                <p class="home-kicker">An open invitation</p>
+                <h3 class="home-selection-placeholder-title">Research that meets the moment</h3>
+                <p class="home-selection-description">We welcome rigorous, accessible work examining how law and human rights respond to technological change.</p>
+                <a class="home-text-link" href="/call-for-papers">Explore the call for papers <span aria-hidden="true">&rarr;</span></a>
+            }
+        </aside>
+    </section>
+
+    <section class="home-topics-band" id="legal-fields" aria-labelledby="legal-fields-title">
+        <div class="container">
+            <div class="home-section-intro">
+                <div>
+                    <p class="home-eyebrow">Explore the law</p>
+                    <h2 id="legal-fields-title">Ideas across legal fields</h2>
+                </div>
+                <a class="home-text-link" href="/articles">Explore all research <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <div class="home-topic-grid">
+                @foreach (var topic in categoryArt)
+                {
+                    <a class="home-topic-card" href="/articles">
+                        <img src="@topic.Value" alt="" loading="lazy" />
+                        <span class="home-topic-copy">
+                            <strong>@topic.Key</strong>
+                            <span>Explore scholarship and perspectives in @topic.Key.</span>
+                            <span class="home-topic-action">Browse research <span aria-hidden="true">&rarr;</span></span>
+                        </span>
+                    </a>
+                }
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<section id="journal-overview" class="container py-5">
-    <div class="row g-4">
-        <div class="col-md-4">
-            <article class="h-100 border rounded p-4">
-                <h2 class="h5">Law and Technology</h2>
-                <p class="mb-0 text-secondary">
-                    Legal scholarship on emerging technologies and responsible innovation.
-                </p>
-            </article>
+    <section class="home-trending-section container" aria-labelledby="home-trending-title">
+        <div class="home-section-intro">
+            <div>
+                <p class="home-eyebrow">@(trendingArticles.Count > 0 ? "Readers are discussing" : "Explore the conversation")</p>
+                <h2 id="home-trending-title">@(trendingArticles.Count > 0 ? "Selected articles" : "Questions worth exploring")</h2>
+            </div>
+            <a class="home-text-link" href="@(trendingArticles.Count > 0 ? "/articles" : "/call-for-papers")">@(trendingArticles.Count > 0 ? "View the research" : "Contribute your perspective") <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="col-md-4">
-            <article class="h-100 border rounded p-4">
-                <h2 class="h5">Artificial Intelligence</h2>
-                <p class="mb-0 text-secondary">
-                    Research on AI governance, accountability, safety, and public impact.
-                </p>
-            </article>
+        @if (trendingArticles.Count > 0)
+        {
+            <div class="home-trending-grid">
+                @for (var index = 0; index < trendingArticles.Count; index++)
+                {
+                    var article = trendingArticles[index];
+                    <article class="home-trending-card">
+                        <a class="home-trending-art" href="/articles/@article.Slug">
+                            <img src="@(article.CoverImageUrl ?? (index == 1 ? "/images/topic-digital-rights.svg" : "/images/topic-evidence-law.svg"))" alt="" loading="lazy" />
+                            <span class="home-trending-number">@((index + 1).ToString("00"))</span>
+                            <span class="home-trending-category">@article.Category</span>
+                        </a>
+                        <div class="home-trending-copy">
+                            <p class="home-article-meta">@(article.PublicationDate?.ToString("MMMM d, yyyy") ?? "Journal article")</p>
+                            <h3><a href="/articles/@article.Slug">@article.Title</a></h3>
+                            @if (!string.IsNullOrWhiteSpace(article.Abstract))
+                            {
+                                <p>@(article.Abstract.Length > 150 ? article.Abstract[..150] + "…" : article.Abstract)</p>
+                            }
+                            <a class="home-text-link" href="/articles/@article.Slug">Read article <span aria-hidden="true">&rarr;</span></a>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="home-question-grid">
+                <article><span>01</span><h3>Who is accountable when automated systems cause harm?</h3><p>Consider the responsibilities of institutions, developers, and the law.</p></article>
+                <article><span>02</span><h3>How do we protect rights in digital public life?</h3><p>Examine privacy, expression, equality, and access in changing environments.</p></article>
+                <article><span>03</span><h3>What does fairness require from emerging technologies?</h3><p>Connect legal principles with evidence, practice, and lived experience.</p></article>
+            </div>
+        }
+    </section>
+
+    <section class="home-publication-band container" aria-label="Journal publications and submissions">
+        <div class="home-publications-panel">
+            <div class="home-section-heading">
+                <h2>Latest publications</h2>
+                <a href="/articles">View all <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            @if (articles.Count > 0)
+            {
+                <div class="home-publication-grid">
+                    @foreach (var article in articles.Take(3))
+                    {
+                        <article class="home-publication-card">
+                            <a class="home-publication-art" href="/articles/@article.Slug">
+                                <img src="@(article.CoverImageUrl ?? "/images/topic-digital-rights.svg")" alt="" loading="lazy" />
+                            </a>
+                            <p class="home-kicker">@article.Category</p>
+                            <h3><a href="/articles/@article.Slug">@article.Title</a></h3>
+                            <p class="home-article-meta">@(article.PublicationDate?.ToString("MMMM d, yyyy") ?? "Recently published")</p>
+                        </article>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="home-publication-empty">
+                    <img src="/images/topic-digital-rights.svg" alt="" loading="lazy" />
+                    <div><h3>Our first articles are on the way</h3><p>Published research will be collected here as the journal's first issue takes shape.</p></div>
+                </div>
+            }
         </div>
-        <div class="col-md-4">
-            <article class="h-100 border rounded p-4">
-                <h2 class="h5">Human Rights</h2>
-                <p class="mb-0 text-secondary">
-                    Analysis of digital rights, freedoms, fairness, and social justice.
-                </p>
-            </article>
+
+        <aside class="home-current-card">
+            <p class="home-eyebrow">Read the journal</p>
+            <h2>Current issue</h2>
+            @if (currentIssue is not null)
+            {
+                <p class="home-current-volume">Vol. @currentIssue.Volume, No. @currentIssue.IssueNumber <span>@(currentIssue.PublicationDate?.Year.ToString() ?? "")</span></p>
+                <a class="home-issue-cover" href="/current-issue">
+                    @if (!string.IsNullOrWhiteSpace(currentIssue.CoverImageUrl))
+                    {
+                        <img src="@currentIssue.CoverImageUrl" alt="" loading="lazy" />
+                    }
+                    else
+                    {
+                        <img src="/images/current-issue-cover.svg" alt="" loading="lazy" />
+                    }
+                </a>
+                <p>@(currentIssue.Description ?? "Explore the latest research and perspectives in the current issue.")</p>
+                <a class="btn btn-reviewer" href="/current-issue">View issue <span aria-hidden="true">&rarr;</span></a>
+            }
+            else
+            {
+                <p class="home-current-volume">The inaugural issue</p>
+                <a class="home-issue-cover" href="/current-issue"><img src="/images/current-issue-cover.svg" alt="" loading="lazy" /></a>
+                <p>The first issue is in preparation. Visit the journal archive for publication updates.</p>
+                <a class="btn btn-reviewer" href="/archive">Visit the archive <span aria-hidden="true">&rarr;</span></a>
+            }
+        </aside>
+
+        <aside class="home-call-card">
+            <p class="home-eyebrow">Contribute to the conversation</p>
+            <h2>Call for papers</h2>
+            @if (latestCall is not null)
+            {
+                <h3>@latestCall.Title</h3>
+                <p>@latestCall.Description</p>
+                @if (latestCall.SubmissionDeadline.HasValue)
+                {
+                    <p class="home-call-deadline">Submissions close @latestCall.SubmissionDeadline.Value.ToString("MMMM d, yyyy")</p>
+                }
+            }
+            else
+            {
+                <h3>Law, artificial intelligence, and human rights</h3>
+                <p>We invite original, carefully evidenced work on the legal and human consequences of AI and emerging technologies.</p>
+            }
+            <a class="btn btn-reviewer" href="/call-for-papers">Submission information <span aria-hidden="true">&rarr;</span></a>
+        </aside>
+    </section>
+
+    <section class="home-community-band" aria-label="Editorial board and journal facts">
+        <div class="container home-community-grid">
+            <div class="home-board-copy">
+                <div class="home-section-heading">
+                    <h2>Editorial board</h2>
+                    <a href="/editorial-board">Meet the board <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <p>Academic stewardship grounded in thoughtful, independent review.</p>
+                <a class="btn btn-reviewer" href="/editorial-board">About the board <span aria-hidden="true">&rarr;</span></a>
+            </div>
+            <div class="home-board-people">
+                @if (board.Count > 0)
+                {
+                    @foreach (var member in board.Take(4))
+                    {
+                        var initials = string.Join("", member.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[..1].ToUpperInvariant()));
+                        <article>
+                            <span class="home-person-avatar">@initials</span>
+                            <h3>@member.Name</h3>
+                            <p>@member.Role</p>
+                        </article>
+                    }
+                }
+                else
+                {
+                    <div class="home-board-pending"><span class="home-board-mark" aria-hidden="true">J</span><p>Confirmed editorial profiles will be published here.</p></div>
+                }
+            </div>
+            <aside class="home-statistics">
+                <div class="home-section-heading">
+                    <h2>Journal at a glance</h2>
+                    <a href="/about">Our mission <span aria-hidden="true">&rarr;</span></a>
+                </div>
+                <div class="home-stat-grid">
+                    <div><strong>@articles.Count</strong><span>Recent articles</span></div>
+                    <div><strong>@issues.Count</strong><span>Issues</span></div>
+                    <div><strong>@board.Count</strong><span>Board members</span></div>
+                    <div><strong>@calls.Count</strong><span>Active calls</span></div>
+                </div>
+            </aside>
         </div>
-    </div>
-</section>
+    </section>
+
+    <section class="home-authors-section container" aria-labelledby="featured-authors-title">
+        <div class="home-section-intro">
+            <div>
+                <p class="home-eyebrow">Voices worth following</p>
+                <h2 id="featured-authors-title">Featured authors</h2>
+            </div>
+            <a class="home-text-link" href="/authors">Meet our authors <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        @if (authors.Count > 0)
+        {
+            <div class="home-author-grid">
+                @foreach (var author in authors.Take(4))
+                {
+                    var initials = string.Join("", author.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[..1].ToUpperInvariant()));
+                    <article class="home-author-card">
+                        <span class="home-author-avatar">@initials</span>
+                        <p class="home-kicker">Contributor</p>
+                        <h3><a href="/authors/@author.Slug">@author.Name</a></h3>
+                        @if (!string.IsNullOrWhiteSpace(author.Affiliation))
+                        {
+                            <p class="home-author-affiliation">@author.Affiliation</p>
+                        }
+                        @if (author.ResearchInterests.Length > 0)
+                        {
+                            <p class="home-author-interests">@string.Join(", ", author.ResearchInterests.Take(3))</p>
+                        }
+                        <a class="home-author-link" href="/authors/@author.Slug">View profile <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="home-authors-empty">
+                <span class="home-authors-icon" aria-hidden="true">✦</span>
+                <div><h3>A place for ideas and independent voices</h3><p>Author profiles will appear as contributors and their work are published.</p></div>
+                <a class="home-text-link" href="/submissions">Become a contributor <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        }
+    </section>
+
+    <section class="home-values-band" aria-labelledby="home-values-title">
+        <div class="container">
+            <div class="home-section-intro">
+                <div>
+                    <p class="home-eyebrow">What brings us together</p>
+                    <h2 id="home-values-title">A better space for legal ideas</h2>
+                </div>
+            </div>
+            <div class="home-values-grid">
+                <article><span class="home-value-icon" aria-hidden="true">◫</span><h3>Knowledge sharing</h3><p>Make complex legal ideas more accessible through clear, thoughtful writing.</p></article>
+                <article><span class="home-value-icon" aria-hidden="true">◎</span><h3>Global perspectives</h3><p>Learn across jurisdictions, lived experiences, and ways of thinking.</p></article>
+                <article><span class="home-value-icon" aria-hidden="true">◇</span><h3>Quality publishing</h3><p>Support responsible analysis, careful attribution, and constructive disagreement.</p></article>
+                <article><span class="home-value-icon" aria-hidden="true">♧</span><h3>Professional connection</h3><p>Help readers, researchers, and legal professionals find shared interests.</p></article>
+            </div>
+        </div>
+    </section>
+</div>

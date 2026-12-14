@@ -1,0 +1,43 @@
+@model Journal.Web.Controllers.SubmissionFormModel
+@{
+    ViewData["Title"] = "Submit a Manuscript";
+}
+<section class="journal-page-hero">
+    <div class="container">
+        <p class="journal-page-eyebrow">Author submission</p>
+        <h1>Submit Your Manuscript</h1>
+        <p>Prepare your manuscript and provide the information required for editorial screening.</p>
+    </div>
+</section>
+<section class="container journal-page-content public-form-layout">
+    <aside>
+        <h2>Before submitting</h2>
+        <ol>
+            <li>Confirm the work is original and related to the journal's scope.</li>
+            <li>Prepare an abstract and a comma-separated keyword list.</li>
+            <li>Upload a PDF, DOC, or DOCX manuscript.</li>
+            <li>Review the author guidelines and publication ethics policy.</li>
+        </ol>
+        <a class="story-link" href="/guideline">Read author guidelines <span aria-hidden="true">&rarr;</span></a>
+    </aside>
+    <form method="post" enctype="multipart/form-data" class="journal-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <label asp-for="Title"></label><input asp-for="Title" /><span asp-validation-for="Title" class="text-danger"></span>
+        <label asp-for="Abstract"></label><textarea asp-for="Abstract" rows="7"></textarea><span asp-validation-for="Abstract" class="text-danger"></span>
+        <div class="form-row">
+            <div><label asp-for="Keywords"></label><input asp-for="Keywords" /><span asp-validation-for="Keywords" class="text-danger"></span></div>
+            <div><label asp-for="ArticleType"></label><select asp-for="ArticleType"><option>Research Article</option><option>Review Article</option><option>Case Analysis</option><option>Commentary</option></select></div>
+        </div>
+        <div class="form-row">
+            <div><label asp-for="AuthorName">Corresponding author name</label><input asp-for="AuthorName" /><span asp-validation-for="AuthorName" class="text-danger"></span></div>
+            <div><label asp-for="AuthorEmail">Corresponding author email</label><input asp-for="AuthorEmail" type="email" /><span asp-validation-for="AuthorEmail" class="text-danger"></span></div>
+        </div>
+        <label asp-for="Affiliation"></label><input asp-for="Affiliation" />
+        <label asp-for="CoAuthors">Co-authors and affiliations</label><textarea asp-for="CoAuthors" rows="4"></textarea>
+        <label asp-for="ManuscriptFile">Manuscript file</label><input asp-for="ManuscriptFile" type="file" accept=".pdf,.doc,.docx" /><span asp-validation-for="ManuscriptFile" class="text-danger"></span>
+        <label class="check-label"><input asp-for="Declaration" type="checkbox" /> I confirm that this manuscript is original and complies with the journal's submission and ethics requirements.</label>
+        <span asp-validation-for="Declaration" class="text-danger"></span>
+        <button type="submit" class="btn btn-reviewer">Submit manuscript</button>
+    </form>
+</section>
