@@ -4,6 +4,7 @@ using System.Threading.RateLimiting;
 using Journal.Application.Authentication;
 using Journal.Core.Authentication;
 using Journal.Infrastructure;
+using Journal.Web.Configuration;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
@@ -416,28 +417,7 @@ static void ValidateProductionAuthenticationConfiguration(
     {
         missing.Add("Authentication:DataProtectionKeyPath (persistent shared key-ring path)");
     }
-    var mongoConnectionString = configuration["MongoDB:ConnectionString"];
-    var usableMongoConnection = false;
-    if (!string.IsNullOrWhiteSpace(mongoConnectionString))
-    {
-        try
-        {
-            var mongoUrl = MongoDB.Driver.MongoUrl.Create(mongoConnectionString);
-            var mongoHost = mongoUrl.Server.Host;
-            var isLoopback = string.Equals(mongoHost, "localhost", StringComparison.OrdinalIgnoreCase);
-            if (System.Net.IPAddress.TryParse(mongoHost, out var address))
-            {
-                isLoopback |= System.Net.IPAddress.IsLoopback(address);
-            }
-
-            usableMongoConnection = !isLoopback;
-        }
-        catch (Exception exception) when (exception is FormatException or ArgumentException)
-        {
-            usableMongoConnection = false;
-        }
-    }
-    if (!usableMongoConnection)
+    if (!MongoConnectionStringValidator.IsValidRemoteConnection(configuration["MongoDB:ConnectionString"]))
     {
         missing.Add("MongoDB:ConnectionString (valid non-loopback production MongoDB connection string)");
     }
