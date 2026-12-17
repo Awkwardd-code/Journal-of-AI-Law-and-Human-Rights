@@ -9,6 +9,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Protocols.OpenIdConnect;
@@ -23,10 +24,14 @@ const string ProfileImageClaim = "profile_image_url";
 
 var localEnvironmentFile = LoadLocalEnvironment();
 
-Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
-    .WriteTo.File("logs/journal-web-.log", rollingInterval: RollingInterval.Day)
-    .CreateLogger();
+var loggerConfiguration = new LoggerConfiguration().WriteTo.Console();
+var activeEnvironment = Environment.GetEnvironmentVariable("DOTNET_ENVIRONMENT")
+                        ?? Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+if (string.Equals(activeEnvironment, Environments.Development, StringComparison.OrdinalIgnoreCase))
+{
+    loggerConfiguration.WriteTo.File("logs/journal-web-.log", rollingInterval: RollingInterval.Day);
+}
+Log.Logger = loggerConfiguration.CreateLogger();
 
 if (localEnvironmentFile is not null)
 {
@@ -51,6 +56,16 @@ builder.Services.AddHttpClient<
 
 var authentication = builder.Configuration.GetSection("Authentication");
 var authenticationOptions = authentication.Get<AuthenticationServiceOptions>() ?? new();
+if (builder.Configuration.GetValue<bool>("ReverseProxy:TrustForwardedHeaders"))
+{
+    builder.Services.Configure<ForwardedHeadersOptions>(options =>
+    {
+        options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+        options.ForwardLimit = 1;
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+    });
+}
 var maximumImageSizeBytes = builder.Configuration.GetValue<long?>("Cloudinary:MaximumImageSizeBytes")
                             ?? 5 * 1024 * 1024;
 var maximumImageWidth = builder.Configuration.GetValue<int?>("Cloudinary:MaximumImageWidth") ?? 6000;
@@ -275,6 +290,7 @@ builder.Services.AddRateLimiter(options =>
 
 var app = builder.Build();
 
+app.UseForwardedHeaders();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Error");

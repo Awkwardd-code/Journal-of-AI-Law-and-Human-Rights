@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+**/bin
+**/obj
+**/logs
+**/App_Data
+tests
+tools
+docs

@@ -86,6 +86,24 @@ dotnet run --project src/Journal.API/Journal.API.csproj
 
 Swagger is available for the API in the Development environment.
 
+### Deploying the web app to Render
+
+The root `Dockerfile` publishes the ASP.NET Core Web project and listens on Render's injected `PORT`. In Render, create a **Web Service** from this repository, select **Docker**, and use the root `Dockerfile`. Choose a plan that supports a persistent disk; no Render service or paid plan is provisioned by this repository.
+
+Attach a persistent disk mounted at `/var/data`, then set these service environment variables:
+
+- `ASPNETCORE_ENVIRONMENT=Production`
+- `ReverseProxy__TrustForwardedHeaders=true` (Render is the trusted ingress proxy; do not enable this when exposing Kestrel directly)
+- `APP_BASE_URL=https://<your-render-service>.onrender.com`
+- `Authentication__CookieName=__Host-Journal.Auth`
+- `Authentication__DataProtectionKeyPath=/var/data/data-protection-keys`
+- `FileStorage__PrivateRoot=/var/data/private`
+- `MongoDB__ConnectionString` and `MongoDB__DatabaseName` for a reachable production MongoDB deployment
+- `Authentication__Google__ClientId` and `Authentication__Google__ClientSecret`
+- `Smtp__Host`, `Smtp__Port`, `Smtp__Username`, `Smtp__Password`, `Smtp__FromAddress`, and `Smtp__Security`
+
+Add the Render service's HTTPS URL plus `/signin-google` to Google's authorized redirect URIs. Configure Cloudinary variables as well if profile-image uploads are required. Keep credentials in Render's environment settings, not in the repository. The persistent disk is required for the ASP.NET Data Protection key ring and private manuscript/reviewer files; choose and maintain a disk backup policy appropriate for those files.
+
 ### Web application
 
 Public journal pages include `/`, `/contact`, `/archives`, `/current-issue`, `/guidelines`, `/call-for-papers`, and `/about`. The archives, current-issue, and call-for-papers pages show empty states until publication data is available. The former `/archive` path redirects to `/archives`.
