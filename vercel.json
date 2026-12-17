@@ -1,0 +1,17 @@
+{
+  "services": {
+    "journal-web": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "Dockerfile"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "journal-web"
+      }
+    }
+  ]
+}
