@@ -1,0 +1,28 @@
+@model Journal.Web.Models.AuthStatusPageModel
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["MetaDescription"] = Model.Description;
+}
+<section class="auth-status-wrap">
+    <article class="auth-status-card" data-status="@Model.StatusClass" aria-labelledby="status-title">
+        <span class="auth-status-icon" aria-hidden="true">@Model.Icon</span>
+        <p class="auth-eyebrow">@Model.Eyebrow</p>
+        <h1 id="status-title">@Model.Title</h1>
+        <p>@Model.Description</p>
+        <div class="auth-status-preview" role="note">@Model.PreviewNotice</div>
+        <div class="auth-status-actions">
+            @foreach (var action in Model.Actions)
+            {
+                if (!string.IsNullOrWhiteSpace(action.Href))
+                {
+                    <a class="@(action.IsPrimary ? "auth-button" : "auth-secondary-button")" href="@action.Href">@action.Label</a>
+                }
+                else
+                {
+                    <button class="auth-secondary-button" type="button" data-auth-preview-action data-preview-message="@action.PreviewMessage">@action.Label</button>
+                }
+            }
+        </div>
+        <p class="auth-inline-feedback auth-status-feedback" data-auth-status-feedback role="status" aria-live="polite" hidden></p>
+    </article>
+</section>

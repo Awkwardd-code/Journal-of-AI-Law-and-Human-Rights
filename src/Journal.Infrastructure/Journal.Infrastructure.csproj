@@ -10,6 +10,7 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.1" />
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
+    <PackageReference Include="MailKit" Version="5.1.0" />
     <PackageReference Include="MongoDB.Driver" Version="3.14.1" />
   </ItemGroup>
 

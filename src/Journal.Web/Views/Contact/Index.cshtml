@@ -1,0 +1,180 @@
+@model Journal.Web.Controllers.ContactFormModel
+@{
+    ViewData["Title"] = "Contact Us";
+    ViewData["ActiveNavigation"] = "About";
+}
+
+<section class="contact-hero" aria-labelledby="contact-title">
+    <div class="container">
+        <nav class="contact-breadcrumb" aria-label="Breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Contact us</span>
+        </nav>
+        <div class="contact-hero-grid">
+            <div class="contact-hero-copy">
+                <p class="about-eyebrow">We're listening</p>
+                <h1 id="contact-title">Let's start a conversation.</h1>
+                <p>Have a question, suggestion, collaboration idea, or need assistance? We'd love to hear from you.</p>
+                <a class="about-hero-link" href="#send-message">Write to our team <span aria-hidden="true">&darr;</span></a>
+            </div>
+            <div class="contact-hero-art">
+                <img src="/images/author-research-banner.svg" alt="" />
+                <span class="contact-hero-note">Ideas connect us</span>
+                <div class="contact-hero-brand">
+                    <img src="/images/journal-mark.svg" alt="" />
+                    <span>Journal of AI Law<br />&amp; Human Rights</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-teams-section" aria-labelledby="contact-teams-title">
+    <div class="container">
+        <div class="contact-section-heading">
+            <div>
+                <p class="about-eyebrow">How can we help?</p>
+                <h2 id="contact-teams-title">Reach the right team</h2>
+            </div>
+            <p>Choose the closest topic and continue to the message form.</p>
+        </div>
+        <div class="contact-team-grid">
+            <article class="contact-team-card">
+                <span class="contact-team-icon" aria-hidden="true">✉</span>
+                <h3>General inquiries</h3>
+                <p>Questions about the journal, our community, or how the platform works.</p>
+                <a href="#send-message" data-contact-inquiry="general">Send a general inquiry <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="contact-team-card">
+                <span class="contact-team-icon" aria-hidden="true">⌘</span>
+                <h3>Technical support</h3>
+                <p>Help with account access, settings, or a technical issue.</p>
+                <a href="#send-message" data-contact-inquiry="technical">Request technical support <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="contact-team-card">
+                <span class="contact-team-icon" aria-hidden="true">▤</span>
+                <h3>Editorial &amp; publishing</h3>
+                <p>Questions about submissions, editorial work, and publishing opportunities.</p>
+                <a href="#send-message" data-contact-inquiry="editorial">Ask about publishing <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="contact-team-card">
+                <span class="contact-team-icon" aria-hidden="true">♧</span>
+                <h3>Partnership &amp; collaboration</h3>
+                <p>Institutional partnerships, academic projects, and professional collaboration.</p>
+                <a href="#send-message" data-contact-inquiry="partnership">Discuss a partnership <span aria-hidden="true">&rarr;</span></a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="contact-form-section" id="send-message" aria-labelledby="contact-form-title">
+    <div class="container contact-form-layout">
+        <div class="contact-form-intro">
+            <p class="about-eyebrow">Send a message</p>
+            <h2 id="contact-form-title">Your perspective matters.</h2>
+            <p>Tell us a little about what you need. Please avoid including sensitive personal, legal, or account information.</p>
+            <div class="contact-privacy-note">
+                <span aria-hidden="true">✦</span>
+                <p>Please avoid including sensitive personal, legal, or account information in your message.</p>
+            </div>
+        </div>
+
+        <form method="post" action="/contact#send-message" class="contact-form">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="contact-validation-summary" role="alert"></div>
+            @if (TempData["Success"] is string success)
+            {
+                <div class="contact-success" role="status">@success</div>
+            }
+            <div class="contact-form-fields">
+                <div class="contact-field">
+                    <label asp-for="Name">Full name <span aria-hidden="true">*</span></label>
+                    <input asp-for="Name" autocomplete="name" minlength="2" maxlength="120" required placeholder="Enter your full name" />
+                    <span asp-validation-for="Name" class="text-danger"></span>
+                </div>
+                <div class="contact-field">
+                    <label asp-for="Email">Email address <span aria-hidden="true">*</span></label>
+                    <input asp-for="Email" type="email" autocomplete="email" maxlength="254" required placeholder="you@example.com" />
+                    <span asp-validation-for="Email" class="text-danger"></span>
+                </div>
+                <div class="contact-field">
+                    <label asp-for="Subject">Subject <span aria-hidden="true">*</span></label>
+                    <input asp-for="Subject" minlength="3" maxlength="160" required placeholder="What is your message about?" />
+                    <span asp-validation-for="Subject" class="text-danger"></span>
+                </div>
+                <div class="contact-field">
+                    <label asp-for="InquiryType">Inquiry type <span aria-hidden="true">*</span></label>
+                    <select asp-for="InquiryType" required>
+                        <option value="">Choose a topic</option>
+                        <option value="general">General inquiries</option>
+                        <option value="technical">Technical support</option>
+                        <option value="editorial">Editorial &amp; publishing</option>
+                        <option value="partnership">Partnership &amp; collaboration</option>
+                    </select>
+                    <span asp-validation-for="InquiryType" class="text-danger"></span>
+                </div>
+                <div class="contact-field contact-field-message">
+                    <label asp-for="Message">Message <span aria-hidden="true">*</span></label>
+                    <textarea asp-for="Message" rows="6" minlength="20" maxlength="1200" required data-message-input placeholder="Share the details of your inquiry..."></textarea>
+                    <span asp-validation-for="Message" class="text-danger"></span>
+                    <span class="contact-message-count"><span data-message-count>0</span> / 1200</span>
+                </div>
+            </div>
+            <div class="contact-consent-field">
+                <label class="contact-consent">
+                    <input asp-for="ConsentAccepted" required />
+                    <span>I agree that the journal may use the information I provide to respond to my inquiry. <span aria-hidden="true">*</span></span>
+                </label>
+                <span asp-validation-for="ConsentAccepted" class="text-danger"></span>
+            </div>
+            <button type="submit" class="contact-submit-button">Send message <span aria-hidden="true">&rarr;</span></button>
+            <p class="contact-form-note">This form does not send an automatic email confirmation.</p>
+        </form>
+    </div>
+</section>
+
+<section class="contact-faq-section" aria-labelledby="contact-faq-title">
+    <div class="container contact-faq-layout">
+        <div class="contact-faq-intro">
+            <p class="about-eyebrow">Quick answers</p>
+            <h2 id="contact-faq-title">Before you write</h2>
+            <p>Find a quick starting point, or send us a note if you still need help.</p>
+            <a href="#send-message" class="contact-faq-link">Visit the message form <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="contact-faq-list">
+            <details>
+                <summary>How can I submit research?</summary>
+                <p>Review the <a href="/guidelines">author guidelines</a> and current <a href="/call-for-papers">call for papers</a> for information about contributing.</p>
+            </details>
+            <details>
+                <summary>Which inquiry type should I choose?</summary>
+                <p>Choose the closest match. If you're unsure, select General inquiries and describe what you need in your message.</p>
+            </details>
+            <details>
+                <summary>How will my message be handled?</summary>
+                <p>The form does not send an automatic email confirmation. The journal has not published a response-time estimate for inquiries.</p>
+            </details>
+            <details>
+                <summary>Can I include confidential information?</summary>
+                <p>Please do not include sensitive personal, legal, account, or manuscript information in this general contact form.</p>
+            </details>
+            <details>
+                <summary>Can I get in touch about a partnership?</summary>
+                <p>Yes. Choose Partnership &amp; collaboration and include a brief description of your idea.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<section class="contact-community-band" aria-labelledby="contact-community-title">
+    <div class="container contact-community-inner">
+        <div>
+            <p class="about-eyebrow">A wider conversation</p>
+            <h2 id="contact-community-title">Be part of the global conversation on law and technology.</h2>
+            <p>Discover new perspectives and share ideas with the Journal of AI Law and Human Rights community.</p>
+        </div>
+        <div class="contact-community-actions">
+            <a class="btn btn-submit" href="/archives">Explore the journal</a>
+            <a href="/call-for-papers">Join the conversation <span aria-hidden="true">&rarr;</span></a>
+        </div>
+    </div>
+</section>

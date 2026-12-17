@@ -475,6 +475,8 @@
 }
 
 .admin-profile-dropdown a,
+.admin-profile-dropdown button,
+.admin-profile-dropdown .admin-profile-email,
 .admin-row-menu > div a,
 .admin-row-menu > div button {
     display: flex;
@@ -492,6 +494,7 @@
 }
 
 .admin-profile-dropdown a:hover,
+.admin-profile-dropdown button:hover,
 .admin-row-menu > div a:hover,
 .admin-row-menu > div button:hover {
     background: #f2f6fa;
@@ -501,6 +504,18 @@
 .admin-profile-dropdown small {
     color: var(--admin-muted);
     font-size: 9px;
+}
+
+.admin-profile-dropdown .admin-profile-email {
+    overflow: hidden;
+    color: var(--admin-muted);
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.admin-profile-logout-form {
+    margin: 0;
 }
 
 .admin-dropdown-divider {

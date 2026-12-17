@@ -1,0 +1,311 @@
+@using Journal.Core
+@model Journal.Web.Models.ReviewerReviewViewModel
+<section class="review-workspace">
+    <div class="workspace-page-heading">
+        <div>
+            <p class="workspace-eyebrow">Reviewer Workspace · @Model.ReferenceNumber</p>
+            <h1>Peer Review</h1>
+            <p>Author identity is withheld. Keep confidential comments for the editorial team.</p>
+        </div>
+        <a class="btn btn-outline-primary" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments">Back to assignments</a>
+    </div>
+
+    @if (TempData["Error"] is string actionError)
+    {
+        <div class="alert alert-warning" role="alert">@actionError</div>
+    }
+
+    <div class="row g-3 align-items-start">
+        <aside class="col-xl-3">
+            <section class="workspace-card h-100">
+                <p class="workspace-eyebrow">@Model.ReferenceNumber</p>
+                <h2 class="h5">@Model.Title</h2>
+                <p><strong>Research area:</strong> @Model.ResearchArea</p>
+                <p><strong>Review deadline:</strong> <time datetime="@Model.DeadlineUtc.ToString("O")">@Model.DeadlineUtc.ToLocalTime().ToString("dd MMM yyyy")</time></p>
+                <p><strong>Status:</strong> @Model.AssignmentStatus</p>
+                <h3 class="h6 mt-4">Abstract</h3>
+                <p>@Model.Abstract</p>
+                <a class="btn btn-outline-primary btn-sm" asp-area="Reviewer" asp-controller="Dashboard" asp-action="DownloadManuscript" asp-route-id="@Model.SubmissionId">Download anonymized manuscript</a>
+            </section>
+        </aside>
+
+        <div class="col-xl-6">
+            @if (Model.AssignmentStatus == "Completed")
+            {
+                <section class="workspace-card">
+                    <h2>Submitted review</h2>
+                    <p><strong>Recommendation:</strong> @Model.Recommendation</p>
+                    <h3 class="h5">Review summary for editors</h3>
+                    <p>@Model.Summary</p>
+                    <h3 class="h5">Comments for the author</h3>
+                    <p>@Model.AuthorComments</p>
+                    @if (!string.IsNullOrWhiteSpace(Model.ConfidentialComments))
+                    {
+                        <h3 class="h5">Confidential comments to editors</h3>
+                        <p>@Model.ConfidentialComments</p>
+                    }
+                    <h3 class="h5 mt-4">Evaluation</h3>
+                    @if (Model.EvaluationCriteria.Count > 0)
+                    {
+                        <dl class="row">
+                            @foreach (var criterion in Model.EvaluationCriteria)
+                            {
+                                <dt class="col-sm-8">@criterion.Criterion</dt>
+                                <dd class="col-sm-4">@criterion.Rating</dd>
+                            }
+                        </dl>
+                    }
+                    @if (Model.Issues.Count > 0)
+                    {
+                        <h3 class="h5 mt-4">Reported issues</h3>
+                        @foreach (var issue in Model.Issues)
+                        {
+                            <article class="border rounded p-3 mb-3">
+                                <p><strong>@issue.Category</strong> · @issue.Severity</p>
+                                @if (!string.IsNullOrWhiteSpace(issue.PageOrSection) || !string.IsNullOrWhiteSpace(issue.Location))
+                                {
+                                    <p>@issue.PageOrSection @issue.Location</p>
+                                }
+                                <p>@issue.Description</p>
+                                @if (!string.IsNullOrWhiteSpace(issue.Explanation))
+                                {
+                                    <p>@issue.Explanation</p>
+                                }
+                                @if (!string.IsNullOrWhiteSpace(issue.SuggestedCorrection))
+                                {
+                                    <p><strong>Suggested correction:</strong> @issue.SuggestedCorrection</p>
+                                }
+                            </article>
+                        }
+                    }
+                    @if (Model.ReviewVersions.Count > 1)
+                    {
+                        <h3 class="h5 mt-4">Submitted report history</h3>
+                        <ol>
+                            @foreach (var version in Model.ReviewVersions.OrderBy(item => item.Version))
+                            {
+                                <li>Version @version.Version · submitted @version.SubmittedAtUtc.ToLocalTime().ToString("dd MMM yyyy HH:mm")</li>
+                            }
+                        </ol>
+                    }
+                </section>
+            }
+            else
+            {
+                <section class="workspace-card">
+                    <h2>Review report</h2>
+                    <p>Save a draft at any time. Your private draft is not shared with the editorial team until you submit.</p>
+                    <form id="review-report-form"
+                          method="post"
+                          asp-area="Reviewer"
+                          asp-controller="Dashboard"
+                          asp-action="Review"
+                          asp-route-id="@Model.SubmissionId"
+                          data-review-form
+                          data-draft-url="@Url.Action("SaveDraft", "Dashboard", new { area = "Reviewer", id = Model.SubmissionId })">
+                        <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+                        <div class="mb-3">
+                            <label class="form-label" for="recommendation">Recommendation</label>
+                            <select class="form-select" id="recommendation" name="Recommendation">
+                                <option value="">Select a recommendation</option>
+                                @foreach (var recommendation in ReviewerReviewScale.Recommendations)
+                                {
+                                    <option value="@recommendation" selected="@(Model.Form.Recommendation == recommendation)">@recommendation</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="summary">Review summary for editors</label>
+                            <textarea class="form-control" id="summary" name="Summary" rows="5" maxlength="5000">@Model.Form.Summary</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="author-comments">Comments for the author</label>
+                            <textarea class="form-control" id="author-comments" name="AuthorComments" rows="6" maxlength="5000">@Model.Form.AuthorComments</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" for="confidential-comments">Confidential comments for editors</label>
+                            <textarea class="form-control" id="confidential-comments" name="ConfidentialComments" rows="4" maxlength="5000">@Model.Form.ConfidentialComments</textarea>
+                            <div class="form-text">This section remains confidential to the editorial team.</div>
+                        </div>
+
+                        <fieldset class="mb-4">
+                            <legend class="h5">Evaluation criteria</legend>
+                            @for (var index = 0; index < ReviewerReviewScale.Criteria.Count; index++)
+                            {
+                                var criterionName = ReviewerReviewScale.Criteria[index];
+                                var currentRating = Model.Form.EvaluationCriteria
+                                    .FirstOrDefault(item => item.Criterion == criterionName)?.Rating ?? "";
+                                <div class="row align-items-center g-2 border-bottom py-2">
+                                    <input type="hidden" name="EvaluationCriteria[@index].Criterion" value="@criterionName" />
+                                    <div class="col-md-7"><label class="form-label mb-0" for="criterion-rating-@index">@criterionName</label></div>
+                                    <div class="col-md-5">
+                                        <select class="form-select" id="criterion-rating-@index" name="EvaluationCriteria[@index].Rating">
+                                            <option value="">Select rating</option>
+                                            @foreach (var rating in ReviewerReviewScale.Ratings)
+                                            {
+                                                <option value="@rating" selected="@(currentRating == rating)">@rating</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            }
+                        </fieldset>
+
+                        <fieldset class="mb-4">
+                            <legend class="h5">Fact-checking and issue reports</legend>
+                            <p class="form-text">Record specific legal, factual, ethical, or research-integrity concerns. Each report is stored separately.</p>
+                            <div data-review-issues>
+                                @for (var index = 0; index < Model.Form.Issues.Count; index++)
+                                {
+                                    var issue = Model.Form.Issues[index];
+                                    <article class="border rounded p-3 mb-3" data-review-issue>
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h3 class="h6 mb-0">Issue report</h3>
+                                            <button class="btn btn-outline-secondary btn-sm" type="button" data-remove-review-issue>Remove</button>
+                                        </div>
+                                        <div class="row g-3">
+                                            <div class="col-md-7">
+                                                <label class="form-label" for="issue-category-@index">Issue category</label>
+                                                <select class="form-select" id="issue-category-@index" name="Issues[@index].Category">
+                                                    <option value="">Select category</option>
+                                                    @foreach (var category in ReviewerReviewScale.IssueCategories)
+                                                    {
+                                                        <option value="@category" selected="@(issue.Category == category)">@category</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                            <div class="col-md-5">
+                                                <label class="form-label" for="issue-severity-@index">Severity</label>
+                                                <select class="form-select" id="issue-severity-@index" name="Issues[@index].Severity">
+                                                    <option value="">Select severity</option>
+                                                    @foreach (var severity in ReviewerReviewScale.IssueSeverities)
+                                                    {
+                                                        <option value="@severity" selected="@(issue.Severity == severity)">@severity</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="issue-section-@index">Page or section</label>
+                                                <input class="form-control" id="issue-section-@index" name="Issues[@index].PageOrSection" value="@issue.PageOrSection" maxlength="160" />
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label class="form-label" for="issue-location-@index">Paragraph or location</label>
+                                                <input class="form-control" id="issue-location-@index" name="Issues[@index].Location" value="@issue.Location" maxlength="240" />
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label" for="issue-description-@index">Problem</label>
+                                                <textarea class="form-control" id="issue-description-@index" name="Issues[@index].Description" rows="2" maxlength="2000">@issue.Description</textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label" for="issue-explanation-@index">Explanation</label>
+                                                <textarea class="form-control" id="issue-explanation-@index" name="Issues[@index].Explanation" rows="2" maxlength="3000">@issue.Explanation</textarea>
+                                            </div>
+                                            <div class="col-12">
+                                                <label class="form-label" for="issue-correction-@index">Suggested correction</label>
+                                                <textarea class="form-control" id="issue-correction-@index" name="Issues[@index].SuggestedCorrection" rows="2" maxlength="2000">@issue.SuggestedCorrection</textarea>
+                                            </div>
+                                        </div>
+                                    </article>
+                                }
+                            </div>
+                            <button class="btn btn-outline-primary btn-sm" type="button" data-add-review-issue>Add issue report</button>
+                        </fieldset>
+
+                        <template id="review-issue-template">
+                            <article class="border rounded p-3 mb-3" data-review-issue>
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h3 class="h6 mb-0">Issue report</h3>
+                                    <button class="btn btn-outline-secondary btn-sm" type="button" data-remove-review-issue>Remove</button>
+                                </div>
+                                <div class="row g-3">
+                                    <div class="col-md-7">
+                                        <label class="form-label" for="issue-category-__index__">Issue category</label>
+                                        <select class="form-select" id="issue-category-__index__" name="Issues[__index__].Category">
+                                            <option value="">Select category</option>
+                                            @foreach (var category in ReviewerReviewScale.IssueCategories)
+                                            {
+                                                <option value="@category">@category</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <label class="form-label" for="issue-severity-__index__">Severity</label>
+                                        <select class="form-select" id="issue-severity-__index__" name="Issues[__index__].Severity">
+                                            <option value="">Select severity</option>
+                                            @foreach (var severity in ReviewerReviewScale.IssueSeverities)
+                                            {
+                                                <option value="@severity">@severity</option>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="issue-section-__index__">Page or section</label>
+                                        <input class="form-control" id="issue-section-__index__" name="Issues[__index__].PageOrSection" maxlength="160" />
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label" for="issue-location-__index__">Paragraph or location</label>
+                                        <input class="form-control" id="issue-location-__index__" name="Issues[__index__].Location" maxlength="240" />
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label" for="issue-description-__index__">Problem</label>
+                                        <textarea class="form-control" id="issue-description-__index__" name="Issues[__index__].Description" rows="2" maxlength="2000"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label" for="issue-explanation-__index__">Explanation</label>
+                                        <textarea class="form-control" id="issue-explanation-__index__" name="Issues[__index__].Explanation" rows="2" maxlength="3000"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label" for="issue-correction-__index__">Suggested correction</label>
+                                        <textarea class="form-control" id="issue-correction-__index__" name="Issues[__index__].SuggestedCorrection" rows="2" maxlength="2000"></textarea>
+                                    </div>
+                                </div>
+                            </article>
+                        </template>
+
+                        <div class="d-flex flex-wrap gap-2 align-items-center">
+                            <button class="btn btn-outline-primary" type="button" data-save-review-draft>Save draft</button>
+                            <button class="btn btn-primary" type="submit">Submit review</button>
+                            <span class="small text-muted" role="status" aria-live="polite" data-review-save-status>
+                                @if (Model.Form.EvaluationCriteria.Any(item => !string.IsNullOrWhiteSpace(item.Rating)) ||
+                                     !string.IsNullOrWhiteSpace(Model.Form.Summary) ||
+                                     !string.IsNullOrWhiteSpace(Model.Form.AuthorComments))
+                                {
+                                    <text>Draft restored. Changes save automatically.</text>
+                                }
+                                else
+                                {
+                                    <text>Changes save automatically.</text>
+                                }
+                            </span>
+                        </div>
+                    </form>
+                </section>
+            }
+        </div>
+
+        <aside class="col-xl-3">
+            <section class="workspace-card">
+                <h2 class="h5">Review progress</h2>
+                @if (Model.AssignmentStatus == "Completed")
+                {
+                    <p class="mb-1">Status</p>
+                    <strong>Submitted to the editorial team</strong>
+                }
+                else
+                {
+                    <p>Your draft is private until you submit the complete report.</p>
+                    <p><strong>Required:</strong> rate each evaluation criterion and provide a recommendation, summary, and author comments.</p>
+                    <p><strong>Deadline:</strong> @Model.DeadlineUtc.ToLocalTime().ToString("dd MMM yyyy")</p>
+                }
+                <hr />
+                <h3 class="h6">Confidentiality</h3>
+                <p class="mb-0">Do not identify the authors or share manuscript content outside the journal's authorized review process.</p>
+            </section>
+        </aside>
+    </div>
+</section>
+
+@if (Model.AssignmentStatus is "Accepted" or "InProgress")
+{
+    <script src="~/js/reviewer-workspace.js" defer></script>
+}

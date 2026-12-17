@@ -1,36 +1,45 @@
 @model IReadOnlyList<Journal.Core.Author>
 @{
-    ViewData["Title"] = "Authors";
+    ViewData["Title"] = "Authors Directory";
+    ViewData["ActiveNavigation"] = "Authors";
+    ViewData["MetaDescription"] = "Browse confirmed author profiles and published contributions to the journal.";
+    var query = ViewData["Query"] as string ?? "";
 }
-<section class="journal-page-hero">
+
+<section class="authors-directory-hero" aria-labelledby="authors-directory-title">
+    <div class="container"><nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/authors">Authors</a><span aria-hidden="true">/</span><span aria-current="page">Directory</span></nav><div class="authors-directory-hero-grid"><div><p class="page-eyebrow">Researchers and contributors</p><h1 id="authors-directory-title">Authors Directory</h1><p>Discover verified author profiles and their published work in the Journal of AI Law and Human Rights.</p><a class="button button-primary" href="/authors">Author resources <span aria-hidden="true">&rarr;</span></a></div><img src="/images/topic-digital-rights.svg" alt="" /></div></div>
+</section>
+
+<section class="authors-directory-section section-shell" aria-labelledby="authors-directory-list-title">
     <div class="container">
-        <p class="journal-page-eyebrow">Contributors</p>
-        <h1>Authors</h1>
-        <p>Explore the scholars contributing research to the journal.</p>
+        <div class="section-heading-row"><div><p class="page-eyebrow">Directory</p><h2 id="authors-directory-list-title">Contributors to the journal</h2></div><span class="archive-result-count">@Model.Count verified profile@(Model.Count == 1 ? "" : "s")</span></div>
+        <form class="author-directory-search" method="get" action="/authors/directory">
+            <label for="author-search">Search names, affiliations, or research interests</label>
+            <div><input id="author-search" name="q" value="@query" placeholder="Search author directory" /><button class="button button-primary" type="submit">Search</button><a href="/authors/directory">Clear</a></div>
+        </form>
+        @if (Model.Count == 0)
+        {
+            <div class="directory-empty-state"><img src="/images/author-research-banner.svg" alt="" /><div><h3>@(string.IsNullOrWhiteSpace(query) ? "No verified author profiles are available yet" : "No profiles match this search")</h3><p>@(string.IsNullOrWhiteSpace(query) ? "Profiles will appear when confirmed author records are added. No names or affiliations are invented for this directory." : "Try another search or clear the filter to browse available profiles.")</p><a href="/authors">Explore author resources <span aria-hidden="true">&rarr;</span></a></div></div>
+        }
+        else
+        {
+            <div class="author-directory-grid">
+                @foreach (var author in Model)
+                {
+                    var initials = string.Join("", author.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(part => part[..1].ToUpperInvariant()));
+                    <article class="author-directory-card">
+                        <div class="author-directory-card-head"><span class="author-directory-avatar" aria-hidden="true">@initials</span><span class="author-profile-label">Verified profile record</span></div>
+                        <h3><a href="/authors/@author.Id">@author.Name</a></h3>
+                        @if (!string.IsNullOrWhiteSpace(author.Affiliation)) { <p class="author-directory-affiliation">@author.Affiliation</p> }
+                        @if (author.ResearchInterests.Length > 0) { <p>@string.Join(" · ", author.ResearchInterests.Take(4))</p> }
+                        <a class="text-link" href="/authors/@author.Id">View profile <span aria-hidden="true">&rarr;</span></a>
+                    </article>
+                }
+            </div>
+        }
     </div>
 </section>
-<section class="container journal-page-content">
-    @if (Model.Count == 0)
-    {
-        <div class="journal-empty-state">
-            <h2>No author records available</h2>
-            <p>Author profiles and publication records will appear after they are added to the journal.</p>
-        </div>
-    }
-    else
-    {
-        <div class="author-grid">
-            @foreach (var author in Model)
-            {
-                <article class="author-card">
-                    <h2><a href="/authors/@author.Id">@author.Name</a></h2>
-                    @if (!string.IsNullOrWhiteSpace(author.Affiliation))
-                    { <p>@author.Affiliation</p> }
-                    @if (!string.IsNullOrWhiteSpace(author.Biography))
-                    { <p>@(author.Biography.Length > 180 ? author.Biography[..180] + "..." : author.Biography)</p> }
-                    <a class="story-link" href="/authors/@author.Id">View profile <span aria-hidden="true">&rarr;</span></a>
-                </article>
-            }
-        </div>
-    }
+
+<section class="authors-directory-note">
+    <div class="container authors-directory-note-inner"><div><p class="page-eyebrow">Contribute</p><h2>Interested in sharing your scholarship?</h2><p>Review the current calls and approved author information before preparing a contribution.</p></div><div><a class="button button-primary" href="/call-for-papers">View Calls for Papers</a><a class="text-link" href="/guidelines">Author Guidelines <span aria-hidden="true">&rarr;</span></a></div></div>
 </section>

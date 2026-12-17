@@ -1,56 +1,190 @@
 @{
     ViewData["Title"] = "About the Journal";
     ViewData["ActiveNavigation"] = "About";
+
+    var storyChapters = new[]
+    {
+        new
+        {
+            Label = "The idea",
+            Title = "A shared place for legal ideas",
+            Copy = "The Journal of AI Law and Human Rights brings careful scholarship into conversation with the questions technology raises for law and society.",
+            Image = "/images/topic-constitutional-law.svg"
+        },
+        new
+        {
+            Label = "Law and technology",
+            Title = "Looking closely at a changing world",
+            Copy = "We explore how artificial intelligence and emerging technologies interact with legal institutions, public life, and everyday experience.",
+            Image = "/images/topic-digital-rights.svg"
+        },
+        new
+        {
+            Label = "Rights and dignity",
+            Title = "Keeping people at the center",
+            Copy = "Our focus includes the rights, freedoms, and protections people need as digital systems become part of decisions that affect them.",
+            Image = "/images/topic-evidence-law.svg"
+        },
+        new
+        {
+            Label = "Open exchange",
+            Title = "Many disciplines, one conversation",
+            Copy = "Legal analysis benefits from perspectives across research, practice, education, and the communities affected by technological change.",
+            Image = "/images/author-research-banner.svg"
+        },
+        new
+        {
+            Label = "Responsible scholarship",
+            Title = "Rigor with room for dialogue",
+            Copy = "We value clear argument, careful evidence, and constructive disagreement on complex questions of law, governance, and human rights.",
+            Image = "/images/current-issue-cover.svg"
+        },
+        new
+        {
+            Label = "A journal in progress",
+            Title = "A story still unfolding",
+            Copy = "The journal is building its publishing community and public resources. New work and information will appear as they are ready.",
+            Image = "/images/topic-environmental-law.svg"
+        }
+    };
 }
 
-<section class="journal-page-hero">
-    <div class="container">
-        <p class="journal-page-eyebrow">About</p>
-        <h1>Journal of AI Law and Human Rights</h1>
-        <p>
-            An academic journal focused on the legal, human rights, and societal dimensions of artificial
-            intelligence and emerging technologies.
-        </p>
+<section class="about-hero" aria-labelledby="about-title">
+    <div class="container about-hero-grid">
+        <div class="about-hero-copy">
+            <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">About the Journal</span></nav>
+            <p class="about-eyebrow">About the Journal</p>
+            <h1 id="about-title">Law shapes our lives. Understanding it should be a shared pursuit.</h1>
+            <p>The Journal of AI Law and Human Rights is an independent scholarly platform for exploring legal ideas, publishing perspectives, and connecting across disciplines and borders.</p>
+            <a class="about-hero-link" href="/archives">Explore the journal <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="about-hero-art" aria-label="Journal identity">
+            <img class="about-hero-illustration" src="/images/topic-constitutional-law.svg" alt="" />
+            <div class="about-brand-seal">
+                <img src="/images/journal-mark.svg" alt="" />
+                <span>Journal of AI Law<br />&amp; Human Rights</span>
+            </div>
+        </div>
     </div>
 </section>
 
-<section class="container journal-page-content">
-    <div class="row g-5">
-        <div class="col-lg-8">
-            <section class="journal-content-section">
-                <h2>Our focus</h2>
-                <p>
-                    The Journal of AI Law and Human Rights provides a scholarly platform for research and analysis
-                    at the intersection of artificial intelligence, law, human rights, technology, and digital
-                    governance.
-                </p>
-            </section>
+<section class="about-focus-section" aria-labelledby="about-focus-title">
+    <div class="container">
+        <div class="about-focus-heading">
+            <p class="about-eyebrow">The journal's focus</p>
+            <h2 id="about-focus-title">Where law, technology, and human rights meet.</h2>
+            <p>We bring these connected questions into view through careful legal analysis and open scholarly conversation.</p>
+        </div>
+        <div class="about-focus-grid">
+            <article class="about-focus-card">
+                <div class="about-focus-art">
+                    <img src="/images/topic-constitutional-law.svg" alt="" loading="lazy" />
+                    <span>Focus 01</span>
+                </div>
+                <div>
+                    <h3>Law and institutions</h3>
+                    <p>Explore legal frameworks, public decision-making, and accountability as technologies reshape institutions.</p>
+                </div>
+            </article>
+            <article class="about-focus-card">
+                <div class="about-focus-art">
+                    <img src="/images/topic-digital-rights.svg" alt="" loading="lazy" />
+                    <span>Focus 02</span>
+                </div>
+                <div>
+                    <h3>Technology and society</h3>
+                    <p>Examine the design, use, and governance of AI and emerging technologies in everyday life.</p>
+                </div>
+            </article>
+            <article class="about-focus-card">
+                <div class="about-focus-art">
+                    <img src="/images/topic-evidence-law.svg" alt="" loading="lazy" />
+                    <span>Focus 03</span>
+                </div>
+                <div>
+                    <h3>Rights and human dignity</h3>
+                    <p>Keep people, their rights, and meaningful protections at the center of technology debates.</p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
 
-            <section class="journal-content-section">
-                <h2>Areas of interest</h2>
-                <ul>
-                    <li>Artificial intelligence law, regulation, and governance.</li>
-                    <li>Human rights, civil liberties, and the societal effects of digital technologies.</li>
-                    <li>Accountability, fairness, and responsible use of AI systems.</li>
-                    <li>Interdisciplinary research connecting law, technology, and public policy.</li>
-                </ul>
-            </section>
-
-            <section class="journal-content-section">
-                <h2>Journal information</h2>
-                <p>
-                    Editorial board details, publication policies, and journal processes will be added as they are
-                    formally established.
-                </p>
-            </section>
+<section class="about-story-section" aria-labelledby="about-story-title">
+    <div class="container">
+        <div class="about-section-heading">
+            <p class="about-eyebrow">Purpose, people, possibility</p>
+            <h2 id="about-story-title">Our story, still unfolding</h2>
         </div>
 
-        <aside class="col-lg-4">
-            <div class="journal-empty-state">
-                <h2 class="h5">For prospective authors</h2>
-                <p>Submission requirements and opportunities will be announced as the journal prepares to open.</p>
-                <a class="journal-page-link mt-2" href="/guidelines">Author guidelines <span aria-hidden="true">&rarr;</span></a>
+        <div id="aboutStoryCarousel" class="carousel slide about-story-carousel" data-bs-interval="false" aria-label="The journal's story">
+            <div class="carousel-inner">
+                @for (var index = 0; index < storyChapters.Length; index++)
+                {
+                    var chapter = storyChapters[index];
+                    <article class="carousel-item @(index == 0 ? "active" : null)">
+                        <div class="about-story-card">
+                            <div class="about-story-art">
+                                <img src="@chapter.Image" alt="" loading="lazy" />
+                                <span>Chapter @((index + 1).ToString("00"))</span>
+                            </div>
+                            <div class="about-story-copy">
+                                <p class="about-eyebrow">@chapter.Label</p>
+                                <h3>@chapter.Title</h3>
+                                <p>@chapter.Copy</p>
+                                <p class="about-story-signoff">A shared space for law, ideas, and community</p>
+                            </div>
+                        </div>
+                    </article>
+                }
             </div>
-        </aside>
+
+            <div class="about-story-controls">
+                <p class="about-story-count" aria-live="polite"><span data-story-current>01</span> / @storyChapters.Length.ToString("00")</p>
+                <div class="about-story-indicators" aria-label="Choose a story chapter">
+                    @for (var index = 0; index < storyChapters.Length; index++)
+                    {
+                        <button class="@(index == 0 ? "active" : null)" type="button"
+                                data-bs-target="#aboutStoryCarousel" data-bs-slide-to="@index"
+                                aria-label="Show chapter @(index + 1)" aria-current="@(index == 0 ? "true" : null)"></button>
+                    }
+                </div>
+                <div class="about-story-arrows">
+                    <button type="button" data-bs-target="#aboutStoryCarousel" data-bs-slide="prev" aria-label="Previous chapter"><span aria-hidden="true">&larr;</span></button>
+                    <button type="button" data-bs-target="#aboutStoryCarousel" data-bs-slide="next" aria-label="Next chapter"><span aria-hidden="true">&rarr;</span></button>
+                </div>
+            </div>
+            <div class="about-story-progress" aria-hidden="true"><span data-story-progress></span></div>
+        </div>
+    </div>
+</section>
+
+<section class="about-audience-section" aria-labelledby="about-audience-title">
+    <div class="container about-audience-grid">
+        <div>
+            <p class="about-eyebrow">Who we serve</p>
+            <h2 id="about-audience-title">For everyone who wants to engage with law.</h2>
+        </div>
+        <ul class="about-audience-list">
+            <li>Legal researchers and academics</li>
+            <li>Lawyers and legal professionals</li>
+            <li>Law students and educators</li>
+            <li>Independent writers and contributors</li>
+            <li>Readers curious about legal developments</li>
+        </ul>
+    </div>
+</section>
+
+<section class="about-join-band" aria-labelledby="about-join-title">
+    <div class="container about-join-inner">
+        <div>
+            <p class="about-eyebrow">Join the conversation</p>
+            <h2 id="about-join-title">Help make legal knowledge more connected.</h2>
+            <p>Read, contribute, or get in touch with the Journal of AI Law and Human Rights.</p>
+        </div>
+        <div class="about-join-actions">
+            <a class="btn btn-submit" href="/call-for-papers">Explore contribution opportunities</a>
+            <a class="about-join-contact" href="/contact">Contact us <span aria-hidden="true">&rarr;</span></a>
+        </div>
     </div>
 </section>

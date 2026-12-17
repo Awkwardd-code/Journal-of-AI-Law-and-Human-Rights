@@ -1,0 +1,49 @@
+@{
+    ViewData["Title"] = "Frequently Asked Questions";
+    ViewData["MetaDescription"] = "Browse answers about journal resources, submissions, policies, and support.";
+    var questions = new[]
+    {
+        ("General", "What is the Journal of AI Law and Human Rights?", "The journal is a scholarly platform focused on law, artificial intelligence, technology, and human rights. See the About page for its current overview.", "/about"),
+        ("Submission", "Are calls for papers currently open?", "Check the current Calls for Papers page. It will show active opportunities available in the journal's records.", "/call-for-papers"),
+        ("Manuscript preparation", "What citation style and word limit should I use?", "The journal has not published approved citation-style or word-limit instructions. Please contact the journal before relying on an assumed requirement.", "/guidelines"),
+        ("Peer review", "What peer-review model does the journal use?", "The review model is awaiting editorial approval and is identified as such on the Peer Review Policy page.", "/peer-review"),
+        ("Publication", "When will the next issue be published?", "No publication schedule is provided here. Check the Current Issue and Announcements pages for confirmed updates.", "/current-issue"),
+        ("Copyright", "What licence applies to published articles?", "No publication licence has been confirmed. Review the draft Copyright and Open Access pages and contact the journal for clarification.", "/copyright"),
+        ("Technical support", "Where can I ask for help?", "Use the Contact page to send a question. Avoid including confidential manuscript content or sensitive personal information.", "/contact"),
+        ("Authors", "Where can I find contributor resources?", "The Authors section links to guidelines, policy information, calls, and the verified author directory.", "/authors")
+    };
+}
+
+<section class="faq-hero" aria-labelledby="faq-title">
+    <div class="container"><nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">FAQ</span></nav><p class="page-eyebrow">Find an answer</p><h1 id="faq-title">Frequently Asked Questions</h1><p>Search common questions about journal resources, submissions, publication information, and support.</p>
+        <label class="faq-search"><span class="visually-hidden">Search frequently asked questions</span><span aria-hidden="true">⌕</span><input type="search" data-faq-search placeholder="Search a question or topic" /></label>
+    </div>
+</section>
+
+<section class="faq-content-section" aria-labelledby="faq-categories-title">
+    <div class="container">
+        <div class="section-heading-row"><div><p class="page-eyebrow">Browse by topic</p><h2 id="faq-categories-title">Questions and answers</h2></div></div>
+        <div class="faq-category-filters" role="group" aria-label="Filter questions by category">
+            <button type="button" class="active" data-faq-filter="all" aria-pressed="true">All questions</button>
+            @foreach (var category in questions.Select(item => item.Item1).Distinct())
+            {
+                <button type="button" data-faq-filter="@category" aria-pressed="false">@category</button>
+            }
+        </div>
+        <div class="faq-question-list" data-faq-list>
+            @foreach (var item in questions)
+            {
+                <details data-faq-item data-category="@item.Item1" data-search="@($"{item.Item1} {item.Item2} {item.Item3}".ToLowerInvariant())">
+                    <summary><span class="faq-question-category">@item.Item1</span><strong>@item.Item2</strong></summary>
+                    <p>@item.Item3</p>
+                    <a href="@item.Item4">Related resource <span aria-hidden="true">&rarr;</span></a>
+                </details>
+            }
+        </div>
+        <p class="faq-no-results" data-faq-empty hidden>No questions match this search. Try another term or choose “All questions.”</p>
+    </div>
+</section>
+
+<section class="faq-support-band">
+    <div class="container"><div><p class="page-eyebrow">Still need help?</p><h2>Ask the journal directly.</h2><p>For requirements that are not confirmed in public resources, contact the journal before preparing or sending materials.</p></div><div><a class="button button-primary" href="/contact">Contact the journal</a><a href="/guidelines">Read Author Guidelines <span aria-hidden="true">&rarr;</span></a></div></div>
+</section>

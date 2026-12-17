@@ -1,8 +1,15 @@
 @{
     var pageId = Convert.ToString(ViewData["AdminPageId"]) ?? "dashboard";
     var pageTitle = Convert.ToString(ViewData["Title"]) ?? "Dashboard";
+    var isLiveProfile = Convert.ToBoolean(ViewData["IsLiveProfile"] ?? false);
+    var currentName = Context.User.Identity?.Name ?? "Journal administrator";
+    var currentEmail = Context.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value ?? "";
+    var currentProfileImage = Context.User.FindFirst(Journal.Web.Security.AuthClaims.ProfileImageUrl)?.Value;
+    var currentInitial = currentName.Length > 0 ? currentName.Substring(0, 1).ToUpperInvariant() : "A";
     string Active(string id) => pageId == id ? "active" : "";
-    string Nav(string id) => $"/Admin/Dashboard/Workspace/{id}";
+    string Nav(string id) => id == "admin-profile"
+        ? Url.Action("Profile", "Account", new { area = "Identity", workspace = "Admin" }) ?? "/Identity/Account/Profile?workspace=Admin"
+        : $"/Admin/Dashboard/Workspace/{id}";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -14,6 +21,7 @@
     <link rel="icon" type="image/svg+xml" href="~/images/journal-mark.svg" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/admin-dashboard.css" />
+    <link rel="stylesheet" href="~/css/workspace-profile.css" />
 </head>
 <body class="admin-body" data-admin-page="@pageId">
     <div class="admin-shell">
@@ -88,8 +96,15 @@
             </nav>
 
             <div class="admin-sidebar-bottom">
-                <span class="admin-avatar admin-avatar-small">A</span>
-                <span class="admin-sidebar-user"><strong>Administrator</strong><small>Preview workspace</small></span>
+                @if (!string.IsNullOrWhiteSpace(currentProfileImage))
+                {
+                    <img class="admin-avatar admin-avatar-small workspace-user-image" src="@currentProfileImage" alt="" />
+                }
+                else
+                {
+                    <span class="admin-avatar admin-avatar-small">@currentInitial</span>
+                }
+                <span class="admin-sidebar-user"><strong>@currentName</strong><small>Administrator</small></span>
                 <button type="button" class="admin-icon-button admin-collapse-button" data-admin-collapse aria-label="Collapse sidebar" title="Collapse sidebar">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 18-6-6 6-6"/></svg>
                 </button>
@@ -129,31 +144,49 @@
                     </a>
                     <details class="admin-profile-menu">
                         <summary aria-label="Administrator profile menu">
-                            <span class="admin-avatar">A</span>
-                            <span class="admin-profile-copy"><strong>Administrator</strong><small>Admin Panel</small></span>
+                            @if (!string.IsNullOrWhiteSpace(currentProfileImage))
+                            {
+                                <img class="admin-avatar workspace-user-image" src="@currentProfileImage" alt="" />
+                            }
+                            else
+                            {
+                                <span class="admin-avatar">@currentInitial</span>
+                            }
+                            <span class="admin-profile-copy"><strong>@currentName</strong><small>Admin Panel</small></span>
                             <span class="admin-chevron" aria-hidden="true"></span>
                         </summary>
                         <div class="admin-profile-dropdown">
                             <a href="@Nav("admin-profile")">My Profile</a>
-                            <a href="@Nav("general-settings")">Account Settings</a>
-                            <a href="@Nav("security-settings")">Security</a>
-                            <a href="/">View Public Website</a>
+                            <a asp-area="Identity" asp-controller="Account" asp-action="Manage">Account Settings</a>
+                            <a asp-area="Identity" asp-controller="Account" asp-action="Manage" asp-route-section="security">Security Settings</a>
+                            <a href="@Nav("notifications")">Notifications</a>
+                            <a href="/Admin/Dashboard/Index">Admin Dashboard</a>
+                            @if (!string.IsNullOrWhiteSpace(currentEmail))
+                            {
+                                <small class="admin-profile-email">@currentEmail</small>
+                            }
                             <span class="admin-dropdown-divider"></span>
-                            <a href="#" data-preview-action>Sign Out <small>Preview only</small></a>
+                            <form asp-area="Identity" asp-controller="Account" asp-action="Logout"
+                                  method="post" class="admin-profile-logout-form">
+                                <button type="submit">Sign out</button>
+                            </form>
                         </div>
                     </details>
                 </div>
             </header>
 
             <main class="admin-content" id="main-content">
-                <div class="admin-preview-banner" role="status">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
-                    <span><strong>Frontend preview</strong> — sample UI only. Administrative actions are not saved and no account data is connected.</span>
-                </div>
+                @if (!isLiveProfile)
+                {
+                    <div class="admin-preview-banner" role="status">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+                        <span><strong>Frontend preview</strong> — sample UI only. Administrative actions are not saved and no account data is connected.</span>
+                    </div>
+                }
                 @RenderBody()
                 <footer class="admin-footer">
                     <span>&copy; @DateTime.UtcNow.Year Journal of AI Law and Human Rights</span>
-                    <span>Secure administration · preview interface</span>
+                    <span>Secure administration @(isLiveProfile ? "· account profile" : "· preview interface")</span>
                 </footer>
             </main>
         </div>

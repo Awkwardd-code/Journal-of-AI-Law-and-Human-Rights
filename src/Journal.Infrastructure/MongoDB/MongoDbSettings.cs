@@ -8,5 +8,9 @@ public sealed class MongoDbSettings
 
     public string DatabaseName { get; set; } = "JournalOfAILawAndHumanRights";
 
+    public int ServerSelectionTimeoutSeconds { get; set; } = 30;
+
+    public int ConnectTimeoutSeconds { get; set; } = 10;
+
     public Dictionary<string, string> Collections { get; set; } = new(StringComparer.Ordinal);
 }

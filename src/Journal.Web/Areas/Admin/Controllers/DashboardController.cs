@@ -1,10 +1,24 @@
+using Journal.Core;
+using Journal.Core.Authentication;
+using Journal.Web.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Journal.Web.Areas.Admin.Controllers;
 
 [Area("Admin")]
+[Authorize(Roles = JournalRoles.Administrator)]
 public sealed class DashboardController : Controller
 {
+    private readonly IManuscriptRepository _manuscripts;
+    private readonly ILogger<DashboardController> _logger;
+
+    public DashboardController(IManuscriptRepository manuscripts, ILogger<DashboardController> logger)
+    {
+        _manuscripts = manuscripts;
+        _logger = logger;
+    }
+
     private static readonly IReadOnlyDictionary<string, (string Title, string Description)> WorkspacePages =
         new Dictionary<string, (string Title, string Description)>(StringComparer.OrdinalIgnoreCase)
         {
@@ -27,7 +41,7 @@ public sealed class DashboardController : Controller
             ["publication-overview"] = ("Publication Overview", "Publication summaries and issue visibility preview."),
             ["articles"] = ("Articles", "Review journal article listings and visibility controls. Changes are not saved."),
             ["issues-volumes"] = ("Issues & Volumes", "Review issue and volume presentation. Editing remains a preview."),
-            ["archives"] = ("Archives", "Browse the journal archive structure and visibility interface."),
+            ["archives"] = ("Archives", "Browse published journal issues and manage their visibility."),
             ["categories"] = ("Categories & Research Areas", "Review topic taxonomy and display settings."),
             ["announcements"] = ("Announcements", "Draft and preview public announcement content without publishing it."),
             ["navigation"] = ("Navigation Management", "Preview menu order and visibility controls without changing public routes."),
@@ -45,53 +59,103 @@ public sealed class DashboardController : Controller
             ["editorial-board"] = ("Editorial Board", "Review confirmed public editorial board information.")
         };
 
-    public IActionResult Index()
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        return View();
+        try
+        {
+            return View(await _manuscripts.GetCountsAsync(cancellationToken: cancellationToken));
+        }
+        catch (InvalidOperationException exception)
+        {
+            _logger.LogError("Administrator dashboard data load failed ({ExceptionType}).", exception.GetType().Name);
+            ViewData["DataError"] = "Manuscript statistics are temporarily unavailable.";
+            return View(new ManuscriptSubmissionCounts());
+        }
     }
 
-    public IActionResult Users()
+    public Task<IActionResult> Users()
     {
         return LegacyPage("all-users");
     }
 
-    public IActionResult EditorialBoard()
+    public Task<IActionResult> EditorialBoard()
     {
         return LegacyPage("editorial-board");
     }
 
-    public IActionResult Publications()
+    public Task<IActionResult> Publications()
     {
         return LegacyPage("articles");
     }
 
-    public IActionResult Content()
+    public Task<IActionResult> Content()
     {
         return LegacyPage("navigation");
     }
 
-    public IActionResult Settings()
+    public Task<IActionResult> Settings()
     {
         return LegacyPage("general-settings");
     }
 
-    public IActionResult Activity()
+    public Task<IActionResult> Activity()
     {
         return LegacyPage("audit-logs");
     }
 
-    public IActionResult Workspace(string? id)
+    public async Task<IActionResult> Workspace(
+        string? id,
+        string? search = null,
+        string? status = null,
+        int pageNumber = 1,
+        CancellationToken cancellationToken = default)
     {
-        if (string.IsNullOrWhiteSpace(id) || !WorkspacePages.TryGetValue(id, out var page))
+        if (string.IsNullOrWhiteSpace(id) || !WorkspacePages.TryGetValue(id, out var pageInfo))
         {
             return NotFound();
         }
 
+        if (string.Equals(id, "admin-profile", StringComparison.OrdinalIgnoreCase))
+        {
+            return RedirectToAction(
+                "Profile",
+                "Account",
+                new { area = "Identity", workspace = JournalRoles.Administrator });
+        }
+
         ViewData["AdminPageId"] = id.ToLowerInvariant();
-        ViewData["Title"] = page.Title;
-        ViewData["Description"] = page.Description;
+        ViewData["Title"] = pageInfo.Title;
+        ViewData["Description"] = pageInfo.Description;
+        if (string.Equals(id, "all-manuscripts", StringComparison.OrdinalIgnoreCase))
+        {
+            pageNumber = Math.Clamp(pageNumber, 1, 1_000_000);
+            try
+            {
+                var records = await _manuscripts.GetForEditorialAsync(new ManuscriptSubmissionQuery
+                {
+                    Search = search,
+                    Status = status,
+                    Page = pageNumber,
+                    PageSize = 20
+                }, cancellationToken);
+                ViewData["Manuscripts"] = new AdminManuscriptsViewModel
+                {
+                    Page = records,
+                    Counts = await _manuscripts.GetCountsAsync(cancellationToken: cancellationToken),
+                    Search = search,
+                    Status = status,
+                    PageNumber = pageNumber
+                };
+            }
+            catch (InvalidOperationException exception)
+            {
+                _logger.LogError("Administrator manuscript oversight load failed ({ExceptionType}).", exception.GetType().Name);
+                ViewData["DataError"] = "Manuscript oversight data is temporarily unavailable.";
+            }
+        }
+
         return View("Workspace");
     }
 
-    private IActionResult LegacyPage(string id) => Workspace(id);
+    private Task<IActionResult> LegacyPage(string id) => Workspace(id);
 }

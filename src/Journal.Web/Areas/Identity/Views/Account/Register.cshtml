@@ -1,38 +1,120 @@
+@model Journal.Web.Models.RegisterAccountViewModel
 @{
-    ViewData["Title"] = "Create an account";
+    ViewData["Title"] = "Create your journal account";
+    ViewData["MetaDescription"] = "Create a verified account for the Journal of AI Law and Human Rights.";
+    ViewData["AuthSplit"] = true;
 }
+<section class="auth-split auth-register" aria-label="Create a journal account">
+    @await Html.PartialAsync("_BrandPanel", new Journal.Web.Models.AuthBrandPanelModel(
+        "Join the journal",
+        "Bring your perspective to the conversation.",
+        "Create a shared reader and contributor account for research on law, technology, and human rights.",
+        "/images/author-research-banner.svg",
+        "Illustration representing academic research and collaboration"))
+    <div class="auth-form-panel">
+        <section class="auth-card" aria-labelledby="register-title">
+            <p class="auth-form-eyebrow">Journal account</p>
+            <h1 id="register-title">Create Your Journal Account</h1>
+            <p class="auth-intro">Join the Journal of AI Law and Human Rights academic community.</p>
+            <div class="auth-alert auth-alert-info" role="status">
+                Your account is created only after you verify the email address. Use a unique password with at least 12 characters.
+            </div>
 
-<section class="identity-card">
-    <p class="identity-eyebrow">Journal account</p>
-    <h1>Create an account</h1>
-    <p class="identity-intro">The registration screen is prepared for a future identity release.</p>
+            <form class="auth-form" asp-area="Identity" asp-controller="Account" asp-action="Register" method="post" data-auth-form="register" autocomplete="on">
+                <fieldset>
+                    <legend>Account information</legend>
+                    <div class="auth-field-grid">
+                        <div class="auth-field">
+                            <label for="register-first-name">First name <span class="auth-required" aria-hidden="true">*</span></label>
+                            <input class="auth-input" id="register-first-name" name="firstName" autocomplete="given-name" required maxlength="80" />
+                        </div>
+                        <div class="auth-field">
+                            <label for="register-last-name">Last name <span class="auth-required" aria-hidden="true">*</span></label>
+                            <input class="auth-input" id="register-last-name" name="lastName" autocomplete="family-name" required maxlength="80" />
+                        </div>
+                    </div>
+                    <div class="auth-field-stack">
+                        <label for="register-email">Email address <span class="auth-required" aria-hidden="true">*</span></label>
+                        <input class="auth-input" id="register-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@institution.edu" />
+                    </div>
+                    <div class="auth-field-grid">
+                        <div class="auth-field">
+                            <label for="register-password">Password <span class="auth-required" aria-hidden="true">*</span></label>
+                            <div class="auth-password-control">
+                                <input class="auth-input" id="register-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required />
+                                <button class="auth-password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                        </div>
+                        <div class="auth-field">
+                            <label for="register-confirm-password">Confirm password <span class="auth-required" aria-hidden="true">*</span></label>
+                            <div class="auth-password-control">
+                                <input class="auth-input" id="register-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" data-password-confirm data-password-source="register-password" required />
+                                <button class="auth-password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">Show</button>
+                            </div>
+                            <span class="auth-field-error" data-match-message aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <p class="auth-field-hint">Use at least 12 characters with uppercase and lowercase letters, a number, and a symbol.</p>
+                </fieldset>
 
-    <form class="identity-form">
-        <div>
-            <label class="form-label" for="register-name">Full name</label>
-            <input class="form-control" id="register-name" type="text" autocomplete="name" placeholder="Your full name" />
-        </div>
-        <div>
-            <label class="form-label" for="register-email">Email address</label>
-            <input class="form-control" id="register-email" type="email" autocomplete="email" placeholder="name@example.com" />
-        </div>
-        <div>
-            <label class="form-label" for="register-affiliation">Institution or affiliation <span class="text-secondary">(optional)</span></label>
-            <input class="form-control" id="register-affiliation" type="text" autocomplete="organization" placeholder="Institution or organization" />
-        </div>
-        <div>
-            <label class="form-label" for="register-password">Password</label>
-            <input class="form-control" id="register-password" type="password" autocomplete="new-password" placeholder="Create a password" />
-        </div>
-        <div>
-            <label class="form-label" for="register-confirm-password">Confirm password</label>
-            <input class="form-control" id="register-confirm-password" type="password" autocomplete="new-password" placeholder="Re-enter your password" />
-        </div>
-        <button class="btn" type="button" disabled>Registration coming soon</button>
-    </form>
+                <fieldset>
+                    <legend>Account preferences</legend>
+                    <p class="auth-policy-note">The Terms and Privacy pages are draft outlines. This preview does not collect binding agreement; final consent must be presented after editorial approval.</p>
+                    <label class="auth-check" for="register-newsletter">
+                        <input id="register-newsletter" name="NewsletterConsent" type="checkbox" value="true" />
+                        I would like to receive optional research and journal updates.
+                    </label>
+                </fieldset>
 
-    <div class="identity-links">
-        <span>Already have an account?</span>
-        <a asp-area="Identity" asp-controller="Account" asp-action="Login">Sign in</a>
+                <p class="auth-status-error" data-auth-validation-feedback role="alert" hidden></p>
+                <button class="auth-button" type="submit">Create Account <span aria-hidden="true">&rarr;</span></button>
+                <p class="auth-inline-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p>
+            </form>
+
+            <div class="auth-or-divider"><span>or</span></div>
+            @if (ViewData["GoogleLoginEnabled"] is true)
+            {
+                <form asp-area="Identity" asp-controller="Account" asp-action="ExternalLogin" method="post">
+                    <input type="hidden" name="provider" value="Google" />
+                    <button class="auth-secondary-button auth-google-button" type="submit">
+                        <span class="auth-google-mark" aria-hidden="true">G</span>
+                        Sign up with Google
+                    </button>
+                </form>
+            }
+            else
+            {
+                <button class="auth-secondary-button auth-google-button" type="button" disabled>
+                    <span class="auth-google-mark" aria-hidden="true">G</span>
+                    Sign up with Google
+                </button>
+                <p class="auth-field-hint">Google sign-up is unavailable until it is configured for this site.</p>
+            }
+
+            <div class="auth-link-row"><span>Already have an account?</span><a asp-area="Identity" asp-controller="Account" asp-action="Login">Sign in</a></div>
+        </section>
     </div>
 </section>
+
+<dialog class="auth-verification-dialog" id="verification-dialog" aria-labelledby="verification-dialog-title">
+    <button class="auth-dialog-close" type="button" data-close-verification aria-label="Close verification dialog">&times;</button>
+    <p class="auth-form-eyebrow">Email verification</p>
+    <h2 id="verification-dialog-title">Check your inbox</h2>
+    <p class="auth-intro">Enter the eight-character code sent to <strong data-verification-email></strong>.</p>
+    <form class="auth-form" asp-area="Identity" asp-controller="Account" asp-action="VerifyEmail" method="post" data-auth-form="verify-email">
+        <input type="hidden" name="Email" data-verification-email-input />
+        <label for="verification-code">Verification code</label>
+        <input class="auth-input auth-verification-code" id="verification-code" name="Code" type="text"
+               inputmode="text" autocomplete="one-time-code" minlength="8" maxlength="8"
+               pattern="[2-9A-HJ-NP-Z]{8}" required aria-describedby="verification-code-help" />
+        <p class="auth-field-hint" id="verification-code-help">The code expires in five minutes and can be used once.</p>
+        <p class="auth-status-error" data-auth-validation-feedback role="alert" hidden></p>
+        <button class="auth-button" type="submit">Verify email <span aria-hidden="true">&rarr;</span></button>
+        <p class="auth-inline-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p>
+    </form>
+    <form asp-area="Identity" asp-controller="Account" asp-action="ResendVerificationCode" method="post" data-auth-form="resend-verification">
+        <input type="hidden" name="Email" data-verification-email-input />
+        <button class="auth-secondary-button" type="submit" data-resend-verification>Resend code</button>
+        <p class="auth-inline-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p>
+    </form>
+</dialog>

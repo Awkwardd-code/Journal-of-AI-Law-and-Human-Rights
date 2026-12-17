@@ -1,38 +1,84 @@
+@model Journal.Web.Models.AuthorManuscriptsViewModel
+@{
+    var statusOptions = new[] { "Submitted", "Initial Screening", "Under Review", "Revision Required", "Accepted", "Rejected", "Published", "Returned to Author" };
+    var typeOptions = new[] { "Research Article", "Review Article", "Case Comment", "Commentary" };
+    string StatusClass(string status) => status switch
+    {
+        "Under Review" or "Initial Screening" => "status-review",
+        "Revision Required" or "Returned to Author" => "status-revision",
+        "Accepted" => "status-accepted",
+        "Published" => "status-published",
+        "Rejected" => "status-rejected",
+        _ => ""
+    };
+}
 <section class="author-page-heading">
-    <div><p class="author-eyebrow">My Research</p><h1>My Manuscripts</h1><p>View and manage your research submissions. Sample records below are for design preview only.</p></div>
+    <div><p class="author-eyebrow">My Research</p><h1>My Manuscripts</h1><p>View your submissions and follow their current editorial status.</p></div>
     <a class="author-button" asp-area="Author" asp-controller="Dashboard" asp-action="SubmitManuscript">@await Html.PartialAsync("_DashboardIcon", "M12 5v14M5 12h14") Submit Manuscript</a>
 </section>
 
-<section class="author-stat-grid">
-    <article class="author-stat-card"><div><p class="author-stat-label">Total Submissions</p><strong class="author-stat-value">08</strong><span class="author-stat-foot">Sample preview</span></div><span class="author-stat-icon">@await Html.PartialAsync("_DashboardIcon", "M7 3h8l4 4v14H7zM15 3v5h5")</span></article>
-    <article class="author-stat-card"><div><p class="author-stat-label">Under Review</p><strong class="author-stat-value">03</strong><span class="author-stat-foot">Sample preview</span></div><span class="author-stat-icon teal">@await Html.PartialAsync("_DashboardIcon", "M12 3v3m0 12v3M3 12h3m12 0h3m-9-4v4l3 2")</span></article>
-    <article class="author-stat-card"><div><p class="author-stat-label">Revision Requested</p><strong class="author-stat-value">01</strong><span class="author-stat-foot">Sample preview</span></div><span class="author-stat-icon orange">@await Html.PartialAsync("_DashboardIcon", "M4 12a8 8 0 1 0 2-5m-2-4v4h4m4 1v4l3 2")</span></article>
-    <article class="author-stat-card"><div><p class="author-stat-label">Published</p><strong class="author-stat-value">02</strong><span class="author-stat-foot">Sample preview</span></div><span class="author-stat-icon gold">@await Html.PartialAsync("_DashboardIcon", "M6 4h12v17l-6-4-6 4z")</span></article>
+<section class="author-stat-grid" aria-label="Your manuscript summary">
+    <article class="author-stat-card"><div><p class="author-stat-label">Total Submissions</p><strong class="author-stat-value">@Model.Counts.Total</strong><span class="author-stat-foot">Your records</span></div><span class="author-stat-icon">@await Html.PartialAsync("_DashboardIcon", "M7 3h8l4 4v14H7zM15 3v5h5")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Under Review</p><strong class="author-stat-value">@Model.Counts.UnderReview</strong><span class="author-stat-foot">Current status</span></div><span class="author-stat-icon teal">@await Html.PartialAsync("_DashboardIcon", "M12 3v3m0 12v3M3 12h3m12 0h3m-9-4v4l3 2")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Revision Requested</p><strong class="author-stat-value">@Model.Counts.RevisionRequired</strong><span class="author-stat-foot">Action may be needed</span></div><span class="author-stat-icon orange">@await Html.PartialAsync("_DashboardIcon", "M4 12a8 8 0 1 0 2-5m-2-4v4h4m4 1v4l3 2")</span></article>
+    <article class="author-stat-card"><div><p class="author-stat-label">Published</p><strong class="author-stat-value">@Model.Counts.Published</strong><span class="author-stat-foot">Publication records</span></div><span class="author-stat-icon gold">@await Html.PartialAsync("_DashboardIcon", "M6 4h12v17l-6-4-6 4z")</span></article>
 </section>
 
 <section class="author-card">
     <div class="author-card-header">
-        <div><h2>Submission records</h2><p>All entries shown are illustrative samples.</p></div>
-        <span class="author-preview-chip">Preview data</span>
+        <div><h2>Submission records</h2><p>Your private manuscript records, retrieved from the journal database.</p></div>
     </div>
     <div class="author-card-body">
-        <div class="author-filter-row">
-            <input class="author-input" type="search" placeholder="Search by title or manuscript ID" aria-label="Search manuscripts" />
-            <select class="author-select" aria-label="Filter status"><option>All statuses</option><option>Submitted</option><option>Under Review</option><option>Revision Required</option><option>Accepted</option><option>Rejected</option><option>Published</option></select>
-            <select class="author-select" aria-label="Filter article type"><option>All article types</option><option>Research Article</option><option>Review Article</option><option>Case Comment</option></select>
-            <select class="author-select" aria-label="Sort manuscripts"><option>Recently updated</option><option>Oldest first</option><option>Title A–Z</option></select>
-        </div>
-        <div class="author-table-wrap">
-            <table class="author-table">
-                <thead><tr><th>Manuscript</th><th>Submission Date</th><th>Article Type</th><th>Status</th><th>Last Updated</th><th>Action</th></tr></thead>
-                <tbody>
-                    <tr><td><span class="author-table-id">SAMPLE · JLHR-024</span><span class="author-table-title">Human Rights Safeguards in Automated Decision Systems</span><span class="author-preview-note">Sample abstract: explores rights-based oversight mechanisms.</span></td><td>12 Mar 2025</td><td>Research Article</td><td><span class="author-status status-review">Under Review</span></td><td>18 Apr 2025</td><td><span class="author-preview-note">Sample preview</span></td></tr>
-                    <tr><td><span class="author-table-id">SAMPLE · JLHR-019</span><span class="author-table-title">Regulating Generative AI in Public Institutions</span><span class="author-preview-note">Sample abstract: examines governance models for public sector use.</span></td><td>28 Feb 2025</td><td>Research Article</td><td><span class="author-status status-revision">Revision Required</span></td><td>10 Apr 2025</td><td><span class="author-preview-note">Sample preview</span></td></tr>
-                    <tr><td><span class="author-table-id">SAMPLE · JLHR-011</span><span class="author-table-title">Data Governance and the Right to Privacy</span><span class="author-preview-note">Sample abstract: surveys privacy safeguards in data governance.</span></td><td>06 Jan 2025</td><td>Review Article</td><td><span class="author-status status-accepted">Accepted</span></td><td>02 Apr 2025</td><td><span class="author-preview-note">Sample preview</span></td></tr>
-                    <tr><td><span class="author-table-id">SAMPLE · JLHR-008</span><span class="author-table-title">Digital Evidence and Procedural Fairness</span><span class="author-preview-note">Sample abstract: considers evidentiary review in digital systems.</span></td><td>14 Nov 2024</td><td>Case Comment</td><td><span class="author-status status-published">Published</span></td><td>20 Mar 2025</td><td><span class="author-preview-note">Sample preview</span></td></tr>
-                </tbody>
-            </table>
-        </div>
-        <div class="author-table-footer"><span>Showing 1–4 of 8 illustrative sample records</span><div class="author-pagination" aria-label="Pagination preview"><button type="button" aria-label="Previous page" disabled>&lsaquo;</button><button type="button" class="active" aria-current="page" disabled>1</button><button type="button" disabled>2</button><button type="button" aria-label="Next page" disabled>&rsaquo;</button></div></div>
+        @if (TempData["Success"] is string success)
+        {
+            <p class="author-preview-note" role="status">@success</p>
+        }
+        @if (TempData["Error"] is string actionError)
+        {
+            <p class="author-preview-note" role="alert">@actionError</p>
+        }
+        @if (ViewData["DataError"] is string error)
+        {
+            <div class="author-empty-state" role="alert"><div class="author-empty-state-content"><h2>Records unavailable</h2><p>@error</p></div></div>
+        }
+        else
+        {
+            <form method="get" asp-area="Author" asp-controller="Dashboard" asp-action="Manuscripts" class="author-filter-row">
+                <input class="author-input" type="search" name="search" value="@Model.Search" placeholder="Search title or manuscript ID" aria-label="Search manuscripts" />
+                <select class="author-select" name="status" aria-label="Filter by status"><option value="">All statuses</option>@foreach (var value in statusOptions) { <option value="@value" selected="@(Model.Status == value)">@value</option> }</select>
+                <select class="author-select" name="articleType" aria-label="Filter article type"><option value="">All article types</option>@foreach (var value in typeOptions) { <option value="@value" selected="@(Model.ArticleType == value)">@value</option> }</select>
+                <button class="author-button author-button-secondary" type="submit">Apply filters</button>
+            </form>
+            @if (Model.Page.Items.Count == 0)
+            {
+                <div class="author-empty-state"><div class="author-empty-state-content"><h2>No manuscripts found</h2><p>Submitted manuscripts will appear here. If you have existing records, adjust your search or filters.</p><a class="author-button" asp-area="Author" asp-controller="Dashboard" asp-action="SubmitManuscript">Start a submission</a></div></div>
+            }
+            else
+            {
+                <div class="author-table-wrap">
+                    <table class="author-table">
+                        <thead><tr><th>Manuscript</th><th>Submission Date</th><th>Article Type</th><th>Status</th><th>Last Updated</th><th>File</th></tr></thead>
+                        <tbody>
+                        @foreach (var item in Model.Page.Items)
+                        {
+                            <tr>
+                                <td><span class="author-table-id">@item.ReferenceNumber</span><span class="author-table-title">@item.Title</span>@if (!string.IsNullOrWhiteSpace(item.LatestAuthorMessage)) { <span class="author-preview-note">Editorial message: @item.LatestAuthorMessage</span> }</td>
+                                <td><time datetime="@item.SubmittedAtUtc.ToString("O")">@item.SubmittedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</time></td>
+                                <td>@item.ArticleType</td>
+                                <td><span class="author-status @StatusClass(item.Status)">@item.Status</span></td>
+                                <td><time datetime="@item.LastUpdatedAtUtc.ToString("O")">@item.LastUpdatedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</time></td>
+                                <td><a class="author-row-action" asp-area="Author" asp-controller="Dashboard" asp-action="DownloadManuscript" asp-route-id="@item.Id">Download</a></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="author-table-footer"><span>Showing @Model.Page.Items.Count of @Model.Page.TotalCount records</span><nav class="author-pagination" aria-label="Manuscript pages">
+                    @if (Model.PageNumber > 1) { <a asp-route-search="@Model.Search" asp-route-status="@Model.Status" asp-route-articleType="@Model.ArticleType" asp-route-page="@(Model.PageNumber - 1)">Previous</a> }
+                    <span aria-current="page">Page @Model.PageNumber of @Model.TotalPages</span>
+                    @if (Model.PageNumber < Model.TotalPages) { <a asp-route-search="@Model.Search" asp-route-status="@Model.Status" asp-route-articleType="@Model.ArticleType" asp-route-page="@(Model.PageNumber + 1)">Next</a> }
+                </nav></div>
+            }
+        }
     </div>
 </section>

@@ -1,8 +1,9 @@
 @model Journal.Core.JournalIssue
 @{
     ViewData["Title"] = Model.Title;
-    ViewData["ActiveNavigation"] = "Archive";
+    ViewData["ActiveNavigation"] = "Archives";
     var articles = ViewData["Articles"] as IReadOnlyList<Journal.Core.Article> ?? [];
+    var isDemoData = ViewData["IsDemoData"] is true;
 }
 <section class="journal-page-hero">
     <div class="container">
@@ -13,7 +14,11 @@
     </div>
 </section>
 <section class="container journal-page-content">
-    <nav aria-label="Breadcrumb" class="breadcrumb-trail"><a href="/archive">Archive</a> / @Model.Title</nav>
+    @if (isDemoData)
+    {
+        <aside class="archive-demo-banner" role="note"><span class="archive-demo-mark">Preview issue</span><p>This issue is temporary development content, shown only while real archive records are unavailable. It is not a published journal issue.</p></aside>
+    }
+    <nav aria-label="Breadcrumb" class="breadcrumb-trail"><a href="/archives">Archives</a> / @Model.Title</nav>
     @if (!string.IsNullOrWhiteSpace(Model.Description))
     { <section class="journal-content-section"><p class="lead">@Model.Description</p></section> }
     <section class="journal-content-section">
@@ -27,9 +32,9 @@
                 {
                     <article>
                         <p class="story-category">@article.Category</p>
-                        <h3><a href="/articles/@article.Slug">@article.Title</a></h3>
+                        <h3>@if (isDemoData) { @article.Title } else { <a href="/articles/@article.Slug">@article.Title</a> }</h3>
                         <p>@string.Join(", ", article.AuthorNames)</p>
-                        <a class="story-link" href="/articles/@article.Slug">Read article <span aria-hidden="true">&rarr;</span></a>
+                        @if (!isDemoData) { <a class="story-link" href="/articles/@article.Slug">Read article <span aria-hidden="true">&rarr;</span></a> }
                     </article>
                 }
             </div>

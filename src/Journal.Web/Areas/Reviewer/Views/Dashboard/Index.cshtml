@@ -1,49 +1,124 @@
-@{
-    ViewData["Title"] = "Reviewer Overview";
-}
-
+@model Journal.Web.Models.ReviewerDashboardViewModel
 <section>
     <div class="workspace-page-heading">
         <div>
             <p class="workspace-eyebrow">Reviewer Workspace</p>
             <h1>Overview</h1>
-            <p>A prepared space for review assignments, review history, and reviewer information.</p>
+            <p>Your invitations, active reviews, and upcoming deadlines.</p>
         </div>
+        <a class="btn btn-primary" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments">View assignments</a>
     </div>
 
-    <div class="workspace-notice" role="status">
-        <span aria-hidden="true">i</span>
-        <span><strong>UI preview only.</strong> Sign-in, manuscript assignments, and review actions are not connected.</span>
-    </div>
+    @if (ViewData["DataError"] is string error)
+    {
+        <div class="workspace-notice" role="alert">@error</div>
+    }
 
-    <div class="workspace-card-grid">
-        <a class="workspace-card" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments">
-            <div>
-                <h2>Assigned Manuscripts</h2>
-                <p>Future workspace for invited and active manuscript reviews.</p>
-            </div>
-            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="workspace-card" asp-area="Reviewer" asp-controller="Dashboard" asp-action="History">
-            <div>
-                <h2>Review History</h2>
-                <p>Future archive of completed reviews and recommendations.</p>
-            </div>
-            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="workspace-card" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Profile">
-            <div>
-                <h2>Reviewer Profile</h2>
-                <p>Future profile and areas of research expertise.</p>
-            </div>
-            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
-        </a>
-        <a class="workspace-card" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Notifications">
-            <div>
-                <h2>Notifications</h2>
-                <p>Future review requests and journal notifications.</p>
-            </div>
-            <span class="workspace-card-link">Open section <span aria-hidden="true">&rarr;</span></span>
-        </a>
+    <section class="row g-3 mb-4" aria-label="Reviewer workload statistics">
+        <div class="col-6 col-xl-3"><article class="workspace-card h-100"><p>Total invitations</p><strong class="h2">@Model.TotalInvitations</strong></article></div>
+        <div class="col-6 col-xl-3"><article class="workspace-card h-100"><p>Pending invitations</p><strong class="h2">@Model.PendingInvitations</strong></article></div>
+        <div class="col-6 col-xl-3"><article class="workspace-card h-100"><p>Accepted invitations</p><strong class="h2">@Model.AcceptedInvitations</strong></article></div>
+        <div class="col-6 col-xl-3"><article class="workspace-card h-100"><p>Active reviews</p><strong class="h2">@Model.ActiveReviews</strong></article></div>
+        <div class="col-6 col-xl-3"><article class="workspace-card h-100"><p>Completed reviews</p><strong class="h2">@Model.CompletedReviews</strong></article></div>
+        <div class="col-6 col-xl-3"><article class="workspace-card h-100"><p>Revision reviews</p><strong class="h2">@Model.RevisionReviews</strong></article></div>
+        <div class="col-6 col-xl-3"><article class="workspace-card h-100"><p>Overdue reviews</p><strong class="h2">@Model.OverdueReviews</strong></article></div>
+        <div class="col-6 col-xl-3">
+            <article class="workspace-card h-100">
+                <p>Average completion time</p>
+                <strong class="h2">
+                    @if (Model.AverageCompletionDays.HasValue)
+                    {
+                        @Model.AverageCompletionDays.Value.ToString("0.0")<text> days</text>
+                    }
+                    else
+                    {
+                        <text>—</text>
+                    }
+                </strong>
+            </article>
+        </div>
+    </section>
+
+    <div class="row g-3 align-items-start">
+        <div class="col-xl-7">
+            <section class="workspace-card">
+                <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                    <div><h2 class="h5">Upcoming deadlines</h2><p class="mb-0">Your closest active review deadlines.</p></div>
+                    <a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments">All assignments</a>
+                </div>
+                @if (Model.UpcomingDeadlines.Count == 0)
+                {
+                    <div class="workspace-empty-state"><h3>No active review deadlines</h3><p>Accepted assignments will appear here.</p></div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead><tr><th>Manuscript</th><th>Deadline</th><th>Status</th><th></th></tr></thead>
+                            <tbody>
+                            @foreach (var item in Model.UpcomingDeadlines)
+                            {
+                                var overdue = item.DeadlineUtc < Model.AsOfUtc;
+                                <tr>
+                                    <td><span class="workspace-eyebrow">@item.ReferenceNumber</span><strong class="d-block">@item.Title</strong></td>
+                                    <td><time datetime="@item.DeadlineUtc.ToString("O")">@item.DeadlineUtc.ToLocalTime().ToString("dd MMM yyyy")</time></td>
+                                    <td>
+                                        @if (overdue)
+                                        {
+                                            <span class="badge text-bg-danger">Overdue</span>
+                                        }
+                                        else
+                                        {
+                                            <span>@item.AssignmentStatus</span>
+                                        }
+                                    </td>
+                                    <td><a class="btn btn-outline-primary btn-sm" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Review" asp-route-id="@item.SubmissionId">Open review</a></td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </section>
+        </div>
+        <div class="col-xl-5">
+            <section class="workspace-card mb-3">
+                <h2 class="h5">Recent review activity</h2>
+                @if (Model.RecentActivity.Count == 0)
+                {
+                    <div class="workspace-empty-state"><h3>No review activity yet</h3><p>Invitations and submitted reviews will be listed here.</p></div>
+                }
+                else
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var item in Model.RecentActivity)
+                        {
+                            <li class="list-group-item px-0">
+                                <strong>@item.ReferenceNumber</strong> · @item.AssignmentStatus
+                                <span class="d-block text-muted">@item.Title</span>
+                                <time class="small text-muted" datetime="@((item.ReviewSubmittedAtUtc ?? item.AssignedAtUtc).ToString("O"))">
+                                    @((item.ReviewSubmittedAtUtc ?? item.AssignedAtUtc).ToLocalTime().ToString("dd MMM yyyy"))
+                                </time>
+                            </li>
+                        }
+                    </ul>
+                }
+            </section>
+            <section class="workspace-card">
+                <h2 class="h5">Pending actions</h2>
+                <ul class="mb-0">
+                    @if (Model.PendingInvitations > 0)
+                    {
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments" asp-route-status="Invited">Respond to @Model.PendingInvitations invitation(s)</a></li>
+                    }
+                    @if (Model.ActiveReviews > 0)
+                    {
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments">Continue active reviews</a></li>
+                    }
+                    <li><a asp-area="Identity" asp-controller="Account" asp-action="Profile" asp-route-workspace="Reviewer">Review your profile</a></li>
+                    <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Guidelines">Read reviewer guidance</a></li>
+                </ul>
+            </section>
+        </div>
     </div>
 </section>

@@ -1,0 +1,137 @@
+@model Journal.Web.Models.EditorReviewReportsViewModel
+<section class="editor-page-heading">
+    <div>
+        <p class="editor-eyebrow">Review Management · @Model.ReferenceNumber</p>
+        <h1>Review Reports</h1>
+        <p>@Model.Title</p>
+    </div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="Manuscripts">Back to manuscripts</a>
+</section>
+
+@if (TempData["Error"] is string actionError)
+{
+    <div class="editor-info-panel" role="alert">@actionError</div>
+}
+@if (TempData["Success"] is string success)
+{
+    <div class="editor-info-panel" role="status">@success</div>
+}
+
+<section class="editor-card">
+    <div class="editor-card-header">
+        <div><h2>Reviewer reports</h2><p>Review content is confidential to the editorial team until an approved decision is communicated.</p></div>
+        <span class="editor-preview-label">@Model.Status</span>
+    </div>
+    <div class="editor-card-body">
+        @if (Model.Reports.Count == 0)
+        {
+            <div class="editor-empty-state"><h3>No reviewer assignments</h3><p>Assign a verified reviewer after confirming the submitted manuscript is anonymized.</p></div>
+        }
+        else
+        {
+            <div class="editor-stack">
+            @foreach (var report in Model.Reports)
+            {
+                <article class="editor-info-panel">
+                    <div class="editor-card-header">
+                        <div>
+                            <h3>@(string.IsNullOrWhiteSpace(report.ReviewerName) ? "Reviewer" : report.ReviewerName)</h3>
+                            <p>Deadline: @report.DeadlineUtc.ToLocalTime().ToString("dd MMM yyyy")</p>
+                        </div>
+                        @await Html.PartialAsync("_EditorStatusBadge", report.Status)
+                    </div>
+                    @if (report.Status == "Completed")
+                    {
+                        <p><strong>Recommendation:</strong> @report.Recommendation</p>
+                        <p><strong>Review summary:</strong> @report.Summary</p>
+                        <p><strong>Comments for the author:</strong> @report.AuthorComments</p>
+                        @if (report.EvaluationCriteria.Count > 0)
+                        {
+                            <h4>Evaluation criteria</h4>
+                            <dl class="row">
+                                @foreach (var criterion in report.EvaluationCriteria)
+                                {
+                                    <dt class="col-sm-8">@criterion.Criterion</dt>
+                                    <dd class="col-sm-4">@criterion.Rating</dd>
+                                }
+                            </dl>
+                        }
+                        @if (report.Issues.Count > 0)
+                        {
+                            <h4>Structured issue reports</h4>
+                            @foreach (var issue in report.Issues)
+                            {
+                                <article class="editor-info-panel mb-3">
+                                    <p><strong>@issue.Category</strong> · @issue.Severity</p>
+                                    @if (!string.IsNullOrWhiteSpace(issue.PageOrSection) || !string.IsNullOrWhiteSpace(issue.Location))
+                                    {
+                                        <p>@issue.PageOrSection @issue.Location</p>
+                                    }
+                                    <p>@issue.Description</p>
+                                    @if (!string.IsNullOrWhiteSpace(issue.Explanation))
+                                    {
+                                        <p>@issue.Explanation</p>
+                                    }
+                                    @if (!string.IsNullOrWhiteSpace(issue.SuggestedCorrection))
+                                    {
+                                        <p><strong>Suggested correction:</strong> @issue.SuggestedCorrection</p>
+                                    }
+                                </article>
+                            }
+                        }
+                        @if (!string.IsNullOrWhiteSpace(report.ConfidentialComments))
+                        {
+                            <p><strong>Confidential comments:</strong> @report.ConfidentialComments</p>
+                        }
+                    }
+                    else
+                    {
+                        <p>No review report has been submitted for this assignment.</p>
+                    }
+                </article>
+            }
+            </div>
+        }
+    </div>
+</section>
+
+<section class="editor-card mt-3">
+    <div class="editor-card-header">
+        <div><h2>Editorial decision</h2><p>At least one completed review is required; all invitations must be resolved first.</p></div>
+    </div>
+    <div class="editor-card-body">
+        @if (Model.CanDecide)
+        {
+            <form method="post" asp-area="Editor" asp-controller="Dashboard" asp-action="EditorialDecision" asp-route-id="@Model.SubmissionId">
+                <div asp-validation-summary="All" class="editor-info-panel mb-3" role="alert"></div>
+                <div class="editor-form-grid">
+                    <div class="editor-form-field full">
+                        <label for="decision">Decision</label>
+                        <select class="editor-select" id="decision" name="Decision" required>
+                            <option value="">Select a decision</option>
+                            <option value="minor-revision" selected="@(Model.Form.Decision == "minor-revision")">Minor revision</option>
+                            <option value="major-revision" selected="@(Model.Form.Decision == "major-revision")">Major revision</option>
+                            <option value="accept" selected="@(Model.Form.Decision == "accept")">Accept</option>
+                            <option value="reject" selected="@(Model.Form.Decision == "reject")">Reject</option>
+                        </select>
+                    </div>
+                    <div class="editor-form-field full">
+                        <label for="author-message">Decision message to author</label>
+                        <textarea class="editor-textarea" id="author-message" name="AuthorMessage" minlength="20" maxlength="2000" required>@Model.Form.AuthorMessage</textarea>
+                    </div>
+                    <div class="editor-form-field full">
+                        <label for="internal-note">Confidential editorial note</label>
+                        <textarea class="editor-textarea" id="internal-note" name="InternalNote" maxlength="2000">@Model.Form.InternalNote</textarea>
+                    </div>
+                </div>
+                <div class="editor-form-actions"><button class="editor-button" type="submit">Save editorial decision</button></div>
+            </form>
+        }
+        else
+        {
+            <div class="editor-info-panel" role="status">
+                The decision form becomes available when at least one reviewer has submitted a report and all invitations are accepted as complete or declined.
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,70 @@
+@{
+    ViewData["Title"] = "Resources for Authors";
+    ViewData["ActiveNavigation"] = "Authors";
+    ViewData["MetaDescription"] = "Resources for researchers considering a contribution to the Journal of AI Law and Human Rights.";
+
+    var resources = new[]
+    {
+        ("Author Guidelines", "Preparation information and a transparent list of instructions still awaiting approval.", "/guidelines", "01"),
+        ("Manuscript Preparation", "Find what is known, and what still needs editorial confirmation, before preparing a manuscript.", "/guidelines#manuscript-preparation", "02"),
+        ("Submission Process", "Check the current call and learn about the information route for authors.", "/call-for-papers", "03"),
+        ("Publication Ethics", "Review the draft ethics outline and its editorial approval status.", "/ethics", "04"),
+        ("Copyright and Licensing", "See which ownership and reuse details still require approval.", "/copyright", "05"),
+        ("AI Use and Disclosure", "Explore the draft guidance on responsible and transparent AI use.", "/ai-use", "06"),
+        ("Frequently Asked Questions", "Find answers about journal information and editorial contact.", "/faq", "07")
+    };
+}
+
+<section class="authors-resource-hero" aria-labelledby="authors-resource-title">
+    <div class="container">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Authors</span></nav>
+        <div class="authors-resource-hero-grid">
+        <div><p class="page-eyebrow">A resource centre for contributors</p><h1 id="authors-resource-title">Resources for Authors</h1><p>Guidance, resources, and information for researchers considering a contribution to the Journal of AI Law and Human Rights.</p><div class="editorial-hero-actions"><a class="button button-primary" href="/submissions">Submission information <span aria-hidden="true">&rarr;</span></a><a class="button button-outline" href="/guidelines">Author Guidelines</a></div></div>
+        <div class="authors-resource-art"><img src="/images/author-research-banner.svg" alt="" /><span>Research · Writing · Dialogue</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section-shell author-resources-section" aria-labelledby="author-resources-title">
+    <div class="container">
+        <div class="section-heading-row"><div><p class="page-eyebrow">Author resources</p><h2 id="author-resources-title">Start with the right information</h2><p class="section-lead">Some journal requirements are still being prepared. Each resource identifies what is confirmed and what requires approval.</p></div><a class="text-link" href="/authors/directory">Browse author profiles <span aria-hidden="true">&rarr;</span></a></div>
+        <div class="author-resource-grid">
+            @foreach (var resource in resources)
+            {
+                <a class="author-resource-card" href="@resource.Item3"><span class="author-resource-number">@resource.Item4</span><h3>@resource.Item1</h3><p>@resource.Item2</p><span class="author-resource-link">Explore resource <span aria-hidden="true">&rarr;</span></span></a>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="author-journey-section" aria-labelledby="author-journey-title">
+    <div class="container">
+        <div class="section-heading-row"><div><p class="page-eyebrow">A submission journey</p><h2 id="author-journey-title">Understand the steps before you begin</h2></div><span class="review-draft-label">Illustrative · final process pending approval</span></div>
+        <ol class="author-journey-steps">
+            <li><span>01</span><h3>Prepare</h3><p>Check approved manuscript instructions and current calls.</p></li>
+            <li><span>02</span><h3>Submit</h3><p>Portal processing availability has not been confirmed.</p></li>
+            <li><span>03</span><h3>Screening</h3><p>Editorial checks and criteria require confirmation.</p></li>
+            <li><span>04</span><h3>Review</h3><p>The journal's review model is not yet approved for publication.</p></li>
+            <li><span>05</span><h3>Decision</h3><p>Decision categories and revision steps require confirmation.</p></li>
+            <li><span>06</span><h3>Publication</h3><p>Publication and licensing information will be shared when approved.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="author-integrity-section" aria-labelledby="author-integrity-title">
+    <div class="container author-integrity-grid">
+        <div><p class="page-eyebrow">Responsible scholarship</p><h2 id="author-integrity-title">Publication and ethics information</h2><p>Explore draft policy outlines; none should be treated as an adopted journal requirement until approved.</p></div>
+        <div class="author-integrity-links"><a href="/plagiarism">Research integrity <span aria-hidden="true">&rarr;</span></a><a href="/research-ethics">Research ethics <span aria-hidden="true">&rarr;</span></a><a href="/ai-use">AI use and disclosure <span aria-hidden="true">&rarr;</span></a><a href="/open-access">Open access <span aria-hidden="true">&rarr;</span></a></div>
+    </div>
+</section>
+
+<section class="author-support-section section-shell" aria-labelledby="author-support-title">
+    <div class="container author-support-grid">
+        <div><p class="page-eyebrow">Author support</p><h2 id="author-support-title">Need help finding information?</h2><p>Contact the journal for clarification. No unverified email address or office location is listed here.</p><a class="text-link" href="/contact">Contact the journal <span aria-hidden="true">&rarr;</span></a></div>
+        <div class="author-support-card"><img src="/images/journal-mark.svg" alt="" /><div><h3>Author directory</h3><p>Browse profiles only when verified author records are available.</p><a href="/authors/directory">Explore the directory <span aria-hidden="true">&rarr;</span></a></div></div>
+    </div>
+</section>
+
+<section class="authors-portal-cta" aria-labelledby="authors-portal-title">
+    <div class="container"><p class="page-eyebrow">Author portal</p><h2 id="authors-portal-title">Ready to submit your research?</h2><p>Check current calls and approved instructions first. The portal currently provides an availability notice only.</p><div class="editorial-hero-actions"><a class="button button-light" href="/submissions">Submission information</a><a class="button button-outline-light" href="/Author/Dashboard/Index">Access Author Dashboard</a></div></div>
+</section>

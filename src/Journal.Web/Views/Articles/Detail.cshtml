@@ -1,7 +1,7 @@
 @model Journal.Core.Article
 @{
     ViewData["Title"] = Model.Title;
-    ViewData["ActiveNavigation"] = "Archive";
+    ViewData["ActiveNavigation"] = "Archives";
     var related = ViewData["Related"] as IReadOnlyList<Journal.Core.Article> ?? [];
 }
 <article class="container article-detail">

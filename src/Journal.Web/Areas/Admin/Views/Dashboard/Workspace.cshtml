@@ -2,6 +2,7 @@
     var pageId = Convert.ToString(ViewData["AdminPageId"]) ?? "";
     var title = Convert.ToString(ViewData["Title"]) ?? "Admin workspace";
     var description = Convert.ToString(ViewData["Description"]) ?? "Administrative workspace preview.";
+    var manuscriptWorkspace = ViewData["Manuscripts"] as Journal.Web.Models.AdminManuscriptsViewModel;
     var directories = new[] { "all-users", "administrators", "editors", "reviewers", "authors" };
     var queues = new[] { "user-applications", "pending-approvals", "suspended-users" };
     var oversight = new[] { "all-manuscripts", "submission-overview", "editorial-activity", "reviewer-activity", "publication-overview" };
@@ -11,7 +12,7 @@
     var navigationItems = new[]
     {
         (Key: "home", Label: "Home", Url: "/"),
-        (Key: "archive", Label: "Archive", Url: "/archive"),
+        (Key: "archive", Label: "Archives", Url: "/archives"),
         (Key: "current", Label: "Current Issue", Url: "/current-issue"),
         (Key: "guidelines", Label: "Guidelines", Url: "/guidelines"),
         (Key: "call-for-papers", Label: "Call for Papers", Url: "/call-for-papers"),
@@ -41,6 +42,11 @@
             }
         </div>
     </header>
+
+    @if (ViewData["DataError"] is string dataError)
+    {
+        <div class="admin-info-strip" role="alert">@dataError</div>
+    }
 
     @if (pageId == "analytics")
     {
@@ -158,20 +164,56 @@
             <div class="admin-empty-note">Sample cards illustrate the review queue; no applications are shown or processed.</div>
         </section>
     }
-    else if (pageId == "all-manuscripts" || oversight.Contains(pageId))
+    else if (pageId == "all-manuscripts")
     {
-        <div class="admin-info-strip"><span class="admin-status-dot"></span><span>Oversight only — manuscript and peer-review data are not connected. Blinded review content is intentionally excluded.</span></div>
+        <div class="admin-info-strip"><span class="admin-status-dot"></span><span>Oversight only — author and manuscript summaries are shown. Peer-review content and reviewer identities are excluded.</span></div>
         <section class="admin-metric-strip">
-            @foreach (var metric in new[] { ("Submissions", "Not connected"), ("Under review", "Not connected"), ("Awaiting decision", "Not connected"), ("Published", "Not connected") })
-            {
-                <article class="admin-panel admin-mini-metric"><span>@metric.Item1</span><strong>—</strong><small>@metric.Item2</small></article>
-            }
+            <article class="admin-panel admin-mini-metric"><span>Submissions</span><strong>@(manuscriptWorkspace?.Counts.Total.ToString() ?? "—")</strong><small>All records</small></article>
+            <article class="admin-panel admin-mini-metric"><span>Under review</span><strong>@(manuscriptWorkspace?.Counts.UnderReview.ToString() ?? "—")</strong><small>Current status</small></article>
+            <article class="admin-panel admin-mini-metric"><span>Revision required</span><strong>@(manuscriptWorkspace?.Counts.RevisionRequired.ToString() ?? "—")</strong><small>Current status</small></article>
+            <article class="admin-panel admin-mini-metric"><span>Published</span><strong>@(manuscriptWorkspace?.Counts.Published.ToString() ?? "—")</strong><small>Current status</small></article>
         </section>
-        @if (pageId == "all-manuscripts")
+        @if (manuscriptWorkspace is not null)
         {
-            <section class="admin-panel"><div class="admin-table-toolbar"><label class="admin-table-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="visually-hidden">Search manuscripts</span><input type="search" placeholder="Search title or ID…" data-admin-search /></label><select class="admin-select" aria-label="Filter manuscript stage"><option>All stages</option><option>Submitted</option><option>Under review</option><option>Accepted</option></select><button class="admin-button admin-button-secondary" type="button" data-preview-action>Filters</button></div><div class="admin-empty-state"><span class="admin-empty-icon">▤</span><h3>Manuscript data is not connected</h3><p>High-level submission summaries will appear here when an approved source is available. Reviewer identities and confidential review files are excluded.</p></div></section>
+            <section class="admin-panel">
+               <form class="admin-table-toolbar" method="get" asp-area="Admin" asp-controller="Dashboard" asp-action="Workspace">
+                   <input type="hidden" name="id" value="all-manuscripts" />
+                   <label class="admin-table-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="visually-hidden">Search manuscripts</span><input name="search" type="search" value="@manuscriptWorkspace.Search" placeholder="Search title or ID…" /></label>
+                   <select class="admin-select" name="status" aria-label="Filter manuscript status">
+                       <option value="">All statuses</option>
+                       @foreach (var statusOption in new[] { "Submitted", "Initial Screening", "Under Review", "Revision Required", "Returned to Author", "Accepted", "Rejected", "Published" })
+                       {
+                           <option value="@statusOption" selected="@(manuscriptWorkspace.Status == statusOption)">@statusOption</option>
+                       }
+                   </select>
+                   <button class="admin-button admin-button-secondary" type="submit">Search</button>
+               </form>
+               <div class="admin-table-wrap">
+                   <table class="admin-table"><thead><tr><th>Reference</th><th>Title</th><th>Corresponding author</th><th>Research area</th><th>Submitted</th><th>Status</th></tr></thead><tbody>
+                   @foreach (var manuscript in manuscriptWorkspace.Page.Items)
+                   {
+                       <tr><td>@manuscript.ReferenceNumber</td><td>@manuscript.Title</td><td>@manuscript.CorrespondingAuthorName</td><td>@manuscript.ResearchArea</td><td>@manuscript.SubmittedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</td><td><span class="admin-status admin-status-neutral">@manuscript.Status</span></td></tr>
+                   }
+                   @if (manuscriptWorkspace.Page.Items.Count == 0)
+                   {
+                       <tr><td colspan="6">No manuscript records match the selected filters.</td></tr>
+                   }
+                   </tbody></table>
+               </div>
+               <div class="admin-table-footer"><span>@manuscriptWorkspace.Page.TotalCount records · Page @manuscriptWorkspace.PageNumber of @manuscriptWorkspace.TotalPages</span><div class="admin-pagination">
+                   @if (manuscriptWorkspace.PageNumber > 1)
+                   {
+                       <a class="admin-button admin-button-secondary" asp-area="Admin" asp-controller="Dashboard" asp-action="Workspace" asp-route-id="all-manuscripts" asp-route-search="@manuscriptWorkspace.Search" asp-route-status="@manuscriptWorkspace.Status" asp-route-pageNumber="@(manuscriptWorkspace.PageNumber - 1)">Previous</a>
+                   }
+                   @if (manuscriptWorkspace.PageNumber < manuscriptWorkspace.TotalPages)
+                   {
+                       <a class="admin-button admin-button-secondary" asp-area="Admin" asp-controller="Dashboard" asp-action="Workspace" asp-route-id="all-manuscripts" asp-route-search="@manuscriptWorkspace.Search" asp-route-status="@manuscriptWorkspace.Status" asp-route-pageNumber="@(manuscriptWorkspace.PageNumber + 1)">Next</a>
+                   }
+               </div></div>
+            </section>
         }
-        else
+    }
+    else if (oversight.Contains(pageId))
         {
             <div class="admin-chart-grid">
                 <article class="admin-panel admin-chart-panel"><div class="admin-panel-heading"><div><h2>Workflow stages</h2><p>Illustrative stages · no live totals</p></div></div><div class="admin-stage-list"><div><span>Submitted</span><i><b style="width: 72%"></b></i><strong>—</strong></div><div><span>Under review</span><i><b style="width: 54%"></b></i><strong>—</strong></div><div><span>Revision requested</span><i><b style="width: 38%"></b></i><strong>—</strong></div><div><span>Accepted</span><i><b style="width: 28%"></b></i><strong>—</strong></div><div><span>Published</span><i><b style="width: 20%"></b></i><strong>—</strong></div></div></article>

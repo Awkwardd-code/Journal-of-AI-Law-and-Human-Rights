@@ -1,23 +1,185 @@
+@model IReadOnlyList<Journal.Core.CallForPapers>
 @{
     ViewData["Title"] = "Call for Papers";
     ViewData["ActiveNavigation"] = "Call for Papers";
+    ViewData["MetaDescription"] = "Current research calls and submission opportunities from the Journal of AI Law and Human Rights.";
+    var isDemoData = ViewData["IsDemoData"] is true;
+
+    var researchThemes = new[]
+    {
+        ("Artificial Intelligence and Law", "Legal questions raised by the design, deployment, and governance of AI."),
+        ("Human Rights and Emerging Technologies", "Rights, freedoms, and protections in technology-mediated contexts."),
+        ("Data Protection and Privacy", "Privacy, data governance, and responsible information practices."),
+        ("Cybersecurity and Digital Governance", "Institutions, accountability, and rights in digital governance."),
+        ("AI Ethics and Regulation", "Legal and ethical approaches to emerging AI policy."),
+        ("Algorithmic Accountability", "Transparency, responsibility, and remedies in automated decision-making."),
+        ("Digital Evidence and Criminal Justice", "Evidence, due process, and justice in technology-enabled settings."),
+        ("Technology and International Law", "International legal perspectives on technology and human rights.")
+    };
 }
 
-<section class="journal-page-hero">
-    <div class="container">
-        <p class="journal-page-eyebrow">Contribute your research</p>
-        <h1>Call for Papers</h1>
-        <p>Announcements about submission opportunities and publication themes will be posted on this page.</p>
+<section class="editorial-hero call-hero" aria-labelledby="call-title">
+    <div class="container editorial-hero-grid">
+        <div class="editorial-hero-copy">
+            <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Call for Papers</span></nav>
+            <p class="page-eyebrow">Contribute your research</p>
+            <h1 id="call-title">Call for Papers</h1>
+            <p class="editorial-hero-deck">Advancing Legal Scholarship, Human Rights Protection, and Responsible Artificial Intelligence.</p>
+            <p>Explore the journal's research scope and current submission opportunities. Confirmed themes, requirements, and dates will be listed with each published call.</p>
+            <div class="editorial-hero-actions">
+                <a class="button button-primary" href="#active-calls-title">See current call status <span aria-hidden="true">&darr;</span></a>
+                <a class="button button-outline" href="/guidelines">View Author Guidelines</a>
+            </div>
+            <div class="call-hero-overview" aria-label="Call and research overview">
+                <div>
+                    <span class="call-hero-overview-label">@(isDemoData ? "Development preview" : "Current opportunities")</span>
+                    <strong>@Model.Count</strong>
+                    <span>@(isDemoData ? "sample calls" : Model.Count == 1 ? "active call" : "active calls")</span>
+                </div>
+                <div>
+                    <span class="call-hero-overview-label">Journal scope</span>
+                    <strong>@researchThemes.Length</strong>
+                    <span>research themes</span>
+                </div>
+            </div>
+        </div>
+        <div class="editorial-hero-art">
+            <img src="/images/author-research-banner.svg" alt="" fetchpriority="high" />
+            <span class="hero-art-caption">Law · Technology · Human Rights</span>
+        </div>
     </div>
 </section>
 
-<section class="container journal-page-content">
-    <div class="journal-empty-state">
-        <h2>No active call for papers</h2>
-        <p>
-            There are no calls for papers to announce at this time. Please check back for future announcements,
-            including any submission topics, dates, and instructions.
-        </p>
-        <a class="journal-page-link mt-3" href="/guidelines">Read the author guidelines <span aria-hidden="true">&rarr;</span></a>
+<section class="section-shell theme-section" aria-labelledby="research-themes-title">
+    <div class="container">
+        <div class="section-heading-row">
+            <div>
+                <p class="page-eyebrow">Research themes</p>
+                <h2 id="research-themes-title">Questions shaping the field</h2>
+                <p class="section-lead">These broad areas reflect the journal's subject matter. A particular call's confirmed scope will be stated in its announcement.</p>
+            </div>
+            <span class="section-mark" aria-hidden="true">01 / @researchThemes.Length.ToString("00")</span>
+        </div>
+        <div class="theme-card-grid">
+            @for (var index = 0; index < researchThemes.Length; index++)
+            {
+                var theme = researchThemes[index];
+                <article class="theme-card">
+                    <span class="theme-card-number">@((index + 1).ToString("00"))</span>
+                    <span class="theme-card-icon" aria-hidden="true">@(index % 2 == 0 ? "§" : "◇")</span>
+                    <h3>@theme.Item1</h3>
+                    <p>@theme.Item2</p>
+                    <a href="/articles">Explore published research <span aria-hidden="true">&rarr;</span></a>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="submission-info-section" aria-labelledby="submission-info-title">
+    <div class="container submission-info-grid">
+        <div class="submission-info-intro">
+            <p class="page-eyebrow">Before you submit</p>
+            <h2 id="submission-info-title">Prepare with the confirmed guidance.</h2>
+            <p>The journal has not published a complete, approved set of manuscript requirements. Please consult the author-guidelines page and any active call before preparing a submission.</p>
+            <a class="text-link" href="/guidelines">Review Author Guidelines <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="submission-info-cards">
+            <article><span>01</span><div><h3>Manuscript types</h3><p>Accepted formats and article types will be listed in an approved call or the final author instructions.</p></div></article>
+            <article><span>02</span><div><h3>Preparation</h3><p>Word limits, citation style, file format, and anonymization requirements still require editorial confirmation.</p></div></article>
+            <article><span>03</span><div><h3>Declarations</h3><p>Any required ethics, funding, conflict-of-interest, or AI-use statements must be confirmed by the journal.</p></div></article>
+        </div>
+    </div>
+</section>
+
+<section class="process-section section-shell" aria-labelledby="publication-process-title">
+    <div class="container">
+        <div class="section-heading-row">
+            <div>
+                <p class="page-eyebrow">A possible editorial journey</p>
+                <h2 id="publication-process-title">From submission to publication</h2>
+            </div>
+            <span class="review-draft-label">Illustrative sequence · approval required</span>
+        </div>
+        <ol class="process-steps">
+            <li><span>01</span><h3>Manuscript submission</h3><p>Submission portal availability and required materials need confirmation.</p></li>
+            <li><span>02</span><h3>Editorial screening</h3><p>Screening scope and criteria require approval.</p></li>
+            <li><span>03</span><h3>Peer review</h3><p>The journal's review model has not yet been confirmed.</p></li>
+            <li><span>04</span><h3>Editorial decision</h3><p>Decision categories and authority require confirmation.</p></li>
+            <li><span>05</span><h3>Revision and evaluation</h3><p>Revision steps depend on the approved editorial process.</p></li>
+            <li><span>06</span><h3>Publication</h3><p>Publication schedules and licensing details will be shared when approved.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="call-policy-section" aria-labelledby="call-policy-title">
+    <div class="container call-policy-grid">
+        <div>
+            <p class="page-eyebrow">Responsible scholarship</p>
+            <h2 id="call-policy-title">Important information for contributors</h2>
+            <p class="section-lead">The following policy topics are being prepared. Their final requirements should be confirmed before a manuscript is submitted.</p>
+        </div>
+        <div class="policy-link-grid">
+            <a href="/ethics"><span>Publication Ethics</span><span aria-hidden="true">&rarr;</span></a>
+            <a href="/ai-use"><span>AI Use and Disclosure</span><span aria-hidden="true">&rarr;</span></a>
+            <a href="/research-ethics"><span>Research Ethics</span><span aria-hidden="true">&rarr;</span></a>
+            <a href="/copyright"><span>Copyright and Licensing</span><span aria-hidden="true">&rarr;</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="call-list-section section-shell" aria-labelledby="active-calls-title">
+    <div class="container">
+        <div class="section-heading-row">
+            <div>
+                <p class="page-eyebrow">Current opportunities</p>
+                <h2 id="active-calls-title">Active calls for papers</h2>
+            </div>
+            <a class="text-link" href="/announcements">Journal announcements <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        @if (isDemoData)
+        {
+            <aside class="call-demo-banner" role="note">
+                <strong>Illustrative preview only</strong>
+                <p>These sample calls are not announced opportunities and are not accepting submissions. They are temporary development content, are not saved to the database, and will be replaced when real active calls are published.</p>
+            </aside>
+        }
+        @if (Model.Count == 0)
+        {
+            <div class="empty-editorial-state">
+                <span class="empty-state-icon" aria-hidden="true">✦</span>
+                <div><h3>No active call is published</h3><p>There are no active calls for papers in the journal's current records. Confirmed themes and dates will appear here when an active call is announced.</p></div>
+            </div>
+        }
+        else
+        {
+            <div class="active-call-grid">
+                @foreach (var call in Model)
+                {
+                    <article class="active-call-card">
+                        <p class="call-status">@(isDemoData ? "Preview call · not announced" : "Open call")</p>
+                        <h3>@call.Title</h3>
+                        @if (!string.IsNullOrWhiteSpace(call.Description)) { <p>@call.Description</p> }
+                        @if (call.SubmissionDeadline.HasValue) { <p class="call-deadline">Deadline: @call.SubmissionDeadline.Value.ToString("MMMM d, yyyy")</p> }
+                        @if (call.Themes.Length > 0) { <p class="call-themes">@string.Join(" · ", call.Themes)</p> }
+                        @if (isDemoData)
+                        {
+                            <p class="call-preview-note">Sample content only — submissions are not open.</p>
+                        }
+                        else
+                        {
+                            <a class="text-link" href="/submissions">View submission information <span aria-hidden="true">&rarr;</span></a>
+                        }
+                    </article>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+<section class="final-cta-band" aria-labelledby="call-final-cta-title">
+    <div class="container final-cta-inner">
+        <div><p class="page-eyebrow">Share a perspective</p><h2 id="call-final-cta-title">Contribute to the future of AI law and human rights.</h2><p>Check the current submission status and confirmed guidance before preparing your work.</p></div>
+        <div class="final-cta-actions"><a class="button button-light" href="/submissions">Submission Information</a><a href="/guidelines">Read Author Guidelines <span aria-hidden="true">&rarr;</span></a></div>
     </div>
 </section>

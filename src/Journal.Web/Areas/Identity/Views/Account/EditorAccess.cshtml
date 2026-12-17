@@ -1,0 +1,19 @@
+@{
+    ViewData["Title"] = "Editor account access";
+    ViewData["MetaDescription"] = "Editor account access information for the Journal of AI Law and Human Rights.";
+}
+<section class="auth-editor-access">
+    <article class="auth-editor-card" aria-labelledby="editor-access-title">
+        <p class="auth-eyebrow">Editorial team</p>
+        <h1 id="editor-access-title">Editor Account Access</h1>
+        <p>Editors use the same journal sign-in experience as other account holders. Public self-registration for editorial privileges is not offered by this frontend.</p>
+        <div class="auth-preview-note" role="note">
+            <strong>Access information</strong>
+            This page cannot verify editorial roles or grant access. Contact the journal for account assistance; no editor account changes are made here.
+        </div>
+        <div class="auth-editor-links">
+            <a class="auth-button" asp-area="Identity" asp-controller="Account" asp-action="Login">Go to shared sign in</a>
+            <a class="auth-secondary-button" href="/contact">Contact the journal</a>
+        </div>
+    </article>
+</section>

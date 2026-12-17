@@ -223,9 +223,16 @@ body.author-dashboard a {
     font-size: 10px;
 }
 
-.author-signout-link {
+.author-sidebar-account > form {
     margin-left: auto;
+}
+
+.author-signout-link {
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: #7d8b9b !important;
+    cursor: pointer;
 }
 
 .author-signout-link .dashboard-icon {

@@ -82,6 +82,115 @@ body.identity-body {
     text-underline-offset: 3px;
 }
 
+.workspace-user-image {
+    object-fit: cover;
+}
+
+.workspace-account-menu {
+    position: relative;
+}
+
+.workspace-account-menu > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--workspace-ink);
+    cursor: pointer;
+    list-style: none;
+}
+
+.workspace-account-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.workspace-account-avatar {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    overflow: hidden;
+    border: 1px solid var(--workspace-border);
+    border-radius: 50%;
+    background: #eaf2ee;
+    color: var(--workspace-forest);
+    font-weight: 700;
+}
+
+.workspace-account-copy {
+    min-width: 0;
+    display: grid;
+    gap: 0.12rem;
+}
+
+.workspace-account-copy strong {
+    max-width: 180px;
+    overflow: hidden;
+    font-size: 0.78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.workspace-account-copy small {
+    max-width: 180px;
+    overflow: hidden;
+    color: var(--workspace-muted);
+    font-size: 0.68rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.workspace-account-dropdown {
+    position: absolute;
+    z-index: 40;
+    top: calc(100% + 0.65rem);
+    right: 0;
+    min-width: 210px;
+    display: grid;
+    padding: 0.4rem;
+    border: 1px solid var(--workspace-border);
+    border-radius: 0.65rem;
+    background: #fff;
+    box-shadow: 0 12px 30px rgb(16 42 67 / 15%);
+}
+
+.workspace-account-dropdown a,
+.workspace-account-dropdown button {
+    display: block;
+    padding: 0.55rem 0.65rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--workspace-ink);
+    font: inherit;
+    font-size: 0.78rem;
+    text-align: left;
+    text-decoration: none;
+}
+
+.workspace-account-dropdown a:hover,
+.workspace-account-dropdown button:hover {
+    background: #eff5f2;
+    color: var(--workspace-forest);
+    text-decoration: none;
+}
+
+.workspace-account-dropdown form,
+.workspace-sidebar-bottom form {
+    margin: 0;
+}
+
+.workspace-sidebar-bottom button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--workspace-forest);
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 .workspace-preview-badge {
     padding: 0.4rem 0.65rem;
     border: 1px solid #e6d9b7;

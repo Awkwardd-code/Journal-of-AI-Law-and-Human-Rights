@@ -1,48 +1,107 @@
+@model Journal.Web.Models.EditorReviewerAssignmentsViewModel
 <section class="editor-page-heading">
-    <div><p class="editor-eyebrow">Review Management</p><h1>Reviewer Assignments</h1><p>Coordinate reviewer invitations, workload, and deadlines using sample preview records.</p></div>
-    <button class="editor-button" type="button" data-bs-toggle="modal" data-bs-target="#assignReviewerModal">@await Html.PartialAsync("_DashboardIcon", "M12 5v14M5 12h14") Assign Reviewer</button>
-</section>
-<section class="editor-stat-grid">
-    @await Html.PartialAsync("_EditorStatCard", new[] { "Total Assignments", "58", "Sample records", "", "M7 3h8l4 4v14H7zM15 3v5h5" })
-    @await Html.PartialAsync("_EditorStatCard", new[] { "Pending Invitations", "07", "Sample records", "amber", "M12 8v5l3 2" })
-    @await Html.PartialAsync("_EditorStatCard", new[] { "Accepted", "15", "Sample records", "teal", "m5 12 4 4L19 6" })
-    @await Html.PartialAsync("_EditorStatCard", new[] { "Completed", "31", "Sample records", "green", "m5 12 4 4L19 6" })
-    @await Html.PartialAsync("_EditorStatCard", new[] { "Overdue", "03", "Sample records", "red", "M12 9v4m0 4h.01" })
-</section>
-<section class="editor-card">
-    <div class="editor-card-header"><div><h2>Assignment register</h2><p>All reviewer identities, expertise, and assignment dates are illustrative</p></div><span class="editor-preview-label">Preview data</span></div>
-    <div class="editor-card-body">
-        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search manuscript, reviewer or expertise" aria-label="Search assignments" data-editor-table-search /><select class="editor-select"><option>All statuses</option><option>Pending</option><option>Accepted</option><option>Completed</option><option>Overdue</option></select></div>
-        <div class="editor-table-wrap"><table class="editor-table"><thead><tr><th>Manuscript</th><th>Reviewer</th><th>Expertise</th><th>Invitation Date</th><th>Deadline</th><th>Assignment Status</th><th>Action</th></tr></thead><tbody>
-            <tr><td><span class="editor-table-id">SAMPLE · JLHR-024</span><span class="editor-table-title">Human Rights Safeguards in Automated Decision Systems</span></td><td>Dr. R. Kim</td><td>AI governance · equality</td><td>18 Nov 2026</td><td>20 Dec 2026</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Completed")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-024">View record</a></td></tr>
-            <tr><td><span class="editor-table-id">SAMPLE · JLHR-024</span><span class="editor-table-title">Human Rights Safeguards in Automated Decision Systems</span></td><td>Prof. M. Laurent</td><td>Human rights law</td><td>18 Nov 2026</td><td>20 Dec 2026</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Under Review")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ManuscriptDetails" asp-route-id="SAMPLE-JLHR-024">View record</a></td></tr>
-            <tr><td><span class="editor-table-id">SAMPLE · JLHR-017</span><span class="editor-table-title">Facial Recognition and Rights in Public Space</span></td><td>Dr. A. Shah</td><td>Privacy · surveillance</td><td>22 Nov 2026</td><td>10 Dec 2026</td><td>@await Html.PartialAsync("_EditorStatusBadge", "Pending")</td><td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerDatabase">Manage</a></td></tr>
-        </tbody></table></div>
+    <div>
+        <p class="editor-eyebrow">Review Management</p>
+        <h1>Reviewer Assignments</h1>
+        <p>Assign verified reviewer accounts to genuine manuscripts in the shared editorial workflow.</p>
     </div>
 </section>
-<div class="editor-grid-equal mt-3">
-    <section class="editor-card"><div class="editor-card-header"><div><h2>Reviewer Selection</h2><p>Search available sample profiles</p></div></div><div class="editor-card-body">
-        <div class="editor-filter-row"><input class="editor-input" type="search" placeholder="Search expertise or institution" aria-label="Search reviewer profiles" /><select class="editor-select"><option>All availability</option><option>Available</option><option>Limited capacity</option></select></div>
-        <div class="editor-reviewer-grid">
-            <article class="editor-reviewer-card"><div class="editor-reviewer-head"><span class="editor-avatar">RK</span><div><h3>Dr. R. Kim</h3><p>Example University · Sample</p></div></div><div class="editor-keywords"><span class="editor-keyword">AI governance</span><span class="editor-keyword">Equality law</span></div><div class="editor-reviewer-stats"><span><strong>4</strong>Workload</span><span><strong>18</strong>Past reviews</span><span><strong>Ready</strong>Availability</span></div><div class="editor-reviewer-card-actions"><button class="editor-button" type="button" data-bs-toggle="modal" data-bs-target="#assignReviewerModal">Select</button><a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerDetails" asp-route-id="REV-042">Profile</a></div></article>
-            <article class="editor-reviewer-card"><div class="editor-reviewer-head"><span class="editor-avatar">ML</span><div><h3>Prof. M. Laurent</h3><p>Example Institute · Sample</p></div></div><div class="editor-keywords"><span class="editor-keyword">Human rights</span><span class="editor-keyword">Due process</span></div><div class="editor-reviewer-stats"><span><strong>2</strong>Workload</span><span><strong>26</strong>Past reviews</span><span><strong>Ready</strong>Availability</span></div><div class="editor-reviewer-card-actions"><button class="editor-button" type="button" data-bs-toggle="modal" data-bs-target="#assignReviewerModal">Select</button><a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewerDetails" asp-route-id="REV-018">Profile</a></div></article>
+
+@if (ViewData["DataError"] is string error)
+{
+    <div class="editor-info-panel" role="alert">@error</div>
+}
+@if (TempData["Error"] is string actionError)
+{
+    <div class="editor-info-panel" role="alert">@actionError</div>
+}
+@if (TempData["Success"] is string success)
+{
+    <div class="editor-info-panel" role="status">@success</div>
+}
+
+<section class="editor-card">
+    <div class="editor-card-header">
+        <div>
+            <h2>Create a reviewer assignment</h2>
+            <p>Only active, verified Reviewer accounts can be selected. Confirm anonymization before assigning.</p>
         </div>
-    </div></section>
-    <section class="editor-card"><div class="editor-card-header"><div><h2>Conflict-of-interest check</h2><p>Visual reminder · no automated checks run</p></div></div><div class="editor-card-body"><div class="editor-warning"><strong>Before assigning:</strong> confirm reviewer independence, recent co-authorship, institutional relationships, and any declared conflicts using the journal's real editorial process.</div><ul class="editor-check-list mt-3"><li>Review expertise and current workload.</li><li>Confirm appropriate subject knowledge.</li><li>Keep reviewer identities confidential where required.</li><li>Record conflict checks in the official system.</li></ul></div></section>
-</div>
-<div class="modal fade" id="assignReviewerModal" tabindex="-1" aria-labelledby="assignReviewerModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered"><div class="modal-content">
-        <div class="modal-header"><div><h2 class="modal-title fs-6" id="assignReviewerModalTitle">Assign Reviewer · Preview</h2><p class="editor-form-help mb-0">No invitation will be sent.</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
-        <div class="modal-body">
+    </div>
+    <div class="editor-card-body">
+        <form method="post" asp-area="Editor" asp-controller="Dashboard" asp-action="AssignReviewer">
+            <div asp-validation-summary="All" class="editor-info-panel mb-3" role="alert"></div>
             <div class="editor-form-grid">
-                <div class="editor-form-field full"><label for="assign-manuscript">Manuscript</label><select class="editor-select" id="assign-manuscript"><option>JLHR-024 · Human Rights Safeguards · sample</option><option>JLHR-017 · Facial Recognition · sample</option></select></div>
-                <div class="editor-form-field full"><label for="assign-reviewer">Reviewer</label><select class="editor-select" id="assign-reviewer"><option>Dr. R. Kim · AI governance · sample</option><option>Prof. M. Laurent · Human rights law · sample</option></select></div>
-                <div class="editor-form-field"><label for="assign-deadline">Review deadline</label><input class="editor-input" id="assign-deadline" type="date" value="2026-12-20" /></div>
-                <div class="editor-form-field"><label for="assign-message">Invitation message preview</label><input class="editor-input" id="assign-message" value="Invitation to review · sample" /></div>
-                <div class="editor-form-field full"><label for="assign-instructions">Review instructions</label><textarea class="editor-textarea" id="assign-instructions">Please provide a confidential, constructive review. Sample text only.</textarea></div>
+                <div class="editor-form-field full">
+                    <label for="submission-id">Manuscript</label>
+                    <select class="editor-select" id="submission-id" name="SubmissionId" required>
+                        <option value="">Select a manuscript under review</option>
+                        @foreach (var manuscript in Model.EligibleSubmissions)
+                        {
+                            <option value="@manuscript.Id" selected="@(Model.Form.SubmissionId == manuscript.Id)">
+                                @manuscript.ReferenceNumber · @manuscript.Title
+                            </option>
+                        }
+                    </select>
+                    @if (Model.EligibleSubmissions.Count == 0)
+                    {
+                        <p class="editor-form-help">No genuine manuscripts are currently under review.</p>
+                    }
+                </div>
+                <div class="editor-form-field">
+                    <label for="reviewer-email">Reviewer account email</label>
+                    <input class="editor-input" id="reviewer-email" name="ReviewerEmail" type="email" maxlength="320" value="@Model.Form.ReviewerEmail" autocomplete="email" required />
+                    <p class="editor-form-help">The account must be active, email-verified, and have the Reviewer role.</p>
+                </div>
+                <div class="editor-form-field">
+                    <label for="review-deadline">Review deadline</label>
+                    <input class="editor-input" id="review-deadline" name="Deadline" type="date" value="@Model.Form.Deadline?.ToString("yyyy-MM-dd")" required />
+                </div>
+                <fieldset class="editor-fieldset editor-form-field full">
+                    <legend class="editor-label">Confidentiality check</legend>
+                    <label>
+                        <input type="checkbox" name="AnonymizationConfirmed" value="true" checked="@Model.Form.AnonymizationConfirmed" required />
+                        I have confirmed the manuscript file is anonymized for peer review.
+                    </label>
+                    <input type="hidden" name="AnonymizationConfirmed" value="false" />
+                    <p class="editor-form-help">The reviewer view omits author names and contact details. Check the uploaded document itself before assigning.</p>
+                </fieldset>
             </div>
-            <div class="editor-warning mt-3">Confirm reviewer independence before any real assignment.</div>
-        </div>
-        <div class="modal-footer"><button type="button" class="editor-button editor-button-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="editor-button" disabled>Assign Reviewer · Preview only</button></div>
-    </div></div>
-</div>
+            <div class="editor-form-actions">
+                <button class="editor-button" type="submit" disabled="@(Model.EligibleSubmissions.Count == 0)">Save assignment</button>
+                <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="Manuscripts">Cancel</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="editor-card mt-3">
+    <div class="editor-card-header">
+        <div><h2>Manuscripts ready for review</h2><p>Only manuscripts in the genuine Under Review stage appear here.</p></div>
+        <span class="editor-preview-label">Live records</span>
+    </div>
+    <div class="editor-card-body">
+        @if (Model.EligibleSubmissions.Count == 0)
+        {
+            <div class="editor-empty-state"><h3>No manuscripts ready for assignment</h3><p>Complete initial screening to move a genuine submission into peer review.</p></div>
+        }
+        else
+        {
+            <div class="editor-table-wrap">
+                <table class="editor-table">
+                    <thead><tr><th>Manuscript</th><th>Research area</th><th>Submitted</th><th>Review status</th></tr></thead>
+                    <tbody>
+                    @foreach (var item in Model.EligibleSubmissions)
+                    {
+                        <tr>
+                            <td><span class="editor-table-id">@item.ReferenceNumber</span><span class="editor-table-title">@item.Title</span></td>
+                            <td>@item.ResearchArea</td>
+                            <td>@item.SubmittedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</td>
+                            <td><a class="editor-row-link" asp-area="Editor" asp-controller="Dashboard" asp-action="ReviewReports" asp-route-id="@item.Id">Manage reviews</a></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</section>

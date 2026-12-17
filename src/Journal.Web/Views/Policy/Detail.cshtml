@@ -1,0 +1,72 @@
+@model Journal.Web.Models.PolicyPageModel
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["MetaDescription"] = Model.Intro;
+}
+
+<section class="policy-page-hero" aria-labelledby="policy-page-title">
+    <div class="container">
+        <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/sitemap#policies">Policies</a><span aria-hidden="true">/</span><span aria-current="page">@Model.Title</span></nav>
+        <p class="page-eyebrow">Journal policy outline</p>
+        <h1 id="policy-page-title">@Model.Title</h1>
+        <p>@Model.Intro</p>
+    </div>
+</section>
+
+<section class="policy-reading-section" aria-label="@Model.Title content">
+    <div class="container policy-reading-layout">
+        <aside class="policy-toc">
+            <p class="page-eyebrow">On this page</p>
+            <nav aria-label="Policy sections">
+                @for (var index = 0; index < Model.Sections.Count; index++)
+                {
+                    <a href="#policy-section-@index">@((index + 1).ToString("00")) · @Model.Sections[index].Title</a>
+                }
+                <a href="#policy-related">Related resources</a>
+            </nav>
+            <div class="policy-status-card"><span aria-hidden="true">!</span><p>Draft outline<br /><strong>Editorial/legal approval required</strong></p></div>
+        </aside>
+
+        <article class="policy-reading-content">
+            <div class="policy-approval-banner" role="note">
+                <strong>Not an adopted journal policy</strong>
+                <p>@(ViewData["PolicyReviewNotice"] as string)</p>
+            </div>
+            <p class="policy-intro">@Model.Intro</p>
+            @for (var index = 0; index < Model.Sections.Count; index++)
+            {
+                var policySection = Model.Sections[index];
+                <section id="policy-section-@index" class="policy-reading-block">
+                    <p class="policy-section-number">SECTION @((index + 1).ToString("00"))</p>
+                    <h2>@policySection.Title</h2>
+                    <p>@policySection.Summary</p>
+                    <div class="policy-approval-detail">
+                        <strong>Content requiring approval</strong>
+                        <ul>
+                            @foreach (var question in policySection.ApprovalQuestions)
+                            {
+                                <li>@question</li>
+                            }
+                        </ul>
+                    </div>
+                </section>
+            }
+            <section id="policy-related" class="policy-related-block">
+                <p class="page-eyebrow">Continue reading</p>
+                <h2>Related journal resources</h2>
+                <div class="policy-related-grid">
+                    @foreach (var link in Model.RelatedPolicies)
+                    {
+                        <a href="@link.Href">@link.Title <span aria-hidden="true">&rarr;</span></a>
+                    }
+                    <a href="/contact">Contact the journal <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </section>
+            <div class="policy-print-row"><span>Policy version and effective date: awaiting approval</span><div><a href="#main-content">Back to top</a><button type="button" data-print-page>Print this page</button></div></div>
+        </article>
+    </div>
+</section>
+
+<section class="policy-contact-band">
+    <div class="container"><div><p class="page-eyebrow">Questions about this draft?</p><h2>Contact the journal before relying on unapproved policy text.</h2></div><a class="button button-light" href="/contact">Contact the journal <span aria-hidden="true">&rarr;</span></a></div>
+</section>

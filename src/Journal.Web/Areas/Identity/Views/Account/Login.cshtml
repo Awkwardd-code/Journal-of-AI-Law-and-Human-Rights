@@ -1,38 +1,88 @@
+@model Journal.Web.Models.LoginAccountViewModel
 @{
     ViewData["Title"] = "Sign in";
+    ViewData["MetaDescription"] = "Sign in to your Journal of AI Law and Human Rights account.";
+    ViewData["AuthSplit"] = true;
+    var loginState = Convert.ToString(ViewData["LoginState"])?.ToLowerInvariant() ?? "";
+    var loginNotice = loginState switch
+    {
+        "google-failed" => "Google sign-in could not be completed. You can try again or use your email and password.",
+        "google-unavailable" => "This Google account is not eligible for sign-in. Contact journal support if you need help.",
+        "google-unverified" => "Google did not confirm a verified email address. Verify the address with Google and try again.",
+        "google-conflict" => "Your Google account is already connected to a journal account. Sign in with that account, or use email recovery or contact support if you cannot access it.",
+        "google-only" => "This account uses Google sign-in. Continue with Google.",
+        "service-unavailable" => "The account service is temporarily unavailable. Try again later.",
+        "password-reset" => "Your password was reset. Sign in with your new password.",
+        "locked" => "Too many unsuccessful attempts. Wait before trying again.",
+        "unavailable" => "This account is currently unavailable.",
+        _ => ""
+    };
 }
+<section class="auth-split" aria-label="Sign in to your journal account">
+    @await Html.PartialAsync("_BrandPanel", new Journal.Web.Models.AuthBrandPanelModel(
+        "Journal account",
+        "Welcome back to your research community.",
+        "Access one shared account experience for journal readers, authors, reviewers, and editors.",
+        "/images/topic-digital-rights.svg",
+        "Illustration representing digital rights and legal research"))
+    <div class="auth-form-panel">
+        <section class="auth-card" aria-labelledby="login-title">
+            <p class="auth-form-eyebrow">Your journal workspace</p>
+            <h1 id="login-title">Sign in</h1>
+            <p class="auth-intro">Continue to your account to manage scholarly work and explore journal resources.</p>
+            @if (!string.IsNullOrWhiteSpace(loginNotice))
+            {
+                <div class="auth-alert auth-alert-info" role="status">@loginNotice</div>
+            }
 
-<section class="identity-card">
-    <p class="identity-eyebrow">Journal account</p>
-    <h1>Sign in</h1>
-    <p class="identity-intro">Sign-in screens are prepared for a future authentication release.</p>
+            <form class="auth-form" asp-area="Identity" asp-controller="Account" asp-action="Login" method="post" data-auth-form="login" autocomplete="on">
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div class="auth-field-stack">
+                    <label for="login-email">Email address <span class="auth-required" aria-hidden="true">*</span></label>
+                    <input class="auth-input" id="login-email" name="Email" type="email" autocomplete="username" required maxlength="254" placeholder="name@institution.edu" />
+                </div>
+                <div class="auth-field-stack">
+                    <label for="login-password">Password <span class="auth-required" aria-hidden="true">*</span></label>
+                    <div class="auth-password-control">
+                        <input class="auth-input" id="login-password" name="Password" type="password" autocomplete="current-password" required />
+                        <button class="auth-password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false">Show</button>
+                    </div>
+                </div>
+                <div class="auth-form-meta"><span>Secure session lasts up to seven days.</span><a asp-area="Identity" asp-controller="Account" asp-action="ForgotPassword">Forgot password?</a></div>
+                <p class="auth-status-error" data-auth-validation-feedback role="alert" hidden></p>
+                <button class="auth-button" type="submit">Sign In <span aria-hidden="true">&rarr;</span></button>
+                <p class="auth-inline-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p>
+            </form>
 
-    <form class="identity-form">
-        <div>
-            <label class="form-label" for="login-email">Email address</label>
-            <input class="form-control" id="login-email" type="email" autocomplete="email" placeholder="name@example.com" />
-        </div>
-        <div>
-            <label class="form-label" for="login-password">Password</label>
-            <input class="form-control" id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" />
-        </div>
-        <div class="identity-form-meta">
-            <label><input type="checkbox" /> Remember me</label>
-            <a asp-area="Identity" asp-controller="Account" asp-action="ForgotPassword">Forgot password?</a>
-        </div>
-        <button class="btn" type="button" disabled>Sign in (coming soon)</button>
-    </form>
+            <div class="auth-or-divider"><span>or</span></div>
+            @if (ViewData["GoogleLoginEnabled"] is true)
+            {
+                <form asp-area="Identity" asp-controller="Account" asp-action="ExternalLogin" method="post">
+                    <input type="hidden" name="provider" value="Google" />
+                    <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+                    <button class="auth-secondary-button auth-google-button" type="submit">
+                        <span class="auth-google-mark" aria-hidden="true">G</span>
+                        Continue with Google
+                    </button>
+                </form>
+            }
+            else
+            {
+                <button class="auth-secondary-button auth-google-button" type="button" disabled>
+                    <span class="auth-google-mark" aria-hidden="true">G</span>
+                    Continue with Google
+                </button>
+                <p class="auth-field-hint">Google sign-in is unavailable until it is configured for this site.</p>
+            }
 
-    <div class="identity-links">
-        <span>New to the journal?</span>
-        <a asp-area="Identity" asp-controller="Account" asp-action="Register">Create an account</a>
-    </div>
-
-    <div class="identity-preview-links">
-        <p>Workspace previews (authentication is not connected)</p>
-        <div class="identity-links">
-            <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin workspace</a>
-            <a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Index">Reviewer workspace</a>
-        </div>
+            <div class="auth-link-row"><span>New to the journal?</span><a asp-area="Identity" asp-controller="Account" asp-action="Register">Create an account</a></div>
+            <hr class="auth-divider" />
+            <nav class="auth-resource-links" aria-label="Author resources">
+                <a href="/guidelines">Author Guidelines</a>
+                <a href="/submissions">Submit Manuscript</a>
+                <a asp-area="Author" asp-controller="Dashboard" asp-action="Index">Author dashboard (role required)</a>
+                <a asp-area="Identity" asp-controller="Account" asp-action="EditorAccess">Editor access</a>
+            </nav>
+        </section>
     </div>
 </section>

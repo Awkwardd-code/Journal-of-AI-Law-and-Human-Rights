@@ -2,6 +2,11 @@
     var activeItem = Convert.ToString(ViewData["ActiveDashboardItem"]);
     var pageTitle = Convert.ToString(ViewData["Title"]) ?? "Dashboard";
     var path = Context.Request.Path.Value ?? "/";
+    var isLiveProfile = Convert.ToBoolean(ViewData["IsLiveProfile"] ?? false);
+    var currentName = Context.User.Identity?.Name ?? "Journal member";
+    var currentEmail = Context.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value ?? "";
+    var currentProfileImage = Context.User.FindFirst(Journal.Web.Security.AuthClaims.ProfileImageUrl)?.Value;
+    var currentInitial = currentName.Length > 0 ? currentName.Substring(0, 1).ToUpperInvariant() : "J";
 }
 <!DOCTYPE html>
 <html lang="en">
@@ -13,6 +18,7 @@
     <link rel="icon" type="image/svg+xml" href="~/images/journal-mark.svg" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/author-dashboard.css" />
+    <link rel="stylesheet" href="~/css/workspace-profile.css" />
 </head>
 <body class="author-dashboard">
     <div class="author-shell">
@@ -62,7 +68,7 @@
 
                 <p class="author-nav-heading">Account</p>
                 <ul class="author-nav-list">
-                    <li><a class="author-nav-link @(activeItem == "My Profile" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="Profile">@await Html.PartialAsync("_DashboardIcon", "M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8")<span>My Profile</span></a></li>
+                    <li><a class="author-nav-link @(activeItem == "My Profile" ? "active" : "")" asp-area="Identity" asp-controller="Account" asp-action="Profile" asp-route-workspace="Author">@await Html.PartialAsync("_DashboardIcon", "M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8")<span>My Profile</span></a></li>
                     <li><a class="author-nav-link @(activeItem == "Academic Information" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="AcademicInformation">@await Html.PartialAsync("_DashboardIcon", "M3 9 12 4l9 5-9 5zM6 11v5c3 2 9 2 12 0v-5m3-2v7")<span>Academic Information</span></a></li>
                     <li><a class="author-nav-link @(activeItem == "Settings" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="Settings">@await Html.PartialAsync("_DashboardIcon", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0-5v2m0 14v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M3 12h2m14 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4")<span>Settings</span></a></li>
                     <li><a class="author-nav-link @(activeItem == "Help & Support" ? "active" : "")" asp-area="Author" asp-controller="Dashboard" asp-action="Help">@await Html.PartialAsync("_DashboardIcon", "M9 9a3 3 0 1 1 5 2c-1.2.9-2 1.4-2 3m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z")<span>Help &amp; Support</span></a></li>
@@ -70,14 +76,23 @@
             </nav>
 
             <div class="author-sidebar-account">
-                <div class="author-avatar author-avatar-small">DA</div>
+                @if (!string.IsNullOrWhiteSpace(currentProfileImage))
+                {
+                    <img class="author-avatar author-avatar-small workspace-user-image" src="@currentProfileImage" alt="" />
+                }
+                else
+                {
+                    <div class="author-avatar author-avatar-small">@currentInitial</div>
+                }
                 <div class="author-sidebar-account-copy">
-                    <strong>Demo Author</strong>
-                    <span>Preview account</span>
+                    <strong>@currentName</strong>
+                    <span>Author account</span>
                 </div>
-                <a asp-area="Identity" asp-controller="Account" asp-action="Login" aria-label="Go to sign in" class="author-signout-link">
-                    @await Html.PartialAsync("_DashboardIcon", "M10 17l5-5-5-5m5 5H3m12-8h5v16h-5")
-                </a>
+                <form asp-area="Identity" asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" aria-label="Sign out" class="author-signout-link">
+                        @await Html.PartialAsync("_DashboardIcon", "M10 17l5-5-5-5m5 5H3m12-8h5v16h-5")
+                    </button>
+                </form>
             </div>
         </aside>
 
@@ -116,28 +131,53 @@
                     <div class="dropdown">
                         <button class="author-user-menu dropdown-toggle" type="button" data-bs-toggle="dropdown"
                                 aria-expanded="false">
-                            <span class="author-avatar">DA</span>
-                            <span class="author-user-menu-copy"><strong>Demo Author</strong><small>Author</small></span>
+                            @if (!string.IsNullOrWhiteSpace(currentProfileImage))
+                            {
+                                <img class="author-avatar workspace-user-image" src="@currentProfileImage" alt="" />
+                            }
+                            else
+                            {
+                                <span class="author-avatar">@currentInitial</span>
+                            }
+                            <span class="author-user-menu-copy"><strong>@currentName</strong><small>Author</small></span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end author-user-dropdown">
-                            <li><a class="dropdown-item" asp-area="Author" asp-controller="Dashboard" asp-action="Profile">My profile</a></li>
+                            <li><a class="dropdown-item" asp-area="Identity" asp-controller="Account" asp-action="Profile" asp-route-workspace="Author">My profile</a></li>
+                            <li><a class="dropdown-item" asp-area="Identity" asp-controller="Account" asp-action="Manage">Account settings</a></li>
+                            <li><a class="dropdown-item" asp-area="Author" asp-controller="Dashboard" asp-action="Index">My dashboard</a></li>
+                            <li><a class="dropdown-item" asp-area="Author" asp-controller="Dashboard" asp-action="Manuscripts">My submissions</a></li>
+                            <li><a class="dropdown-item" asp-area="Author" asp-controller="Dashboard" asp-action="SavedArticles">Saved articles</a></li>
+                            <li><a class="dropdown-item" asp-area="Author" asp-controller="Dashboard" asp-action="ReadingHistory">Reading history</a></li>
+                            <li><a class="dropdown-item" asp-area="Author" asp-controller="Dashboard" asp-action="Notifications">Notifications</a></li>
                             <li><a class="dropdown-item" asp-area="Author" asp-controller="Dashboard" asp-action="Settings">Settings</a></li>
+                            <li><a class="dropdown-item" asp-area="Identity" asp-controller="Account" asp-action="Manage" asp-route-section="security">Security settings</a></li>
+                            @if (!string.IsNullOrWhiteSpace(currentEmail))
+                            {
+                                <li><span class="dropdown-item-text small text-muted">@currentEmail</span></li>
+                            }
                             <li><hr class="dropdown-divider" /></li>
-                            <li><a class="dropdown-item" asp-area="Identity" asp-controller="Account" asp-action="Login">Sign-in preview</a></li>
+                            <li>
+                                <form asp-area="Identity" asp-controller="Account" asp-action="Logout" method="post">
+                                    <button class="dropdown-item" type="submit">Sign out</button>
+                                </form>
+                            </li>
                         </ul>
                     </div>
                 </div>
             </header>
 
             <main class="author-content" id="main-content">
-                <div class="preview-banner">
-                    <span class="preview-banner-dot" aria-hidden="true"></span>
-                    <span><strong>Design preview</strong> — all account details, records, charts, and notices shown here are illustrative samples.</span>
-                </div>
+                @if (!isLiveProfile)
+                {
+                    <div class="preview-banner">
+                        <span class="preview-banner-dot" aria-hidden="true"></span>
+                        <span><strong>Design preview</strong> — all account details, records, charts, and notices shown here are illustrative samples.</span>
+                    </div>
+                }
                 @RenderBody()
                 <footer class="author-footer">
                     <span>&copy; @DateTime.UtcNow.Year Journal of AI Law and Human Rights</span>
-                    <span>Author Portal <span aria-hidden="true">·</span> Preview interface</span>
+                    <span>Author Portal @(isLiveProfile ? "· Journal account" : "· Preview interface")</span>
                 </footer>
             </main>
         </div>

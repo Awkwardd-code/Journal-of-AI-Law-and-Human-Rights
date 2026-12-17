@@ -9,8 +9,8 @@ public sealed class MongoDbContext
     {
         Settings = options.Value;
         var clientSettings = MongoClientSettings.FromConnectionString(Settings.ConnectionString);
-        clientSettings.ServerSelectionTimeout = TimeSpan.FromSeconds(1);
-        clientSettings.ConnectTimeout = TimeSpan.FromSeconds(1);
+        clientSettings.ServerSelectionTimeout = TimeSpan.FromSeconds(Settings.ServerSelectionTimeoutSeconds);
+        clientSettings.ConnectTimeout = TimeSpan.FromSeconds(Settings.ConnectTimeoutSeconds);
         Client = new MongoClient(clientSettings);
         Database = Client.GetDatabase(Settings.DatabaseName);
     }

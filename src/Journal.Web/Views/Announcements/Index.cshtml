@@ -1,0 +1,43 @@
+@{
+    ViewData["Title"] = "Journal Announcements";
+    ViewData["MetaDescription"] = "Official calls, journal news, and publication updates from the Journal of AI Law and Human Rights.";
+
+    var categories = new[]
+    {
+        ("Calls for Papers", "/call-for-papers", "Submission opportunities and confirmed themes."),
+        ("Journal News", "#announcements-latest", "News published through the journal's official channels."),
+        ("Publication Updates", "/current-issue", "Updates about published issues and articles."),
+        ("Editorial Announcements", "/editorial-board", "Confirmed information from the journal's editorial team."),
+        ("Events and Opportunities", "/contact", "Ask about events or opportunities not listed here.")
+    };
+}
+
+<section class="announcements-hero" aria-labelledby="announcements-title">
+    <div class="container"><nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Announcements</span></nav><div class="announcements-hero-grid"><div><p class="page-eyebrow">From the journal</p><h1 id="announcements-title">Journal Announcements</h1><p>Official calls, journal news, and publication updates will be shared here when confirmed.</p><a class="button button-primary" href="#announcements-latest">Browse announcements <span aria-hidden="true">&darr;</span></a></div><img src="/images/topic-environmental-law.svg" alt="" /></div></div>
+</section>
+
+<section id="announcements-latest" class="announcements-list-section section-shell" aria-labelledby="announcements-latest-title">
+    <div class="container">
+        <div class="section-heading-row"><div><p class="page-eyebrow">Latest updates</p><h2 id="announcements-latest-title">Recent announcements</h2></div><span class="archive-result-count">No announcement feed is connected</span></div>
+        <div class="announcement-empty-state"><span aria-hidden="true">i</span><div><h3>No announcements have been published here yet</h3><p>This website does not currently have an announcement content feed. No dates, events, calls, or journal news have been invented for this page.</p><a href="/call-for-papers">Check current calls for papers <span aria-hidden="true">&rarr;</span></a></div></div>
+    </div>
+</section>
+
+<section class="announcement-categories-section" aria-labelledby="announcement-categories-title">
+    <div class="container"><div class="section-heading-row"><div><p class="page-eyebrow">Explore by category</p><h2 id="announcement-categories-title">Journal updates</h2></div></div>
+        <div class="announcement-category-grid">
+            @foreach (var category in categories)
+            {
+                <a href="@category.Item2"><span class="announcement-category-mark" aria-hidden="true">↗</span><h3>@category.Item1</h3><p>@category.Item3</p><span class="text-link">Explore <span aria-hidden="true">&rarr;</span></span></a>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="featured-announcement-section" aria-labelledby="featured-announcement-title">
+    <div class="container featured-announcement-card"><img src="/images/current-issue-cover.svg" alt="" loading="lazy" /><div><p class="page-eyebrow">Featured update</p><h2 id="featured-announcement-title">Featured announcements will appear when officially published.</h2><p>No featured announcement is available yet. Check the journal's active calls, current issue, and archives for verified publication information.</p><div class="editorial-hero-actions"><a class="button button-primary" href="/current-issue">Current Issue</a><a class="button button-outline" href="/archives">Journal Archives</a></div></div></div>
+</section>
+
+<section class="announcements-related-band">
+    <div class="container"><div><p class="page-eyebrow">Stay connected</p><h2>Find the journal information you need.</h2><p>Browse current publications, author information, or contact the journal for clarification.</p></div><div><a href="/guidelines">Author Guidelines <span aria-hidden="true">&rarr;</span></a><a href="/contact">Contact <span aria-hidden="true">&rarr;</span></a></div></div>
+</section>

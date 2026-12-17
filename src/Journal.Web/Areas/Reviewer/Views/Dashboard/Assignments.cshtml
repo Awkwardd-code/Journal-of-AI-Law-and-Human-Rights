@@ -1,0 +1,108 @@
+@model Journal.Web.Models.ReviewerAssignmentsViewModel
+@{
+    var status = Context.Request.Query["status"].ToString();
+    var statuses = new[] { "Invited", "Accepted", "InProgress", "Completed", "Declined" };
+}
+<section>
+    <div class="workspace-page-heading">
+        <div>
+            <p class="workspace-eyebrow">Reviewer Workspace</p>
+            <h1>Review Assignments</h1>
+            <p>Invitations and review work assigned to your account. Author names and contact details are not shown.</p>
+        </div>
+    </div>
+
+    @if (ViewData["DataError"] is string error)
+    {
+        <div class="workspace-notice" role="alert">@error</div>
+    }
+    @if (TempData["Error"] is string actionError)
+    {
+        <div class="workspace-notice" role="alert">@actionError</div>
+    }
+    @if (TempData["Success"] is string success)
+    {
+        <div class="workspace-notice" role="status">@success</div>
+    }
+
+    <section class="workspace-card">
+        <form method="get" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments" class="workspace-filter-row">
+            <label for="review-status">Assignment status</label>
+            <select id="review-status" name="status" class="form-select">
+                <option value="">All assignments</option>
+                @foreach (var value in statuses)
+                {
+                    <option value="@value" selected="@(status == value)">@value</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-outline-primary">Filter</button>
+        </form>
+
+        @if (Model.Page.Items.Count == 0)
+        {
+            <div class="workspace-empty-state">
+                <h2>No review assignments</h2>
+                <p>Invitations and active reviews assigned to your account will appear here.</p>
+            </div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table align-middle">
+                    <thead><tr><th>Manuscript</th><th>Research area</th><th>Deadline</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                    @foreach (var item in Model.Page.Items)
+                    {
+                        <tr>
+                            <td><span class="workspace-eyebrow">@item.ReferenceNumber</span><strong class="d-block">@item.Title</strong></td>
+                            <td>@item.ResearchArea</td>
+                            <td><time datetime="@item.DeadlineUtc.ToString("O")">@item.DeadlineUtc.ToLocalTime().ToString("dd MMM yyyy")</time></td>
+                            <td>@item.AssignmentStatus</td>
+                            <td>
+                                @if (item.AssignmentStatus == "Invited")
+                                {
+                                    <div class="d-flex flex-wrap gap-2">
+                                        <form method="post" asp-area="Reviewer" asp-controller="Dashboard" asp-action="AcceptInvitation">
+                                            <input type="hidden" name="id" value="@item.SubmissionId" />
+                                            <button class="btn btn-primary btn-sm" type="submit">Accept</button>
+                                        </form>
+                                        <form method="post" asp-area="Reviewer" asp-controller="Dashboard" asp-action="DeclineInvitation">
+                                            <input type="hidden" name="id" value="@item.SubmissionId" />
+                                            <button class="btn btn-outline-secondary btn-sm" type="submit">Decline</button>
+                                        </form>
+                                    </div>
+                                }
+                                else if (item.AssignmentStatus is "Accepted" or "InProgress" or "Completed")
+                                {
+                                    <a class="btn btn-outline-primary btn-sm" asp-area="Reviewer" asp-controller="Dashboard" asp-action="Review" asp-route-id="@item.SubmissionId">
+                                        @(item.AssignmentStatus == "Completed" ? "View review" : "Continue review")
+                                    </a>
+                                    <a class="btn btn-link btn-sm" asp-area="Reviewer" asp-controller="Dashboard" asp-action="DownloadManuscript" asp-route-id="@item.SubmissionId">Download file</a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No action required</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+            <div class="workspace-table-footer">
+                <span>Showing @Model.Page.Items.Count of @Model.Page.TotalCount assignments</span>
+                <nav aria-label="Assignment pages" class="workspace-pagination">
+                    @if (Model.PageNumber > 1)
+                    {
+                        <a asp-route-status="@status" asp-route-page="@(Model.PageNumber - 1)">Previous</a>
+                    }
+                    <span>Page @Model.PageNumber of @Model.TotalPages</span>
+                    @if (Model.PageNumber < Model.TotalPages)
+                    {
+                        <a asp-route-status="@status" asp-route-page="@(Model.PageNumber + 1)">Next</a>
+                    }
+                </nav>
+            </div>
+        }
+    </section>
+</section>

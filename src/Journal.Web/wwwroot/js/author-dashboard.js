@@ -43,12 +43,25 @@ document.querySelectorAll("[data-author-wizard]").forEach((wizard) => {
         button.addEventListener("click", () => showStep(Number(button.dataset.wizardGo)));
     });
 
+    wizard.addEventListener("submit", (event) => {
+        for (let index = 0; index < panels.length; index += 1) {
+            const invalidControl = panels[index].querySelector(":invalid");
+            if (invalidControl) {
+                event.preventDefault();
+                showStep(index);
+                invalidControl.focus();
+                invalidControl.reportValidity();
+                return;
+            }
+        }
+    });
+
     const fileInput = wizard.querySelector("[data-manuscript-file]");
     const fileName = wizard.querySelector("[data-manuscript-file-name]");
     if (fileInput && fileName) {
         fileInput.addEventListener("change", () => {
             fileName.textContent = fileInput.files.length
-                ? `Selected for preview: ${fileInput.files[0].name}`
+                ? `Selected: ${fileInput.files[0].name}`
                 : "No file selected";
         });
     }

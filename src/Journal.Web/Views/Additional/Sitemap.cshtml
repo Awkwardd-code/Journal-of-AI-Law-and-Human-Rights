@@ -1,0 +1,18 @@
+@{
+    ViewData["Title"] = "Sitemap";
+    ViewData["MetaDescription"] = "Browse the public pages and resources of the Journal of AI Law and Human Rights.";
+    var groups = new[]
+    {
+        ("Main navigation", new[] { ("Home", "/"), ("Current Issue", "/current-issue"), ("Journal Archives", "/archives"), ("Articles", "/articles"), ("Announcements", "/announcements") }),
+        ("Authors and journal resources", new[] { ("About the Journal", "/about"), ("Resources for Authors", "/authors"), ("Authors Directory", "/authors/directory"), ("Author Guidelines", "/guidelines"), ("Call for Papers", "/call-for-papers"), ("Author Submission Information", "/submissions"), ("Editorial Board", "/editorial-board"), ("Abstracting and Indexing", "/indexing"), ("Announcements", "/announcements") }),
+        ("Policies and contact", new[] { ("Terms and Conditions", "/terms"), ("Privacy Policy", "/privacy"), ("Publication Ethics", "/ethics"), ("Peer Review Policy", "/peer-review"), ("Open Access Policy", "/open-access"), ("Copyright and Licensing", "/copyright"), ("Plagiarism and Research Integrity", "/plagiarism"), ("Research Ethics", "/research-ethics"), ("AI Use and Disclosure", "/ai-use"), ("Corrections and Retractions", "/corrections"), ("Disclaimer", "/disclaimer"), ("Accessibility Statement", "/accessibility"), ("Frequently Asked Questions", "/faq"), ("Reviewer Information", "/reviewers/apply"), ("Contact", "/contact") })
+    };
+}
+<section class="additional-hero sitemap-hero" aria-labelledby="sitemap-title"><div class="container"><nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Sitemap</span></nav><p class="page-eyebrow">Find your way</p><h1 id="sitemap-title">Website Sitemap</h1><p>Browse the public pages and resources of the Journal of AI Law and Human Rights.</p></div></section>
+<section class="sitemap-content-section"><div class="container sitemap-grid">
+    @foreach (var group in groups)
+    {
+        <section class="sitemap-group" id="@(group.Item1 == "Policies and contact" ? "policies" : null)"><p class="page-eyebrow">Journal pages</p><h2>@group.Item1</h2><ul>@foreach (var link in group.Item2) { <li><a href="@link.Item2">@link.Item1 <span aria-hidden="true">&rarr;</span></a></li> }</ul></section>
+    }
+</div></section>
+<section class="additional-cta-section"><div class="container"><div><p class="page-eyebrow">Need help finding something?</p><h2>Contact the journal.</h2><p>Some services are not yet available; their pages explain current limitations.</p></div><a class="button button-primary" href="/contact">Contact us <span aria-hidden="true">&rarr;</span></a></div></section>

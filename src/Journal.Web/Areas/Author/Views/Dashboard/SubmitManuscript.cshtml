@@ -1,8 +1,11 @@
+@model Journal.Web.Models.ManuscriptSubmissionFormModel
 <section class="author-page-heading">
-    <div><p class="author-eyebrow">My Research</p><h1>Submit Manuscript</h1><p>Preview of a guided submission experience. No information is stored or submitted.</p></div>
+    <div><p class="author-eyebrow">My Research</p><h1>Submit Manuscript</h1><p>Complete the submission details and attach the manuscript for editorial screening.</p></div>
 </section>
 
-<div data-author-wizard>
+<form method="post" enctype="multipart/form-data" asp-area="Author" asp-controller="Dashboard" asp-action="SubmitManuscript" data-author-wizard>
+    @Html.AntiForgeryToken()
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
     <div class="author-stepper" aria-label="Submission steps">
         <div class="author-step active" data-wizard-step="0"><span class="author-step-number">1</span><span class="author-step-label">Article Information</span></div>
         <div class="author-step" data-wizard-step="1"><span class="author-step-number">2</span><span class="author-step-label">Author Information</span></div>
@@ -12,64 +15,61 @@
     </div>
 
     <section class="author-card">
-        <div class="author-card-header"><div><h2>Submission details</h2><p data-wizard-progress>Step 1 of 5</p></div><span class="author-preview-chip">Not connected</span></div>
+        <div class="author-card-header"><div><h2>Submission details</h2><p data-wizard-progress>Step 1 of 5</p></div><span class="author-preview-chip">Secure submission</span></div>
         <div class="author-card-body">
             <section class="author-wizard-panel" data-wizard-panel="0">
                 <div class="author-form-grid">
-                    <div class="author-form-field full"><label for="manuscript-title">Manuscript Title</label><input class="author-form-control" id="manuscript-title" placeholder="Enter your research title" /></div>
-                    <div class="author-form-field full"><label for="manuscript-abstract">Abstract</label><textarea class="author-form-textarea" id="manuscript-abstract" placeholder="Provide a concise summary of your research"></textarea><span class="author-form-help">Abstract word limits will be confirmed in the official author instructions.</span></div>
-                    <div class="author-form-field"><label for="manuscript-keywords">Keywords</label><input class="author-form-control" id="manuscript-keywords" placeholder="Add keywords separated by commas" /></div>
-                    <div class="author-form-field"><label for="article-type">Article Type</label><select class="author-form-select" id="article-type"><option value="">Select an article type</option><option>Research Article</option><option>Review Article</option><option>Case Comment</option></select></div>
-                    <div class="author-form-field"><label for="research-area">Research Area</label><select class="author-form-select" id="research-area"><option value="">Select a research area</option><option>AI Governance</option><option>Human Rights</option><option>Digital Regulation</option><option>Data Protection</option></select></div>
-                    <div class="author-form-field"><label for="funding-info">Funding Information</label><input class="author-form-control" id="funding-info" placeholder="Funding body (if applicable)" /></div>
+                    <div class="author-form-field full"><label asp-for="Title">Manuscript Title</label><input asp-for="Title" class="author-form-control" placeholder="Enter your research title" required /></div>
+                    <div class="author-form-field full"><label asp-for="Abstract">Abstract</label><textarea asp-for="Abstract" class="author-form-textarea" placeholder="Provide a concise summary of your research" required></textarea><span class="author-form-help">100–12,000 characters.</span></div>
+                    <div class="author-form-field"><label asp-for="Keywords">Keywords</label><input asp-for="Keywords" class="author-form-control" placeholder="Add keywords separated by commas" required /></div>
+                    <div class="author-form-field"><label asp-for="ArticleType">Article Type</label><select asp-for="ArticleType" class="author-form-select" required><option value="">Select an article type</option><option>Research Article</option><option>Review Article</option><option>Case Comment</option><option>Commentary</option></select></div>
+                    <div class="author-form-field"><label asp-for="ResearchArea">Research Area</label><select asp-for="ResearchArea" class="author-form-select" required><option value="">Select a research area</option><option>AI Governance</option><option>Human Rights</option><option>Digital Regulation</option><option>Data Protection</option><option>Evidence Law</option><option>Environmental Law</option></select></div>
+                    <div class="author-form-field"><label asp-for="FundingInformation">Funding Information</label><input asp-for="FundingInformation" class="author-form-control" placeholder="Funding body (if applicable)" /></div>
                 </div>
             </section>
 
             <section class="author-wizard-panel" data-wizard-panel="1" hidden>
                 <div class="author-form-grid">
-                    <div class="author-form-field"><label for="author-name">Full Name</label><input class="author-form-control" id="author-name" placeholder="Your full name" /></div>
-                    <div class="author-form-field"><label for="author-email">Email</label><input class="author-form-control" id="author-email" type="email" placeholder="name@example.org" /></div>
-                    <div class="author-form-field"><label for="author-institution">Institutional Affiliation</label><input class="author-form-control" id="author-institution" placeholder="University or organization" /></div>
-                    <div class="author-form-field"><label for="author-department">Department</label><input class="author-form-control" id="author-department" placeholder="Department or faculty" /></div>
-                    <div class="author-form-field"><label for="author-country">Country</label><select class="author-form-select" id="author-country"><option value="">Select country</option><option>Other / not specified</option></select></div>
-                    <div class="author-form-field"><label for="author-orcid">ORCID iD <span class="author-form-help">(optional)</span></label><input class="author-form-control" id="author-orcid" placeholder="0000-0000-0000-0000" /></div>
-                    <div class="author-form-field full"><label class="author-switch"><input type="checkbox" /> This is the corresponding author</label></div>
+                    <div class="author-form-field"><label>Corresponding Author</label><input class="author-form-control" value="@ViewData["AccountName"]" readonly /></div>
+                    <div class="author-form-field"><label>Account Email</label><input class="author-form-control" value="@ViewData["AccountEmail"]" readonly /></div>
+                    <div class="author-form-field full"><label asp-for="CoAuthors">Co-authors and affiliations</label><textarea asp-for="CoAuthors" class="author-form-textarea" placeholder="Enter co-author names and affiliations, if applicable"></textarea></div>
+                    <p class="author-form-help full">The corresponding author identity is taken from your signed-in account and cannot be changed in this form.</p>
                 </div>
             </section>
 
             <section class="author-wizard-panel" data-wizard-panel="2" hidden>
                 <div class="author-form-field">
-                    <label for="manuscript-file">Manuscript file</label>
-                    <label class="author-upload-zone" for="manuscript-file">
+                    <label asp-for="ManuscriptFile">Manuscript file</label>
+                    <label class="author-upload-zone" for="ManuscriptFile">
                         @await Html.PartialAsync("_DashboardIcon", "M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4")
                         <strong>Choose a manuscript file</strong>
-                        <span>Upload requirements and file-size limits will be published in the official author instructions.<br /><span data-manuscript-file-name>No file selected · preview only</span></span>
+                        <span>PDF, DOC, or DOCX · maximum 20 MB.<br /><span data-manuscript-file-name>No file selected</span></span>
                     </label>
-                    <input class="visually-hidden" id="manuscript-file" type="file" data-manuscript-file accept=".doc,.docx,.pdf" />
+                    <input asp-for="ManuscriptFile" class="visually-hidden" type="file" data-manuscript-file accept=".doc,.docx,.pdf" required />
+                    <span asp-validation-for="ManuscriptFile" class="text-danger"></span>
                 </div>
-                <div class="mt-3"><span class="author-form-help">Upload progress and file storage are not connected in this preview.</span></div>
             </section>
 
             <section class="author-wizard-panel" data-wizard-panel="3" hidden>
                 <div class="author-form-grid">
-                    <div class="author-form-field full"><label for="cover-letter">Cover Letter</label><input class="author-form-control" id="cover-letter" type="file" /></div>
-                    <div class="author-form-field full"><label for="conflict-file">Conflict of Interest Declaration</label><input class="author-form-control" id="conflict-file" type="file" /></div>
-                    <div class="author-form-field full"><label for="ethics-file">Ethical Approval (if applicable)</label><input class="author-form-control" id="ethics-file" type="file" /></div>
-                    <div class="author-form-field full"><label for="supplementary-file">Supplementary Materials (optional)</label><input class="author-form-control" id="supplementary-file" type="file" multiple /></div>
+                    <div class="author-form-field full"><label>Supporting documents</label><p class="author-form-help">No supporting-document upload is configured yet. Add any required supporting material after contacting the editorial team.</p></div>
                 </div>
-                <p class="author-preview-note">Additional document requirements may vary by article type and will be specified before submissions open.</p>
             </section>
 
             <section class="author-wizard-panel" data-wizard-panel="4" hidden>
                 <h3 class="author-form-label">Review and declarations</h3>
-                <p class="author-preview-note mb-3">A live summary will be shown here once submission processing is implemented.</p>
+                <p class="author-preview-note mb-3">Submitting creates a private manuscript record visible to you and the editorial workspace. Your file is stored outside the public web directory.</p>
                 <div class="author-declaration-list">
-                    <label class="author-declaration"><input type="checkbox" /> I confirm that this work is original and is not under consideration elsewhere.</label>
-                    <label class="author-declaration"><input type="checkbox" /> All authors have reviewed and approved the submitted manuscript.</label>
-                    <label class="author-declaration"><input type="checkbox" /> Funding and relevant conflicts of interest have been disclosed.</label>
-                    <label class="author-declaration"><input type="checkbox" /> I have reviewed the journal's submission and ethics requirements.</label>
+                    <label class="author-declaration"><input asp-for="OriginalityConfirmed" /> I confirm that this work is original and is not under consideration elsewhere.</label>
+                    <span asp-validation-for="OriginalityConfirmed" class="text-danger"></span>
+                    <label class="author-declaration"><input asp-for="AllAuthorsConfirmed" /> All authors have reviewed and approved this submission.</label>
+                    <span asp-validation-for="AllAuthorsConfirmed" class="text-danger"></span>
+                    <label class="author-declaration"><input asp-for="DisclosuresConfirmed" /> Funding and relevant conflicts of interest have been disclosed.</label>
+                    <span asp-validation-for="DisclosuresConfirmed" class="text-danger"></span>
+                    <label class="author-declaration"><input asp-for="RequirementsConfirmed" /> I have reviewed the journal's submission and ethics requirements.</label>
+                    <span asp-validation-for="RequirementsConfirmed" class="text-danger"></span>
                 </div>
-                <div class="author-wizard-actions"><button type="button" class="author-button author-button-secondary" data-wizard-back>Back</button><button type="button" class="author-button" disabled>Submit Manuscript · Preview only</button></div>
+                <div class="author-wizard-actions"><button type="button" class="author-button author-button-secondary" data-wizard-back>Back</button><button type="submit" class="author-button">Submit Manuscript</button></div>
             </section>
 
             <div class="author-wizard-actions" data-wizard-navigation>
@@ -78,4 +78,4 @@
             </div>
         </div>
     </section>
-</div>
+</form>

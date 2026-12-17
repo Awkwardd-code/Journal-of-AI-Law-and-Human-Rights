@@ -1,0 +1,231 @@
+@model Journal.Web.Models.ManageAccountViewModel
+@{
+    ViewData["Title"] = "Manage account";
+    ViewData["MetaDescription"] = "Manage your journal account, profile, preferences, and security.";
+    var sections = new[]
+    {
+        ("general", "General", "◈"),
+        ("profile", "Profile", "◎"),
+        ("notifications", "Notifications", "♧"),
+        ("privacy", "Privacy", "◇"),
+        ("security", "Security", "⌑"),
+        ("danger", "Danger Zone", "△")
+    };
+    var displayName = $"{Model.Profile.FirstName} {Model.Profile.LastName}".Trim();
+}
+<section class="auth-settings-wrap">
+    <header class="auth-settings-header">
+        <div>
+            <p class="auth-form-eyebrow">JOURNAL ACCOUNT</p>
+            <h1>Account settings</h1>
+            <p>Manage your profile, preferences, and account security.</p>
+        </div>
+        <a class="auth-settings-back" href="/">Back to journal <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <div class="auth-settings-layout">
+        <nav class="auth-settings-nav" aria-label="Account settings sections">
+            <p class="auth-settings-nav-label">SETTINGS</p>
+            @foreach (var navItem in sections)
+            {
+                <a class="auth-settings-nav-link @(Model.Section == navItem.Item1 ? "is-active" : "")"
+                   asp-area="Identity" asp-controller="Account" asp-action="Manage"
+                   asp-route-section="@navItem.Item1" aria-current="@(Model.Section == navItem.Item1 ? "page" : null)">
+                    <span class="auth-settings-nav-icon" aria-hidden="true">@navItem.Item3</span>
+                    <span>@navItem.Item2</span>
+                    @if (navItem.Item1 == "danger")
+                    {
+                        <span class="auth-settings-nav-alert" aria-label="Sensitive settings">!</span>
+                    }
+                </a>
+            }
+            <div class="auth-settings-nav-account">
+                <span class="auth-settings-avatar" aria-hidden="true">@(displayName.Length > 0 ? displayName[..1].ToUpperInvariant() : "J")</span>
+                <span><strong>@(displayName.Length > 0 ? displayName : "Journal member")</strong><small>@Model.Role</small></span>
+            </div>
+        </nav>
+
+        <div class="auth-settings-content">
+            @if (Model.Section == "general")
+            {
+                <section class="auth-settings-card" aria-labelledby="account-overview-title">
+                    <div class="auth-settings-card-heading">
+                        <div><h3 id="account-overview-title">Account information</h3><p>These details identify your journal account.</p></div>
+                        <span class="auth-settings-card-icon" aria-hidden="true">◈</span>
+                    </div>
+                    <form class="auth-form auth-settings-profile-form" asp-area="Identity" asp-controller="Account" asp-action="UpdateProfile" method="post" data-auth-form="profile">
+                        <div class="auth-field-grid">
+                            <div class="auth-field">
+                                <label for="manage-first-name">First name</label>
+                                <input class="auth-input" id="manage-first-name" name="FirstName" value="@Model.Profile.FirstName" maxlength="80" autocomplete="given-name" required />
+                            </div>
+                            <div class="auth-field">
+                                <label for="manage-last-name">Last name</label>
+                                <input class="auth-input" id="manage-last-name" name="LastName" value="@Model.Profile.LastName" maxlength="80" autocomplete="family-name" required />
+                            </div>
+                            <div class="auth-field">
+                                <label for="manage-email">Verified email address</label>
+                                <input class="auth-input" id="manage-email" value="@Model.Email" type="email" readonly />
+                                <small>Email changes require a separate verification process.</small>
+                            </div>
+                            <div class="auth-field">
+                                <label for="manage-role">Account roles</label>
+                                <input class="auth-input" id="manage-role" value="@Model.Role" readonly />
+                                <small>Roles are assigned by journal administrators.</small>
+                            </div>
+                            <div class="auth-field">
+                                <label for="manage-affiliation">Institutional affiliation</label>
+                                <input class="auth-input" id="manage-affiliation" name="Affiliation" value="@Model.Profile.Affiliation" maxlength="160" autocomplete="organization" />
+                            </div>
+                            <div class="auth-field">
+                                <label for="manage-designation">Academic designation</label>
+                                <input class="auth-input" id="manage-designation" name="Designation" value="@Model.Profile.Designation" maxlength="120" />
+                            </div>
+                            <div class="auth-field">
+                                <label for="manage-country">Country or region</label>
+                                <input class="auth-input" id="manage-country" name="Country" value="@Model.Profile.Country" maxlength="100" autocomplete="country-name" />
+                            </div>
+                            <div class="auth-field">
+                                <label for="manage-interests">Research interests</label>
+                                <input class="auth-input" id="manage-interests" name="ResearchInterests" value="@Model.Profile.ResearchInterests" maxlength="300" />
+                            </div>
+                        </div>
+                        <p class="auth-status-error" data-auth-validation-feedback role="alert" hidden></p>
+                        <div class="auth-settings-form-footer">
+                            <p class="auth-inline-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p>
+                            <button class="auth-button" type="submit">Save changes</button>
+                        </div>
+                    </form>
+                </section>
+                <section class="auth-settings-card auth-settings-roles" aria-labelledby="roles-title">
+                    <div><h3 id="roles-title">Journal access</h3><p>Current access assigned to your account.</p></div>
+                    <div class="auth-settings-role-list">
+                        @foreach (var role in Model.Role.Split(", ", StringSplitOptions.RemoveEmptyEntries))
+                        {
+                            <span>@role</span>
+                        }
+                    </div>
+                </section>
+            }
+            else if (Model.Section == "profile")
+            {
+                <section class="auth-settings-card">
+                    <div class="auth-settings-card-heading"><div><h3>Profile visibility</h3><p>These choices are saved to your account. Public profile display depends on journal directory features.</p></div><span class="auth-settings-card-icon" aria-hidden="true">◎</span></div>
+                    <form class="auth-settings-options" asp-area="Identity" asp-controller="Account" asp-action="UpdatePreferences" method="post" data-auth-form="preferences">
+                        <input type="hidden" name="section" value="profile" />
+                        <label class="auth-setting-toggle" for="show-profile">
+                            <span><strong>Show my profile in the journal directory</strong><small>Allow readers to find your profile if a public directory is enabled.</small></span>
+                            <input id="show-profile" name="ShowProfileInDirectory" type="checkbox" value="true" checked="@(Model.Preferences.ShowProfileInDirectory ? "checked" : null)" />
+                            <input name="ShowProfileInDirectory" type="hidden" value="false" />
+                        </label>
+                        <label class="auth-setting-toggle" for="show-interests">
+                            <span><strong>Display my research interests</strong><small>Share your research topics alongside your journal profile.</small></span>
+                            <input id="show-interests" name="ShowResearchInterests" type="checkbox" value="true" checked="@(Model.Preferences.ShowResearchInterests ? "checked" : null)" />
+                            <input name="ShowResearchInterests" type="hidden" value="false" />
+                        </label>
+                        <label class="auth-setting-toggle" for="show-collections">
+                            <span><strong>Share saved journal collections</strong><small>Let other members see collections you choose to make public.</small></span>
+                            <input id="show-collections" name="ShowSavedCollections" type="checkbox" value="true" checked="@(Model.Preferences.ShowSavedCollections ? "checked" : null)" />
+                            <input name="ShowSavedCollections" type="hidden" value="false" />
+                        </label>
+                        <div class="auth-settings-form-footer"><p class="auth-inline-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p><button class="auth-button" type="submit">Save preferences</button></div>
+                    </form>
+                </section>
+            }
+            else if (Model.Section == "notifications")
+            {
+                <section class="auth-settings-card">
+                    <div class="auth-settings-card-heading"><div><h3>Email preferences</h3><p>Your choices are saved. Delivery is subject to the journal's notification services being enabled.</p></div><span class="auth-settings-card-icon" aria-hidden="true">♧</span></div>
+                    <form class="auth-settings-options" asp-area="Identity" asp-controller="Account" asp-action="UpdatePreferences" method="post" data-auth-form="preferences">
+                        <input type="hidden" name="section" value="notifications" />
+                        <label class="auth-setting-toggle" for="email-announcements">
+                            <span><strong>Journal announcements</strong><small>Important news and journal updates.</small></span>
+                            <input id="email-announcements" name="EmailAnnouncements" type="checkbox" value="true" checked="@(Model.Preferences.EmailAnnouncements ? "checked" : null)" />
+                            <input name="EmailAnnouncements" type="hidden" value="false" />
+                        </label>
+                        <label class="auth-setting-toggle" for="email-calls">
+                            <span><strong>Calls for papers</strong><small>New calls and submission opportunities.</small></span>
+                            <input id="email-calls" name="EmailCallsForPapers" type="checkbox" value="true" checked="@(Model.Preferences.EmailCallsForPapers ? "checked" : null)" />
+                            <input name="EmailCallsForPapers" type="hidden" value="false" />
+                        </label>
+                        <label class="auth-setting-toggle" for="email-issues">
+                            <span><strong>New issue alerts</strong><small>When a new journal issue is published.</small></span>
+                            <input id="email-issues" name="EmailNewIssues" type="checkbox" value="true" checked="@(Model.Preferences.EmailNewIssues ? "checked" : null)" />
+                            <input name="EmailNewIssues" type="hidden" value="false" />
+                        </label>
+                        <label class="auth-setting-toggle" for="email-account">
+                            <span><strong>Account and security notices</strong><small>Essential messages about your sign-in and account security.</small></span>
+                            <input id="email-account" name="EmailAccountActivity" type="checkbox" value="true" checked="@(Model.Preferences.EmailAccountActivity ? "checked" : null)" />
+                            <input name="EmailAccountActivity" type="hidden" value="false" />
+                        </label>
+                        <div class="auth-settings-form-footer"><p class="auth-inline-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p><button class="auth-button" type="submit">Save preferences</button></div>
+                    </form>
+                </section>
+            }
+            else if (Model.Section == "privacy")
+            {
+                <section class="auth-settings-card">
+                    <div class="auth-settings-card-heading"><div><h3>Privacy controls</h3><p>Settings are stored with your account. Public visibility and activity features may not yet be enabled.</p></div><span class="auth-settings-card-icon" aria-hidden="true">◇</span></div>
+                    <form class="auth-settings-options" asp-area="Identity" asp-controller="Account" asp-action="UpdatePreferences" method="post" data-auth-form="preferences">
+                        <input type="hidden" name="section" value="privacy" />
+                        <label class="auth-setting-toggle" for="share-reading">
+                            <span><strong>Share my reading history</strong><small>Allow your reading activity to appear on your profile.</small></span>
+                            <input id="share-reading" name="ShareReadingHistory" type="checkbox" value="true" checked="@(Model.Preferences.ShareReadingHistory ? "checked" : null)" />
+                            <input name="ShareReadingHistory" type="hidden" value="false" />
+                        </label>
+                        <label class="auth-setting-toggle" for="show-activity">
+                            <span><strong>Show activity to journal members</strong><small>Make eligible activity visible to signed-in community members.</small></span>
+                            <input id="show-activity" name="ShowActivityToMembers" type="checkbox" value="true" checked="@(Model.Preferences.ShowActivityToMembers ? "checked" : null)" />
+                            <input name="ShowActivityToMembers" type="hidden" value="false" />
+                        </label>
+                        <label class="auth-setting-toggle" for="search-engines">
+                            <span><strong>Allow search engines to index my profile</strong><small>Applies only if public profile pages are enabled.</small></span>
+                            <input id="search-engines" name="AllowSearchEngines" type="checkbox" value="true" checked="@(Model.Preferences.AllowSearchEngines ? "checked" : null)" />
+                            <input name="AllowSearchEngines" type="hidden" value="false" />
+                        </label>
+                        <div class="auth-settings-form-footer"><p class="auth-inline-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p><button class="auth-button" type="submit">Save preferences</button></div>
+                    </form>
+                </section>
+            }
+            else if (Model.Section == "security")
+            {
+                <section class="auth-settings-card">
+                    <div class="auth-settings-card-heading"><div><h3>Password</h3><p>Choose a strong password that you don't use elsewhere.</p></div><span class="auth-settings-card-icon" aria-hidden="true">⌑</span></div>
+                    @if (Model.IsGoogleOnlyAccount)
+                    {
+                        <p class="auth-settings-notice">This account uses Google sign-in and does not have a journal password.</p>
+                        <a class="auth-settings-text-link" asp-area="Identity" asp-controller="Account" asp-action="ForgotPassword">Set a journal password using email recovery</a>
+                    }
+                    else
+                    {
+                        <form class="auth-form auth-settings-password-form" asp-area="Identity" asp-controller="Account" asp-action="ChangePassword" method="post" data-auth-form="change-password">
+                            <div class="auth-field-grid">
+                                <div class="auth-field auth-settings-full-field"><label for="current-password">Current password</label><input class="auth-input" id="current-password" name="CurrentPassword" type="password" autocomplete="current-password" placeholder="Enter your current password" required /></div>
+                                <div class="auth-field"><label for="new-password">New password</label><input class="auth-input" id="new-password" name="NewPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Enter a new password" required /><small>At least 12 characters with upper- and lowercase letters, a number, and a symbol.</small></div>
+                                <div class="auth-field"><label for="confirm-password">Confirm new password</label><input class="auth-input" id="confirm-password" name="ConfirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" placeholder="Re-enter your new password" required /></div>
+                            </div>
+                            <p class="auth-status-error" data-auth-validation-feedback role="alert" hidden></p>
+                            <div class="auth-settings-form-footer"><p class="auth-inline-feedback" data-auth-feedback role="status" aria-live="polite" hidden></p><button class="auth-button" type="submit">Update password</button></div>
+                            <p class="auth-settings-footnote">Changing your password signs out all active devices. Sign in again with your new password.</p>
+                        </form>
+                    }
+                </section>
+            }
+            else
+            {
+                <section class="auth-settings-card auth-settings-danger-card">
+                    <div class="auth-settings-card-heading"><div><h3>Deactivate account</h3><p>Account deactivation is not available from settings. Contact the journal team to discuss your account and data.</p></div><span class="auth-settings-danger-icon" aria-hidden="true">!</span></div>
+                    <a class="auth-settings-danger-link" href="/contact?subject=Account%20deactivation">Contact support</a>
+                </section>
+                <section class="auth-settings-card auth-settings-danger-card">
+                    <div class="auth-settings-card-heading"><div><h3>Request account deletion</h3><p>Deletion requests are handled by journal support so account records and editorial obligations can be reviewed safely.</p></div><span class="auth-settings-danger-icon" aria-hidden="true">!</span></div>
+                    <a class="auth-settings-danger-link" href="/contact?subject=Account%20deletion%20request">Request deletion review</a>
+                </section>
+                <section class="auth-settings-card auth-settings-signout">
+                    <div><h3>Sign out</h3><p>End this session on the current device.</p></div>
+                    <form asp-area="Identity" asp-controller="Account" asp-action="Logout" method="post"><button class="auth-secondary-button" type="submit">Sign out</button></form>
+                </section>
+            }
+        </div>
+    </div>
+</section>

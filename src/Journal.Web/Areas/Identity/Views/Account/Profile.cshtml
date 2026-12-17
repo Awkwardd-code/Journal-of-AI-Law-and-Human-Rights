@@ -1,0 +1,293 @@
+@model Journal.Web.Models.WorkspaceProfileViewModel
+@{
+    Layout = Model.Workspace switch
+    {
+        Journal.Core.Authentication.JournalRoles.Author => "~/Views/Shared/_AuthorDashboardLayout.cshtml",
+        Journal.Core.Authentication.JournalRoles.Editor => "~/Views/Shared/_EditorDashboardLayout.cshtml",
+        Journal.Core.Authentication.JournalRoles.Administrator => "~/Views/Shared/_AdminLayout.cshtml",
+        _ => "~/Views/Shared/_WorkspaceLayout.cshtml"
+    };
+    var displayName = $"{Model.Profile.FirstName} {Model.Profile.LastName}".Trim();
+    var initials = string.Concat(new[] { Model.Profile.FirstName, Model.Profile.LastName }
+        .Where(name => !string.IsNullOrWhiteSpace(name))
+        .Select(name => name![0]))
+        .ToUpperInvariant();
+    var profileImage = Model.Profile.ProfileImageUrl;
+}
+
+<section class="workspace-profile-page" aria-labelledby="profile-title">
+    <header class="workspace-profile-heading">
+        <div>
+            <p class="workspace-profile-eyebrow">@Model.WorkspaceLabel</p>
+            <h1 id="profile-title">My profile</h1>
+            <p>Keep your journal identity current and see your latest work at a glance.</p>
+        </div>
+        <a class="workspace-profile-manage-link" asp-area="Identity" asp-controller="Account" asp-action="Manage">
+            Account settings
+        </a>
+    </header>
+
+    @if (ViewData["ProfileSaved"] is string savedMessage)
+    {
+        <div class="workspace-profile-alert workspace-profile-alert-success" role="status">@savedMessage</div>
+    }
+
+    <div class="workspace-profile-summary">
+        @if (!string.IsNullOrWhiteSpace(profileImage))
+        {
+            <img class="workspace-profile-avatar" src="@profileImage" alt="" />
+        }
+        else
+        {
+            <span class="workspace-profile-avatar workspace-profile-avatar-initials" aria-hidden="true">@initials</span>
+        }
+        <div class="workspace-profile-summary-copy">
+            <h2>@(string.IsNullOrWhiteSpace(displayName) ? "Journal member" : displayName)</h2>
+            <p>@(Model.Profile.Designation ?? Model.WorkspaceLabel)</p>
+            <span class="workspace-profile-email">@Model.Email</span>
+        </div>
+        <div class="workspace-profile-completeness" aria-label="Profile completeness: @Model.CompletenessPercent percent">
+            <span>Profile completeness</span>
+            <strong>@Model.CompletenessPercent%</strong>
+            <div class="workspace-profile-progress" role="progressbar"
+                 aria-valuenow="@Model.CompletenessPercent" aria-valuemin="0" aria-valuemax="100">
+                <span style="width: @Model.CompletenessPercent%"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="workspace-profile-grid">
+        <section class="workspace-profile-card workspace-profile-editor" aria-labelledby="profile-details-title">
+            <div class="workspace-profile-card-heading">
+                <div>
+                    <h2 id="profile-details-title">Profile details</h2>
+                    <p>Update information used across your journal workspace.</p>
+                </div>
+            </div>
+
+            <form asp-area="Identity" asp-controller="Account" asp-action="SaveWorkspaceProfile"
+                  method="post" enctype="multipart/form-data" class="workspace-profile-form"
+                  data-profile-form>
+                <input type="hidden" name="workspace" value="@Model.Workspace" />
+                <input type="hidden" name="removeProfileImage" value="false" data-profile-image-remove-value />
+                <div asp-validation-summary="ModelOnly" class="workspace-profile-validation" role="alert"></div>
+                <p class="workspace-profile-form-status" role="status" aria-live="polite" data-profile-form-status></p>
+
+                <fieldset class="workspace-profile-fieldset">
+                    <legend>Personal information</legend>
+                    <div class="workspace-profile-fields">
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.FirstName">First name</label>
+                            <input asp-for="Profile.FirstName" autocomplete="given-name" />
+                            <span asp-validation-for="Profile.FirstName"></span>
+                        </div>
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.LastName">Last name</label>
+                            <input asp-for="Profile.LastName" autocomplete="family-name" />
+                            <span asp-validation-for="Profile.LastName"></span>
+                        </div>
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.Designation">Professional title</label>
+                            <input asp-for="Profile.Designation" placeholder="e.g. Associate Professor" autocomplete="organization-title" />
+                            <span asp-validation-for="Profile.Designation"></span>
+                        </div>
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.Affiliation">Institution / affiliation</label>
+                            <input asp-for="Profile.Affiliation" placeholder="University, organization, or independent" autocomplete="organization" />
+                            <span asp-validation-for="Profile.Affiliation"></span>
+                        </div>
+                        <div class="workspace-profile-field">
+                            <label>Email address</label>
+                            <input value="@Model.Email" readonly aria-describedby="profile-email-note" />
+                            <small id="profile-email-note">Email is managed through account security settings.</small>
+                        </div>
+                        <div class="workspace-profile-field">
+                            <label>Assigned roles</label>
+                            <input value="@Model.Roles" readonly />
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="workspace-profile-fieldset">
+                    <legend>Contact and research</legend>
+                    <div class="workspace-profile-fields">
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.Country">Country / region</label>
+                            <input asp-for="Profile.Country" autocomplete="country-name" />
+                            <span asp-validation-for="Profile.Country"></span>
+                        </div>
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.PhoneNumber">Phone number</label>
+                            <input asp-for="Profile.PhoneNumber" type="tel" autocomplete="tel" />
+                            <span asp-validation-for="Profile.PhoneNumber"></span>
+                        </div>
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.WebsiteUrl">Website</label>
+                            <input asp-for="Profile.WebsiteUrl" type="url" placeholder="https://example.org" autocomplete="url" />
+                            <span asp-validation-for="Profile.WebsiteUrl"></span>
+                        </div>
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.LinkedInUrl">LinkedIn profile</label>
+                            <input asp-for="Profile.LinkedInUrl" type="url" placeholder="https://www.linkedin.com/in/…" />
+                            <span asp-validation-for="Profile.LinkedInUrl"></span>
+                        </div>
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.OrcidId">ORCID iD</label>
+                            <input asp-for="Profile.OrcidId" placeholder="0000-0000-0000-0000" />
+                            <span asp-validation-for="Profile.OrcidId"></span>
+                        </div>
+                        <div class="workspace-profile-field workspace-profile-field-wide">
+                            <label>Profile picture</label>
+                            <div class="workspace-profile-photo-editor"
+                                 data-profile-image-editor
+                                 data-max-file-bytes="@(ViewData["MaximumProfileImageBytes"] ?? 5242880)">
+                                <div class="workspace-profile-photo-preview" data-profile-image-preview>
+                                    @if (!string.IsNullOrWhiteSpace(profileImage))
+                                    {
+                                        <img src="@profileImage" alt="Current profile picture" data-profile-image-preview-img />
+                                        <span class="workspace-profile-photo-fallback" aria-hidden="true" hidden>@initials</span>
+                                    }
+                                    else
+                                    {
+                                        <img alt="" data-profile-image-preview-img hidden />
+                                        <span class="workspace-profile-photo-fallback" aria-hidden="true">@initials</span>
+                                    }
+                                </div>
+                                <div class="workspace-profile-photo-controls">
+                                    <label class="workspace-profile-dropzone" data-profile-image-dropzone>
+                                        <input class="visually-hidden" type="file" name="profileImage"
+                                               accept="image/jpeg,image/png,image/webp"
+                                               aria-label="Choose profile picture" data-profile-image-input />
+                                        <span class="workspace-profile-dropzone-icon" aria-hidden="true">↑</span>
+                                        <span class="workspace-profile-dropzone-prompt" data-profile-image-prompt>
+                                            Drag and drop a photo here, or <strong>browse</strong>
+                                        </span>
+                                        <span class="workspace-profile-dropzone-help" data-profile-image-help>
+                                            JPEG, PNG, or WebP · up to @(Math.Max(1, Convert.ToInt64(ViewData["MaximumProfileImageBytes"] ?? 5242880) / 1048576)) MB
+                                        </span>
+                                    </label>
+                                    <div class="workspace-profile-photo-actions">
+                                        <button class="workspace-profile-photo-remove" type="button"
+                                                data-profile-image-remove-button
+                                                hidden="@(string.IsNullOrWhiteSpace(profileImage) ? "hidden" : null)">
+                                            Remove picture
+                                        </button>
+                                        <button class="workspace-profile-photo-cancel" type="button"
+                                                data-profile-image-cancel hidden>
+                                            Cancel save
+                                        </button>
+                                        <span class="workspace-profile-photo-status" role="status" aria-live="polite"
+                                              data-profile-image-status>
+                                            @(Model.CurrentProfileImage is null
+                                                ? "Choose a photo, then save your profile to upload it securely."
+                                                : $"Saved image · {Model.CurrentProfileImage.Width} × {Model.CurrentProfileImage.Height}px")
+                                        </span>
+                                        <span class="workspace-profile-photo-details" data-profile-image-details></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="workspace-profile-field workspace-profile-field-wide">
+                            <label asp-for="Profile.ResearchInterests">Research areas</label>
+                            <input asp-for="Profile.ResearchInterests" placeholder="AI governance, privacy, human rights" />
+                            <span asp-validation-for="Profile.ResearchInterests"></span>
+                        </div>
+                        <div class="workspace-profile-field workspace-profile-field-wide">
+                            <label asp-for="Profile.Biography">Short biography</label>
+                            <textarea asp-for="Profile.Biography" rows="4" placeholder="Add a short professional biography."></textarea>
+                            <span asp-validation-for="Profile.Biography"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="workspace-profile-fieldset">
+                    <legend>Workspace preferences</legend>
+                    <div class="workspace-profile-fields">
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.PreferredLanguage">Preferred language</label>
+                            <input asp-for="Profile.PreferredLanguage" placeholder="e.g. English" />
+                            <span asp-validation-for="Profile.PreferredLanguage"></span>
+                        </div>
+                        <div class="workspace-profile-field">
+                            <label asp-for="Profile.TimeZone">Time zone</label>
+                            <input asp-for="Profile.TimeZone" placeholder="e.g. Europe/London" />
+                            <span asp-validation-for="Profile.TimeZone"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="workspace-profile-form-actions">
+                    <button class="workspace-profile-save" type="submit">Save profile</button>
+                    <span>Your changes are saved to your journal account.</span>
+                </div>
+            </form>
+        </section>
+        <script src="~/js/workspace-profile.js" defer></script>
+
+        <aside class="workspace-profile-aside" aria-label="Recent workspace records">
+            <section class="workspace-profile-card workspace-profile-list-card" aria-labelledby="recent-contributions-title">
+                <div class="workspace-profile-card-heading">
+                    <div>
+                        <h2 id="recent-contributions-title">Recent contributions</h2>
+                        <p>@(Model.Workspace == Journal.Core.Authentication.JournalRoles.Reviewer ? "Reviews submitted from this workspace." : "Your latest work in this workspace.")</p>
+                    </div>
+                    <a href="@Model.ContributionsUrl">View all</a>
+                </div>
+                @if (Model.RecentContributions.Count == 0)
+                {
+                    <p class="workspace-profile-empty">No contributions to show yet.</p>
+                }
+                else
+                {
+                    <ul class="workspace-profile-items">
+                        @foreach (var item in Model.RecentContributions.Take(3))
+                        {
+                            <li>
+                                <span class="workspace-profile-item-icon" aria-hidden="true">↗</span>
+                                <div>
+                                    <strong>@item.Title</strong>
+                                    <span>@item.Detail</span>
+                                    <time datetime="@item.OccurredAtUtc.ToString("O")">@item.OccurredAtUtc.ToLocalTime().ToString("MMM d, yyyy")</time>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </section>
+
+            <section class="workspace-profile-card workspace-profile-list-card" aria-labelledby="recent-activity-title">
+                <div class="workspace-profile-card-heading">
+                    <div>
+                        <h2 id="recent-activity-title">Recent activity</h2>
+                        <p>Latest updates associated with your account.</p>
+                    </div>
+                    <a href="@Model.ActivityUrl">View all</a>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.ActivityNotice))
+                {
+                    <p class="workspace-profile-empty">@Model.ActivityNotice</p>
+                }
+                else if (Model.RecentActivity.Count == 0)
+                {
+                    <p class="workspace-profile-empty">No recent activity to show.</p>
+                }
+                else
+                {
+                    <ul class="workspace-profile-items">
+                        @foreach (var item in Model.RecentActivity.Take(3))
+                        {
+                            <li>
+                                <span class="workspace-profile-item-icon workspace-profile-item-icon-muted" aria-hidden="true">•</span>
+                                <div>
+                                    <strong>@item.Title</strong>
+                                    <span>@item.Detail</span>
+                                    <time datetime="@item.OccurredAtUtc.ToString("O")">@item.OccurredAtUtc.ToLocalTime().ToString("MMM d, yyyy")</time>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                }
+            </section>
+        </aside>
+    </div>
+</section>

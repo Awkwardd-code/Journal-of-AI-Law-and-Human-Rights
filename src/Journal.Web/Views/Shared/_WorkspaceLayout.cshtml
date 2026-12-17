@@ -1,6 +1,12 @@
 @{
     var area = Convert.ToString(ViewContext.RouteData.Values["area"]);
     var isAdmin = string.Equals(area, "Admin", StringComparison.OrdinalIgnoreCase);
+    var isLiveProfile = Convert.ToBoolean(ViewData["IsLiveProfile"] ?? false);
+    var activeReviewerItem = Convert.ToString(ViewData["ActiveReviewerItem"]);
+    var currentName = Context.User.Identity?.Name ?? "Journal member";
+    var currentEmail = Context.User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value ?? "";
+    var currentProfileImage = Context.User.FindFirst(Journal.Web.Security.AuthClaims.ProfileImageUrl)?.Value;
+    var isAuthenticated = Context.User.Identity?.IsAuthenticated == true;
     var workspaceName = isAdmin ? "Admin Workspace" : "Reviewer Workspace";
 }
 <!DOCTYPE html>
@@ -13,6 +19,7 @@
     <link rel="icon" type="image/svg+xml" href="~/images/journal-mark.svg" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/workspace.css" />
+    <link rel="stylesheet" href="~/css/workspace-profile.css" />
 </head>
 <body class="workspace-body">
     <header class="workspace-topbar">
@@ -22,8 +29,56 @@
                 <span>Journal of AI Law <span>&amp; Human Rights</span></span>
             </a>
             <div class="workspace-topbar-actions">
-                <span class="workspace-preview-badge">UI preview</span>
+                @if (!isLiveProfile)
+                {
+                    <span class="workspace-preview-badge">UI preview</span>
+                }
                 <a href="/">Public journal <span aria-hidden="true">&rarr;</span></a>
+                @if (isAuthenticated)
+                {
+                    <details class="workspace-account-menu">
+                        <summary aria-label="Open account menu">
+                            @if (!string.IsNullOrWhiteSpace(currentProfileImage))
+                            {
+                                <img class="workspace-account-avatar workspace-user-image" src="@currentProfileImage" alt="" />
+                            }
+                            else
+                            {
+                                <span class="workspace-account-avatar">@currentName.FirstOrDefault()</span>
+                            }
+                            <span class="workspace-account-copy">
+                                <strong>@currentName</strong>
+                                @if (!string.IsNullOrWhiteSpace(currentEmail))
+                                {
+                                    <small>@currentEmail</small>
+                                }
+                            </span>
+                            <span aria-hidden="true">⌄</span>
+                        </summary>
+                        <div class="workspace-account-dropdown">
+                            @if (isAdmin)
+                            {
+                                <a asp-area="Identity" asp-controller="Account" asp-action="Profile" asp-route-workspace="Admin">My profile</a>
+                                <a asp-area="Identity" asp-controller="Account" asp-action="Manage">Account settings</a>
+                                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin dashboard</a>
+                            }
+                            else
+                            {
+                                <a asp-area="Identity" asp-controller="Account" asp-action="Profile" asp-route-workspace="Reviewer">My profile</a>
+                                <a asp-area="Identity" asp-controller="Account" asp-action="Manage">Account settings</a>
+                                <a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Index">Reviewer dashboard</a>
+                                <a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments" asp-route-status="Invited">My invitations</a>
+                                <a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments">Assigned manuscripts</a>
+                                <a asp-area="Reviewer" asp-controller="Dashboard" asp-action="History">Review history</a>
+                                <a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Notifications">Notifications</a>
+                            }
+                            <a asp-area="Identity" asp-controller="Account" asp-action="Manage" asp-route-section="security">Security settings</a>
+                            <form asp-area="Identity" asp-controller="Account" asp-action="Logout" method="post">
+                                <button type="submit">Sign out</button>
+                            </form>
+                        </div>
+                    </details>
+                }
             </div>
         </div>
     </header>
@@ -47,15 +102,30 @@
                     {
                         <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Index" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">Overview</a></li>
                         <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Assignments" ? "active" : "")">Assigned Manuscripts</a></li>
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments" asp-route-status="Invited">My Invitations</a></li>
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments" asp-route-status="InProgress">Review Workspace</a></li>
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Assignments" asp-route-status="Completed">Submitted Reviews</a></li>
                         <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="History" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "History" ? "active" : "")">Review History</a></li>
-                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Profile" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Profile" ? "active" : "")">Reviewer Profile</a></li>
+                        <li><a asp-area="Identity" asp-controller="Account" asp-action="Profile" asp-route-workspace="Reviewer" class="@(activeReviewerItem == "Profile" ? "active" : "")">Reviewer Profile</a></li>
                         <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Notifications" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Notifications" ? "active" : "")">Notifications</a></li>
+                        <li><a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Guidelines" class="@(ViewContext.RouteData.Values["action"]?.ToString() == "Guidelines" ? "active" : "")">Help &amp; Guidelines</a></li>
                     }
                 </ul>
             </nav>
             <div class="workspace-sidebar-bottom">
-                <p>Workspace structure preview</p>
-                <a asp-area="Identity" asp-controller="Account" asp-action="Login">Sign in</a>
+                @if (isLiveProfile)
+                {
+                    <p>@currentName</p>
+                    <a asp-area="Identity" asp-controller="Account" asp-action="Manage">Account settings</a>
+                    <form asp-area="Identity" asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit">Sign out</button>
+                    </form>
+                }
+                else
+                {
+                    <p>Workspace structure preview</p>
+                    <a asp-area="Identity" asp-controller="Account" asp-action="Login">Sign in</a>
+                }
             </div>
         </aside>
 

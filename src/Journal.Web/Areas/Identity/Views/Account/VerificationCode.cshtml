@@ -1,0 +1,31 @@
+@{
+    ViewData["Title"] = "Verify your identity";
+    ViewData["MetaDescription"] = "Verification code interface preview for the Journal of AI Law and Human Rights.";
+}
+<section class="auth-status-wrap">
+    <article class="auth-code-card" data-auth-preview-scope aria-labelledby="code-title">
+        <span class="auth-status-icon" aria-hidden="true">i</span>
+        <p class="auth-eyebrow">Account security preview</p>
+        <h1 id="code-title">Verify Your Identity</h1>
+        <p class="auth-intro">Complete an additional verification step to continue to your account.</p>
+        <div class="auth-preview-note" role="note">
+            <strong>Verification is not configured</strong>
+            No verification method is connected. A code entered here will not be sent or checked.
+        </div>
+        <fieldset class="auth-form">
+            <legend>Six-digit verification code</legend>
+            <div class="auth-code-inputs" data-code-inputs role="group" aria-label="Six-digit verification code">
+                @for (var index = 0; index < 6; index++)
+                {
+                    <input class="auth-code-input" type="text" inputmode="numeric" pattern="[0-9]" maxlength="1" autocomplete="@(index == 0 ? "one-time-code" : "off")" aria-label="Digit @(index + 1) of 6" />
+                }
+            </div>
+            <div class="auth-code-actions">
+                <button class="auth-button" type="button" data-code-preview-submit>Verify Code</button>
+                <button class="auth-secondary-button" type="button" data-auth-preview-action data-preview-message="No verification code was sent.">Resend code (preview)</button>
+                <p class="auth-inline-feedback" data-code-feedback data-auth-status-feedback role="status" aria-live="polite" hidden></p>
+            </div>
+        </fieldset>
+        <div class="auth-link-row"><a asp-area="Identity" asp-controller="Account" asp-action="Login">Return to sign in</a></div>
+    </article>
+</section>

@@ -1,13 +1,42 @@
 @{
     var activeNavigation = ViewData["ActiveNavigation"] as string ?? "Home";
+    var accountName = User.Identity?.Name?.Trim();
+    var accountEmail = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value;
+    var accountProfileImage = User.FindFirst(Journal.Web.Security.AuthClaims.ProfileImageUrl)?.Value;
+    var accountRole = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+    var accountRoleLabel = accountRole switch
+    {
+        "Administrator" => "Administrator",
+        "Editor" => "Editor",
+        "Reviewer" => "Reviewer",
+        "Author" => "Author",
+        _ => "Member"
+    };
+    var accountInitials = "M";
+    var profileWorkspace = User.IsInRole("Administrator") ? "Admin"
+        : User.IsInRole("Editor") ? "Editor"
+        : User.IsInRole("Reviewer") ? "Reviewer"
+        : User.IsInRole("Author") ? "Author"
+        : null;
+    if (!string.IsNullOrWhiteSpace(accountName))
+    {
+        var nameParts = accountName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (nameParts.Length > 0)
+        {
+            accountInitials = nameParts.Length > 1
+                ? $"{char.ToUpperInvariant(nameParts[0][0])}{char.ToUpperInvariant(nameParts[1][0])}"
+                : char.ToUpperInvariant(nameParts[0][0]).ToString();
+        }
+    }
 }
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#123d34" />
+    <meta name="theme-color" content="#173b67" />
     <title>@ViewData["Title"] - Journal of AI Law and Human Rights</title>
+    <meta name="description" content="@(ViewData["MetaDescription"] as string ?? "Journal of AI Law and Human Rights: scholarly perspectives on law, artificial intelligence, and human rights.")" />
     <link rel="icon" type="image/svg+xml" href="~/images/journal-mark.svg" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" />
@@ -39,15 +68,72 @@
                 <div class="offcanvas-body site-nav-drawer-body">
                     <ul class="navbar-nav site-nav-links">
                         <li class="nav-item"><a class="nav-link @(activeNavigation == "Home" ? "active" : null)" aria-current="@(activeNavigation == "Home" ? "page" : null)" href="/">Home</a></li>
-                        <li class="nav-item"><a class="nav-link @(activeNavigation == "Archive" ? "active" : null)" aria-current="@(activeNavigation == "Archive" ? "page" : null)" href="/archive">Archive</a></li>
+                        <li class="nav-item"><a class="nav-link @(activeNavigation == "Archives" ? "active" : null)" aria-current="@(activeNavigation == "Archives" ? "page" : null)" href="/archives">Archives</a></li>
                         <li class="nav-item"><a class="nav-link @(activeNavigation == "Current" ? "active" : null)" aria-current="@(activeNavigation == "Current" ? "page" : null)" href="/current-issue">Current</a></li>
-                        <li class="nav-item"><a class="nav-link @(activeNavigation == "Guideline" ? "active" : null)" aria-current="@(activeNavigation == "Guideline" ? "page" : null)" href="/guidelines">Guideline</a></li>
+                        <li class="nav-item"><a class="nav-link @(activeNavigation == "Guideline" ? "active" : null)" aria-current="@(activeNavigation == "Guideline" ? "page" : null)" href="/guidelines">Guidelines</a></li>
                         <li class="nav-item"><a class="nav-link @(activeNavigation == "Call for Papers" ? "active" : null)" aria-current="@(activeNavigation == "Call for Papers" ? "page" : null)" href="/call-for-papers">Call for Papers</a></li>
                         <li class="nav-item"><a class="nav-link @(activeNavigation == "About" ? "active" : null)" aria-current="@(activeNavigation == "About" ? "page" : null)" href="/about">About</a></li>
                     </ul>
                     <div class="site-nav-actions">
-                        <a class="btn btn-submit" href="/submissions">Submit Your Manuscript</a>
-                        <a class="btn btn-reviewer" href="/reviewers/apply">Apply As Reviewer</a>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <details class="site-account-menu">
+                                <summary class="site-account-trigger" aria-label="Open account menu">
+                                    @if (!string.IsNullOrWhiteSpace(accountProfileImage))
+                                    {
+                                        <img class="site-account-avatar workspace-user-image" src="@accountProfileImage" alt="" />
+                                    }
+                                    else
+                                    {
+                                        <span class="site-account-avatar" aria-hidden="true">@accountInitials</span>
+                                    }
+                                    <span class="site-account-identity">
+                                        <strong>@(string.IsNullOrWhiteSpace(accountName) ? "Journal member" : accountName)</strong>
+                                        <small><span class="site-account-status-dot" aria-hidden="true"></span>@accountRoleLabel</small>
+                                        @if (!string.IsNullOrWhiteSpace(accountEmail))
+                                        {
+                                            <small class="site-account-email">@accountEmail</small>
+                                        }
+                                    </span>
+                                    <svg class="site-account-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+                                </summary>
+                                <div class="site-account-dropdown">
+                                    @if (profileWorkspace is not null)
+                                    {
+                                        <a asp-area="Identity" asp-controller="Account" asp-action="Profile" asp-route-workspace="@profileWorkspace">Profile</a>
+                                    }
+                                    else
+                                    {
+                                        <a asp-area="Identity" asp-controller="Account" asp-action="Manage">Profile</a>
+                                    }
+                                    <a asp-area="Identity" asp-controller="Account" asp-action="Manage" asp-route-section="security">Account settings</a>
+                                    @if (User.IsInRole("Author"))
+                                    {
+                                        <a asp-area="Author" asp-controller="Dashboard" asp-action="Index">Member workspace</a>
+                                    }
+                                    @if (User.IsInRole("Reviewer"))
+                                    {
+                                        <a asp-area="Reviewer" asp-controller="Dashboard" asp-action="Index">Reviewer workspace</a>
+                                    }
+                                    @if (User.IsInRole("Administrator"))
+                                    {
+                                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin workspace</a>
+                                    }
+                                    @if (User.IsInRole("Editor"))
+                                    {
+                                        <a asp-area="Editor" asp-controller="Dashboard" asp-action="Index">Editorial workspace</a>
+                                    }
+                                    <form asp-area="Identity" asp-controller="Account" asp-action="Logout" method="post">
+                                        <button class="site-account-logout" type="submit">Logout</button>
+                                    </form>
+                                </div>
+                            </details>
+                        }
+                        else
+                        {
+                            <a class="btn btn-submit" asp-area="Identity" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/submissions">Submit Your Manuscript</a>
+                            <a class="btn btn-reviewer" href="/reviewers/apply">Apply As Reviewer</a>
+                        }
                     </div>
                 </div>
             </div>
@@ -58,90 +144,75 @@
         @RenderBody()
     </main>
 
-    <footer class="site-footer">
-        <section class="footer-update-band" aria-labelledby="footer-update-title">
-            <div class="container footer-update-inner">
-                <div>
-                    <p class="home-eyebrow">A thoughtful read, occasionally</p>
-                    <h2 id="footer-update-title">Ideas worth keeping up with.</h2>
-                    <p>Updates on new research, calls for papers, and perspectives from the journal.</p>
-                </div>
-                <form class="footer-subscribe-form" aria-describedby="footer-newsletter-note">
-                    <label class="visually-hidden" for="footer-newsletter-email">Your email address</label>
-                    <input id="footer-newsletter-email" type="email" placeholder="Your email address" disabled />
-                    <button type="button" disabled>Coming soon</button>
-                    <p id="footer-newsletter-note" class="footer-newsletter-message">Newsletter sign-up is not available yet. We will share updates here when it is ready.</p>
-                </form>
-                <div class="footer-update-links">
-                    <span>Have an idea to share?</span>
-                    <a href="/submissions">Become a contributor <span aria-hidden="true">&rarr;</span></a>
-                    <a href="/about">Explore the journal <span aria-hidden="true">&rarr;</span></a>
-                </div>
-            </div>
-        </section>
-
-        <div class="container footer-main-dark">
-            <div class="footer-about-dark">
-                <a class="footer-brand footer-brand-light" href="/" aria-label="Journal of AI Law and Human Rights home">
-                    <img src="~/images/journal-mark.svg" alt="" class="footer-brand-mark" />
+    <footer class="site-footer journal-footer">
+        <div class="container journal-footer-grid">
+            <section class="journal-footer-about" aria-label="About the journal">
+                <a class="journal-footer-brand" href="/" aria-label="Journal of AI Law and Human Rights home">
+                    <img src="~/images/journal-mark.svg" alt="" />
                     <span>Journal of AI Law<br />&amp; Human Rights</span>
                 </a>
-                <p class="footer-tagline">Research. Ethics. Humanity.</p>
-                <p class="footer-description">An independent scholarly home for law, artificial intelligence, and human rights.</p>
-                <div class="footer-socials footer-socials-dark" aria-label="Journal links">
+                <p>An independent scholarly home for law, public ideas, and informed dialogue.</p>
+                <div class="journal-footer-socials" aria-label="Explore the journal">
                     <a href="/about" aria-label="About the journal">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
                     </a>
-                    <a href="/authors" aria-label="Author directory">
+                    <a href="/authors/directory" aria-label="Author directory">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
                     </a>
-                    <a href="/archive" aria-label="Journal archive">
+                    <a href="/archives" aria-label="Journal archives">
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" /></svg>
                     </a>
                 </div>
-            </div>
+            </section>
 
-            <nav class="footer-column" aria-label="Quick links">
+            <nav class="journal-footer-column" aria-label="Quick links">
                 <h2>Quick links</h2>
                 <a href="/">Home</a>
                 <a href="/articles">Articles</a>
                 <a href="/authors">Authors</a>
-                <a href="/archive">Archive</a>
-                <a href="/about">About</a>
+                <a href="/archives">Archives</a>
+                <a href="/about">Community</a>
             </nav>
 
-            <nav class="footer-column" aria-label="Resources">
+            <nav class="journal-footer-column" aria-label="Resources">
                 <h2>Resources</h2>
-                <a href="/guidelines">Author guidelines</a>
-                <a href="/call-for-papers">Call for papers</a>
-                <a href="/editorial-board">Editorial board</a>
-                <a href="/ethics">Publication ethics</a>
-                <a href="/peer-review">Peer review</a>
+                <a href="/about">About</a>
+                <a href="/faq">FAQ</a>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms &amp; Conditions</a>
             </nav>
 
-            <div class="footer-column footer-contact">
+            <section class="journal-footer-column journal-footer-contact">
                 <h2>Contact us</h2>
-                <p>Questions, feedback, or collaboration enquiries are welcome.</p>
-                <a href="/contact">Send us a message <span aria-hidden="true">&rarr;</span></a>
-            </div>
+                <a href="/contact">Send us a message</a>
+                <p>Questions, feedback, and collaboration requests are welcome.</p>
+            </section>
 
-            <div class="footer-column footer-newsletter">
-                <h2>Journal updates</h2>
-                <p>Occasional notes on new research and journal news.</p>
-                <a class="footer-updates-link" href="/articles">Browse the latest articles <span aria-hidden="true">&rarr;</span></a>
-            </div>
+            <section class="journal-footer-column journal-footer-newsletter" aria-labelledby="journal-newsletter-title">
+                <h2 id="journal-newsletter-title">Newsletter</h2>
+                <form aria-describedby="journal-newsletter-note">
+                    <label class="visually-hidden" for="journal-newsletter-email">Your email address</label>
+                    <input id="journal-newsletter-email" type="email" placeholder="Your email address" disabled />
+                    <label class="journal-newsletter-consent" for="journal-newsletter-consent">
+                        <input id="journal-newsletter-consent" type="checkbox" disabled />
+                        <span>I agree to receive the journal newsletter.</span>
+                    </label>
+                    <button type="button" disabled>Join</button>
+                    <p id="journal-newsletter-note">Newsletter sign-up is not available yet. Your details will not be collected.</p>
+                </form>
+            </section>
         </div>
 
-        <div class="footer-bottom">
-            <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+        <div class="journal-footer-bottom">
+            <div class="container">
                 <p>&copy; @DateTime.UtcNow.Year Journal of AI Law and Human Rights. All rights reserved.</p>
-                <div class="footer-legal">
-                    <a href="/privacy">Privacy</a>
+                <nav aria-label="Legal links">
+                    <a href="/privacy">Privacy Policy</a>
                     <span aria-hidden="true">&bull;</span>
-                    <a href="/terms">Terms</a>
+                    <a href="/terms">Terms &amp; Conditions</a>
                     <span aria-hidden="true">&bull;</span>
                     <a href="/contact">Contact</a>
-                </div>
+                </nav>
             </div>
         </div>
     </footer>

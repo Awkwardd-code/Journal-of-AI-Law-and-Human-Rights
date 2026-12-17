@@ -1,0 +1,17 @@
+@model Journal.Web.Models.AuthBrandPanelModel
+<aside class="auth-brand-panel">
+    <div class="auth-brand-panel-copy">
+        <a class="auth-panel-brand" href="/" aria-label="Journal of AI Law and Human Rights home">
+            <img src="~/images/journal-mark.svg" alt="" />
+            <span>Journal of AI Law <span>&amp; Human Rights</span></span>
+        </a>
+        <p class="auth-eyebrow">@Model.Eyebrow</p>
+        <h2>@Model.Heading</h2>
+        <p>@Model.Description</p>
+        <p class="auth-brand-promise">Advancing legal scholarship, human rights protection, and responsible artificial intelligence.</p>
+    </div>
+    <div class="auth-brand-art">
+        <img src="@Model.ImageUrl" alt="@Model.ImageAlt" />
+        <span class="auth-art-caption">Law <span aria-hidden="true">&middot;</span> Technology <span aria-hidden="true">&middot;</span> Human Rights</span>
+    </div>
+</aside>

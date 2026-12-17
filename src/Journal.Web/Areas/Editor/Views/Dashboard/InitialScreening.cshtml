@@ -1,62 +1,71 @@
+@model Journal.Web.Models.EditorScreeningViewModel
 <section class="editor-page-heading">
-    <div><p class="editor-eyebrow">Manuscript Management · Sample JLHR-016</p><h1>Initial Screening</h1><p>Assess journal fit, technical completeness, and ethical declarations before peer review.</p></div>
-    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="NewSubmissions">&larr; Submission queue</a>
+    <div><p class="editor-eyebrow">Manuscript Management · @Model.ReferenceNumber</p><h1>Initial Screening</h1><p>Assess journal fit, technical completeness, and ethical declarations before peer review.</p></div>
+    <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="Manuscripts">&larr; Submission queue</a>
 </section>
 
 <div class="editor-submission-card">
     <section class="editor-card">
-        <div class="editor-card-header"><div><h2>Editorial screening assessment</h2><p>Form controls are visual only and will not save a decision</p></div><span class="editor-preview-label">Sample assessment</span></div>
+        <div class="editor-card-header"><div><h2>Editorial screening assessment</h2><p>Decisions and notes are recorded in the manuscript workflow.</p></div><span class="editor-preview-label">@Model.Status</span></div>
         <div class="editor-card-body">
+            @if (ViewData["DataError"] is string error)
+            {
+                <div class="editor-info-panel" role="alert">@error</div>
+            }
             <div class="editor-info-panel mb-3">
-                <span class="editor-table-id">SAMPLE · JLHR-016 · RECEIVED 18 OCT 2026</span>
-                <h2 class="editor-record-title">Procedural Fairness in Automated Public Services</h2>
-                <p class="editor-record-meta"><span>Priya S. Raman · Example University</span><span>Research Article</span><span>AI &amp; Administrative Law</span></p>
-                <p class="editor-abstract mb-0">Illustrative abstract: evaluates notice, explanation, and human review safeguards in public-sector automated decisions.</p>
+                <span class="editor-table-id">@Model.ReferenceNumber · RECEIVED @Model.SubmittedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</span>
+                <h2 class="editor-record-title">@Model.Title</h2>
+                <p class="editor-record-meta"><span>@Model.CorrespondingAuthorName</span><span>@Model.ArticleType</span><span>@Model.ResearchArea</span></p>
+                <p class="editor-abstract mb-0">@Model.Abstract</p>
+                <a class="editor-row-link d-inline-block mt-3" asp-area="Editor" asp-controller="Dashboard" asp-action="DownloadManuscript" asp-route-id="@Model.Id">Download manuscript: @Model.ManuscriptFileName</a>
             </div>
-            <div class="editor-form-grid">
-                <fieldset class="editor-fieldset editor-form-field">
-                    <legend class="editor-label">A. Journal Scope</legend>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> The topic is within the journal's scope.</label>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> The manuscript engages with law, human rights, or governance.</label>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> The contribution is relevant to the journal audience.</label>
-                </fieldset>
-                <fieldset class="editor-fieldset editor-form-field">
-                    <legend class="editor-label">B. Manuscript Quality</legend>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> The abstract and research aims are clear.</label>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> The manuscript appears complete for review.</label>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> Research methods and citations are identifiable.</label>
-                </fieldset>
-                <fieldset class="editor-fieldset editor-form-field">
-                    <legend class="editor-label">C. Technical Requirements</legend>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> Main manuscript file is readable.</label>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> Required metadata and keywords are present.</label>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> Figures, tables, and references are legible.</label>
-                </fieldset>
-                <fieldset class="editor-fieldset editor-form-field">
-                    <legend class="editor-label">D. Ethical Compliance</legend>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> Ethics declaration included.</label>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> Conflict-of-interest declaration provided.</label>
-                    <label class="editor-checkbox-row"><input type="checkbox" /> Similarity screening completed · sample state: pending.</label>
-                </fieldset>
-                <div class="editor-form-field full">
-                    <label for="screening-notes">Editorial observations</label>
-                    <textarea id="screening-notes" class="editor-textarea" placeholder="Add confidential screening notes · not saved"></textarea>
-                </div>
-                <fieldset class="editor-fieldset editor-form-field full">
-                    <legend class="editor-label">E. Editorial Recommendation</legend>
-                    <div class="editor-radio-list">
-                        <label><input type="radio" name="screening-recommendation" /> Proceed to Peer Review</label>
-                        <label><input type="radio" name="screening-recommendation" /> Request Technical Correction</label>
-                        <label><input type="radio" name="screening-recommendation" /> Return to Author</label>
-                        <label><input type="radio" name="screening-recommendation" /> Reject at Screening</label>
+            @if (Model.CanScreen)
+            {
+                <form method="post" asp-area="Editor" asp-controller="Dashboard" asp-action="ScreeningDecision" asp-route-id="@Model.Id">
+                    <div asp-validation-summary="All" class="editor-info-panel mb-3" role="alert"></div>
+                    <div class="editor-form-grid">
+                        <section class="editor-fieldset editor-form-field">
+                            <h2 class="editor-label">Screening checklist</h2>
+                            <ul class="editor-check-list">
+                                <li>Confirm topical fit before assessing scholarly merit.</li>
+                                <li>Check that the manuscript file and required metadata are complete.</li>
+                                <li>Review any ethics, funding, and conflict disclosures available in the submission.</li>
+                                <li>Keep internal observations confidential and respectful.</li>
+                            </ul>
+                        </section>
+                        <div class="editor-form-field full">
+                            <label for="internal-note">Confidential editorial observations</label>
+                            <textarea id="internal-note" name="InternalNote" class="editor-textarea" maxlength="2000" placeholder="Optional notes visible only to editors">@Model.InternalNote</textarea>
+                            <p class="editor-form-help">Internal notes are not shown to the author.</p>
+                        </div>
+                        <fieldset class="editor-fieldset editor-form-field full">
+                            <legend class="editor-label">Editorial recommendation</legend>
+                            <div class="editor-radio-list">
+                                <label><input type="radio" name="Decision" value="proceed" required checked="@(Model.Decision == "proceed")" /> Proceed to peer review</label>
+                                <label><input type="radio" name="Decision" value="return" checked="@(Model.Decision == "return")" /> Return to author for correction</label>
+                                <label><input type="radio" name="Decision" value="reject" checked="@(Model.Decision == "reject")" /> Reject at screening</label>
+                            </div>
+                        </fieldset>
+                        <div class="editor-form-field full">
+                            <label for="author-message">Message to author <span class="editor-form-help">(required when returning or rejecting)</span></label>
+                            <textarea id="author-message" name="AuthorMessage" class="editor-textarea" maxlength="2000" placeholder="Explain the outcome and any next steps">@Model.AuthorMessage</textarea>
+                            <p class="editor-form-help">This message will be visible to the author in their manuscript record.</p>
+                        </div>
                     </div>
-                </fieldset>
-            </div>
-            <div class="editor-form-actions"><button class="editor-button editor-button-secondary" type="button" disabled>Save Draft · Preview</button><button class="editor-button editor-button-secondary" type="button" disabled>Return to Author · Preview</button><button class="editor-button editor-button-secondary" type="button" disabled>Reject at Screening · Preview</button><button class="editor-button" type="button" disabled>Proceed to Peer Review · Preview</button></div>
+                    <div class="editor-form-actions">
+                        <button class="editor-button" type="submit">Save screening decision</button>
+                        <a class="editor-button editor-button-secondary" asp-area="Editor" asp-controller="Dashboard" asp-action="Manuscripts">Cancel</a>
+                    </div>
+                </form>
+            }
+            else
+            {
+                <div class="editor-info-panel" role="status">This manuscript is no longer awaiting initial screening. Its current status is <strong>@Model.Status</strong>.</div>
+            }
         </div>
     </section>
     <aside class="editor-stack">
-        <section class="editor-card"><div class="editor-card-header"><div><h2>Submission summary</h2><p>Illustrative record</p></div></div><div class="editor-card-body"><dl class="editor-definition-list"><div><dt>Manuscript ID</dt><dd>SAMPLE · JLHR-016</dd></div><div><dt>Received</dt><dd>18 Oct 2026</dd></div><div><dt>Article type</dt><dd>Research Article</dd></div><div><dt>Research area</dt><dd>AI &amp; Administrative Law</dd></div><div><dt>Assigned editor</dt><dd>Dr. Editor Morgan · sample</dd></div><div><dt>Similarity status</dt><dd><span class="editor-status status-pending">Pending</span></dd></div></dl></div></section>
-        <section class="editor-card"><div class="editor-card-header"><div><h2>Screening guidance</h2><p>Editorial quick reference</p></div></div><div class="editor-card-body"><ul class="editor-check-list"><li>Confirm topical fit before reviewing scholarly merit.</li><li>Check that required files and declarations are present.</li><li>Document scope or technical concerns clearly.</li><li>Keep all notes confidential and respectful.</li></ul><a class="editor-row-link d-inline-block mt-3" asp-area="Editor" asp-controller="Dashboard" asp-action="Help">Open editorial guide</a></div></section>
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Submission summary</h2><p>Author-provided metadata</p></div></div><div class="editor-card-body"><dl class="editor-definition-list"><div><dt>Manuscript ID</dt><dd>@Model.ReferenceNumber</dd></div><div><dt>Received</dt><dd>@Model.SubmittedAtUtc.ToLocalTime().ToString("dd MMM yyyy")</dd></div><div><dt>Article type</dt><dd>@Model.ArticleType</dd></div><div><dt>Research area</dt><dd>@Model.ResearchArea</dd></div><div><dt>Current status</dt><dd>@await Html.PartialAsync("_EditorStatusBadge", Model.Status)</dd></div></dl></div></section>
+        <section class="editor-card"><div class="editor-card-header"><div><h2>Screening guidance</h2><p>Editorial quick reference</p></div></div><div class="editor-card-body"><ul class="editor-check-list"><li>Make the screening decision based on the journal's stated scope.</li><li>Give the author actionable feedback when returning or rejecting.</li><li>Do not include confidential reviewer information in author messages.</li></ul><a class="editor-row-link d-inline-block mt-3" asp-area="Editor" asp-controller="Dashboard" asp-action="Help">Open editorial guide</a></div></section>
     </aside>
 </div>

@@ -1,20 +1,432 @@
+@model Journal.Core.JournalIssue?
 @{
     ViewData["Title"] = "Current Issue";
     ViewData["ActiveNavigation"] = "Current";
+
+    var issueArticles = ViewData["IssueArticles"] as IReadOnlyList<Journal.Core.Article> ?? [];
+    var latestArticles = ViewData["LatestArticles"] as IReadOnlyList<Journal.Core.Article> ?? [];
+    var featuredArticles = ViewData["FeaturedArticles"] as IReadOnlyList<Journal.Core.Article> ?? [];
+    var topics = ViewData["Topics"] as IEnumerable<dynamic> ?? [];
+    var categories = ViewData["Categories"] as IReadOnlyList<string> ?? [];
+    var authors = ViewData["Authors"] as IReadOnlyList<string> ?? [];
+    var articleTypes = ViewData["ArticleTypes"] as IReadOnlyList<string> ?? [];
+    var years = ViewData["Years"] as IReadOnlyList<int> ?? [];
+    var currentQuery = ViewData["Query"] as string ?? "";
+    var currentCategory = ViewData["Category"] as string ?? "";
+    var currentAuthor = ViewData["Author"] as string ?? "";
+    var currentType = ViewData["ArticleType"] as string ?? "";
+    var currentDoi = ViewData["Doi"] as string ?? "";
+    var currentYear = ViewData["Year"] as int?;
+    var currentSort = ViewData["Sort"] as string ?? "latest";
+    var totalArticleCount = ViewData["TotalArticleCount"] as int? ?? 0;
+    var issueArticleCount = ViewData["IssueArticleCount"] as int? ?? totalArticleCount;
+    var currentPage = ViewData["Page"] as int? ?? 1;
+    var totalPages = ViewData["TotalPages"] as int? ?? 1;
+    var isDemoData = ViewData["IsDemoData"] is true;
+
+    string ArticleImage(Journal.Core.Article article)
+    {
+        var imageUrl = article.CoverImage?.SecureUrl ?? article.CoverImageUrl;
+        if (!string.IsNullOrWhiteSpace(imageUrl))
+        {
+            return imageUrl;
+        }
+
+        return article.Category.ToLowerInvariant() switch
+        {
+            "constitutional law" => "/images/topic-constitutional-law.svg",
+            "digital rights" => "/images/topic-digital-rights.svg",
+            "environmental law" => "/images/topic-environmental-law.svg",
+            "evidence law" => "/images/topic-evidence-law.svg",
+            _ => "/images/current-issue-cover.svg"
+        };
+    }
 }
 
-<section class="journal-page-hero">
+<section class="current-issue-hero" aria-labelledby="current-issue-title">
     <div class="container">
-        <p class="journal-page-eyebrow">Latest research</p>
-        <h1>Current Issue</h1>
-        <p>Explore the latest issue of the Journal of AI Law and Human Rights.</p>
+        <nav class="page-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Current Issue</span></nav>
+        @if (isDemoData)
+        {
+            <aside class="current-issue-preview-notice" role="note">
+                <span>Development preview</span>
+                <p>These sample articles are temporary display content, not published journal records, and are not saved to the database.</p>
+            </aside>
+        }
+        <div class="current-issue-heading">
+            <div class="current-issue-intro">
+                <p class="issue-eyebrow">Journal of AI Law and Human Rights</p>
+                <h1 id="current-issue-title">@(Model is null ? "Current Issue" : Model.Title)</h1>
+                @if (Model is not null)
+                {
+                    <p class="current-issue-meta">
+                        Volume @Model.Volume
+                        @if (!string.IsNullOrWhiteSpace(Model.IssueNumber))
+                        {
+                            <span> · Issue @Model.IssueNumber</span>
+                        }
+                        @if (Model.PublicationDate.HasValue)
+                        {
+                            <span> · @Model.PublicationDate.Value.ToString("MMMM yyyy")</span>
+                        }
+                    </p>
+                    @if (!string.IsNullOrWhiteSpace(Model.Description))
+                    {
+                        <p class="current-issue-description">@Model.Description</p>
+                    }
+                }
+                else
+                {
+                    <p class="current-issue-description">Explore the latest scholarship and perspectives published by the journal.</p>
+                }
+                @if (Model is not null)
+                {
+                    <div class="current-issue-facts" aria-label="Issue at a glance">
+                        <div><strong>@issueArticleCount</strong><span>Articles in this issue</span></div>
+                        <div><strong>@categories.Count</strong><span>Research topics</span></div>
+                        <div><strong>@(Model.PublicationDate?.ToString("yyyy") ?? "—")</strong><span>Publication year</span></div>
+                    </div>
+                    <div class="current-issue-actions">
+                        <a class="current-issue-primary-action" href="#issue-articles-title">Browse articles <span aria-hidden="true">↓</span></a>
+                        @if (!string.IsNullOrWhiteSpace(Model.Slug))
+                        {
+                            <a class="current-issue-secondary-action" href="/archives/@Uri.EscapeDataString(Model.Slug)">View issue in archives <span aria-hidden="true">→</span></a>
+                        }
+                    </div>
+                }
+            </div>
+            <div class="current-issue-cover">
+                <img src="@(Model?.CoverImage?.SecureUrl ?? Model?.CoverImageUrl ?? "/images/current-issue-cover.svg")" alt="" />
+                @if (Model is not null)
+                {
+                    <span>@(isDemoData ? "Preview issue · not published" : "Current issue")</span>
+                }
+                else
+                {
+                    <span>Journal of AI Law &amp; Human Rights</span>
+                }
+            </div>
+        </div>
     </div>
 </section>
 
-<section class="container journal-page-content">
-    <div class="journal-empty-state">
-        <h2>No current issue is available yet</h2>
-        <p>Issue details and article listings will be published here once the journal releases its first issue.</p>
-        <a class="journal-page-link mt-3" href="/archive">Visit the journal archive <span aria-hidden="true">&rarr;</span></a>
+<section class="current-issue-directory" aria-labelledby="issue-articles-title">
+    <div class="container">
+        <div class="issue-directory-heading">
+            <div>
+                <p class="issue-eyebrow">Read the latest scholarship</p>
+                <h2 id="issue-articles-title">Articles in this issue</h2>
+            </div>
+            <p>@totalArticleCount article@(totalArticleCount == 1 ? "" : "s") in the current issue</p>
+        </div>
+
+        <form class="issue-filter-form" method="get" action="/current-issue">
+            <div class="issue-filter-search">
+                <label class="visually-hidden" for="issue-query">Search this issue</label>
+                <input id="issue-query" name="q" value="@currentQuery" placeholder="Search articles, topics, authors" />
+                <button type="submit" aria-label="Search current issue">Search</button>
+            </div>
+            <div class="issue-filter-field">
+                <label for="issue-category">Topic</label>
+                <select id="issue-category" name="category">
+                    <option value="">All topics</option>
+                    @foreach (var value in categories)
+                    {
+                        <option value="@value" selected="@(currentCategory == value)">@value</option>
+                    }
+                </select>
+            </div>
+            <div class="issue-filter-field">
+                <label for="issue-author">Author</label>
+                <select id="issue-author" name="author">
+                    <option value="">All authors</option>
+                    @foreach (var value in authors)
+                    {
+                        <option value="@value" selected="@(currentAuthor == value)">@value</option>
+                    }
+                </select>
+            </div>
+            <div class="issue-filter-field">
+                <label for="issue-type">Article type</label>
+                <select id="issue-type" name="articleType">
+                    <option value="">All types</option>
+                    @foreach (var value in articleTypes)
+                    {
+                        <option value="@value" selected="@(currentType == value)">@value</option>
+                    }
+                </select>
+            </div>
+            <div class="issue-filter-field issue-filter-doi">
+                <label for="issue-doi">DOI</label>
+                <input id="issue-doi" name="doi" value="@currentDoi" placeholder="Filter by DOI" />
+            </div>
+            <div class="issue-filter-field">
+                <label for="issue-year">Year</label>
+                <select id="issue-year" name="year">
+                    <option value="">Any year</option>
+                    @foreach (var value in years)
+                    {
+                        <option value="@value" selected="@(currentYear == value)">@value</option>
+                    }
+                </select>
+            </div>
+            <div class="issue-filter-field">
+                <label for="issue-sort">Sort by</label>
+                <select id="issue-sort" name="sort">
+                    <option value="latest" selected="@(currentSort == "latest")">Latest</option>
+                    <option value="oldest" selected="@(currentSort == "oldest")">Oldest</option>
+                    <option value="title" selected="@(currentSort == "title")">Title</option>
+                </select>
+            </div>
+            <div class="issue-filter-actions">
+                <a href="/current-issue">Clear filters</a>
+                <button type="submit" class="issue-filter-apply">Apply filters</button>
+            </div>
+        </form>
+
+        <div class="issue-reading-layout">
+            <div>
+                @if (Model is null)
+                {
+                    <div class="issue-empty-state">
+                        <h3>No current issue is available yet</h3>
+                        <p>The journal has not designated a current issue. New issue information and its articles will appear here when published.</p>
+                        <a href="/archives">Visit the journal archives <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                }
+                else if (issueArticles.Count == 0)
+                {
+                    <div class="issue-empty-state">
+                        <h3>@(totalArticleCount == 0 ? "No articles are listed in this issue yet" : "No articles match these filters")</h3>
+                        <p>@(totalArticleCount == 0
+                            ? "Published articles will appear here when they are assigned to this issue."
+                            : "Try a different search or clear the filters to see all articles in this issue.")</p>
+                        <a href="/current-issue">Clear filters <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                }
+                else
+                {
+                    <div class="issue-article-grid">
+                        @foreach (var article in issueArticles)
+                        {
+                            <article class="issue-article-card">
+                                @if (isDemoData)
+                                {
+                                    <div class="issue-article-image">
+                                        <img src="@ArticleImage(article)" alt="" loading="lazy" />
+                                        @if (!string.IsNullOrWhiteSpace(article.Category))
+                                        {
+                                            <span>@article.Category</span>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <a class="issue-article-image" href="/articles/@article.Slug" aria-label="@article.Title">
+                                        <img src="@ArticleImage(article)" alt="" loading="lazy" />
+                                        @if (!string.IsNullOrWhiteSpace(article.Category))
+                                        {
+                                            <span>@article.Category</span>
+                                        }
+                                    </a>
+                                }
+                                <div class="issue-article-copy">
+                                    @if (!string.IsNullOrWhiteSpace(article.ArticleType))
+                                    {
+                                        <p class="issue-article-type">@article.ArticleType</p>
+                                    }
+                                    <h3>
+                                        @if (isDemoData)
+                                        {
+                                            @article.Title
+                                        }
+                                        else
+                                        {
+                                            <a href="/articles/@article.Slug">@article.Title</a>
+                                        }
+                                    </h3>
+                                    <p class="issue-article-summary">
+                                        @(string.IsNullOrWhiteSpace(article.Abstract)
+                                            ? "Read this published contribution to the current issue."
+                                            : article.Abstract.Length > 180 ? article.Abstract[..180] + "…" : article.Abstract)
+                                    </p>
+                                    @if (isDemoData)
+                                    {
+                                        <span class="issue-preview-label">Sample article · not published</span>
+                                    }
+                                    else
+                                    {
+                                        <a class="issue-read-link" href="/articles/@article.Slug">Read article <span aria-hidden="true">&rarr;</span></a>
+                                    }
+                                    <div class="issue-article-byline">
+                                        <img src="/images/journal-mark.svg" alt="" />
+                                        <span>
+                                            <strong>@(article.AuthorNames.Length > 0 ? string.Join(", ", article.AuthorNames) : "Journal of AI Law and Human Rights")</strong>
+                                            <small>
+                                                @article.Category
+                                                @if (article.PublicationDate.HasValue)
+                                                {
+                                                    <span> · @article.PublicationDate.Value.ToString("dd MMM yyyy")</span>
+                                                }
+                                            </small>
+                                        </span>
+                                    </div>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                }
+                @if (totalPages > 1)
+                {
+                    <nav class="issue-pagination" aria-label="Current issue article pages">
+                        @if (currentPage > 1)
+                        {
+                            <a href="?q=@Uri.EscapeDataString(currentQuery)&amp;category=@Uri.EscapeDataString(currentCategory)&amp;author=@Uri.EscapeDataString(currentAuthor)&amp;articleType=@Uri.EscapeDataString(currentType)&amp;doi=@Uri.EscapeDataString(currentDoi)&amp;year=@currentYear&amp;sort=@Uri.EscapeDataString(currentSort)&amp;page=@(currentPage - 1)">Previous</a>
+                        }
+                        <span>Page @currentPage of @totalPages</span>
+                        @if (currentPage < totalPages)
+                        {
+                            <a href="?q=@Uri.EscapeDataString(currentQuery)&amp;category=@Uri.EscapeDataString(currentCategory)&amp;author=@Uri.EscapeDataString(currentAuthor)&amp;articleType=@Uri.EscapeDataString(currentType)&amp;doi=@Uri.EscapeDataString(currentDoi)&amp;year=@currentYear&amp;sort=@Uri.EscapeDataString(currentSort)&amp;page=@(currentPage + 1)">Next</a>
+                        }
+                    </nav>
+                }
+            </div>
+
+            <aside class="issue-latest-sidebar" aria-labelledby="issue-latest-title">
+                <p class="issue-eyebrow">More perspectives</p>
+                <h2 id="issue-latest-title">Latest articles</h2>
+                @if (latestArticles.Count > 0)
+                {
+                    <div class="issue-latest-list">
+                        @foreach (var article in latestArticles)
+                        {
+                            <article class="issue-latest-item">
+                                @if (isDemoData)
+                                {
+                                    <span class="issue-latest-thumbnail"><img src="@ArticleImage(article)" alt="" loading="lazy" /></span>
+                                }
+                                else
+                                {
+                                    <a href="/articles/@article.Slug" tabindex="-1" aria-hidden="true">
+                                        <img src="@ArticleImage(article)" alt="" loading="lazy" />
+                                    </a>
+                                }
+                                <div>
+                                    <p>@article.Category</p>
+                                    <h3>
+                                        @if (isDemoData)
+                                        {
+                                            @article.Title
+                                        }
+                                        else
+                                        {
+                                            <a href="/articles/@article.Slug">@article.Title</a>
+                                        }
+                                    </h3>
+                                    <small>@(article.PublicationDate?.ToString("dd MMM yyyy") ?? "Published article")</small>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="issue-sidebar-empty">Recently published articles will appear here.</p>
+                }
+                @if (Model is not null && !string.IsNullOrWhiteSpace(Model.PdfUrl))
+                {
+                    <a class="issue-download-link" href="@Model.PdfUrl" target="_blank" rel="noopener">Download this issue <span aria-hidden="true">&darr;</span></a>
+                }
+            </aside>
+        </div>
+    </div>
+</section>
+
+<section class="issue-featured-section" aria-labelledby="issue-featured-title">
+    <div class="container">
+        <div class="issue-section-heading">
+            <div>
+                <p class="issue-eyebrow">Selected by the editors</p>
+                <h2 id="issue-featured-title">Featured research</h2>
+            </div>
+            <a href="/archives">Explore the archives <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        @if (featuredArticles.Count > 0)
+        {
+            <div class="issue-featured-grid">
+                @foreach (var article in featuredArticles)
+                {
+                    <article class="issue-featured-card">
+                        @if (isDemoData)
+                        {
+                            <div class="issue-featured-image">
+                                <img src="@ArticleImage(article)" alt="" loading="lazy" />
+                                <span>@article.Category</span>
+                            </div>
+                        }
+                        else
+                        {
+                            <a href="/articles/@article.Slug" class="issue-featured-image">
+                                <img src="@ArticleImage(article)" alt="" loading="lazy" />
+                                <span>@article.Category</span>
+                            </a>
+                        }
+                        <div>
+                            <p>@(article.PublicationDate?.ToString("MMMM d, yyyy") ?? "Journal article")</p>
+                            <h3>
+                                @if (isDemoData)
+                                {
+                                    @article.Title
+                                }
+                                else
+                                {
+                                    <a href="/articles/@article.Slug">@article.Title</a>
+                                }
+                            </h3>
+                            @if (!isDemoData)
+                            {
+                                <a class="issue-read-link" href="/articles/@article.Slug">Read article <span aria-hidden="true">&rarr;</span></a>
+                            }
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="issue-section-empty">Editor-selected articles will be highlighted here as the journal publishes research.</p>
+        }
+    </div>
+</section>
+
+<section class="issue-topics-section" aria-labelledby="issue-topics-title">
+    <div class="container">
+        <div class="issue-section-heading">
+            <div>
+                <p class="issue-eyebrow">Explore a field of law</p>
+                <h2 id="issue-topics-title">Explore by topic</h2>
+            </div>
+            <a href="/archives">View the archives <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        @if (topics.Any())
+        {
+            <div class="issue-topics-grid">
+                @foreach (var topic in topics)
+                {
+                    <a class="issue-topic-card" href="/current-issue?category=@Uri.EscapeDataString((string)topic.Name)#issue-articles-title">
+                        <img src="@topic.Image" alt="" loading="lazy" />
+                        <span class="issue-topic-copy">
+                            <strong>@topic.Name</strong>
+                            <span>Explore published research and perspectives in @topic.Name.</span>
+                            <span class="issue-topic-count">@topic.Count article@(topic.Count == 1 ? "" : "s") <span aria-hidden="true">&rarr;</span></span>
+                        </span>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <p class="issue-section-empty">Topic collections will appear as articles are published.</p>
+        }
     </div>
 </section>

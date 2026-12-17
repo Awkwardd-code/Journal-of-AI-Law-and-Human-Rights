@@ -1,39 +1,147 @@
 @model Journal.Web.Controllers.ReviewerApplicationFormModel
 @{
+    Layout = "/Views/Shared/_IdentityLayout.cshtml";
     ViewData["Title"] = "Apply as Reviewer";
+    ViewData["MetaDescription"] = "Apply to join the Journal of AI Law and Human Rights reviewer community.";
+    var expertiseOptions = ViewData["ReviewerExpertiseOptions"] as IReadOnlyList<string>
+        ?? Journal.Web.Controllers.ReviewerExpertiseOptions.All;
+    var selectedAreas = Model.AreasOfExpertise ?? [];
+    var maximumCvBytes = Convert.ToInt64(ViewData["MaximumReviewerCvBytes"] ?? 10485760);
 }
-<section class="journal-page-hero">
-    <div class="container">
-        <p class="journal-page-eyebrow">Peer review</p>
-        <h1>Apply as a Reviewer</h1>
-        <p>Join the journal's scholarly review community by providing your expertise and qualifications.</p>
+<section class="auth-split auth-register" aria-label="Reviewer application">
+    @await Html.PartialAsync("~/Areas/Identity/Views/Account/_BrandPanel.cshtml", new Journal.Web.Models.AuthBrandPanelModel(
+        "Scholarly peer review",
+        "Bring your expertise to careful academic dialogue.",
+        "Share your research expertise and academic profile with the Journal of AI Law and Human Rights.",
+        "/images/topic-environmental-law.svg",
+        "Illustration representing research across environmental law"))
+    <div class="auth-form-panel">
+        <section class="auth-card" aria-labelledby="reviewer-application-title">
+            <p class="auth-form-eyebrow">Reviewer application</p>
+            <h1 id="reviewer-application-title">Apply As Reviewer</h1>
+            <p class="auth-intro">Tell the editorial team about your expertise and qualifications. Submitting an application does not guarantee appointment.</p>
+
+            @if (ViewData["ReviewerApplicationSuccess"] is string successMessage)
+            {
+                <div class="auth-alert auth-alert-success" role="status">@successMessage</div>
+            }
+
+            <div class="auth-preview-note" role="note">
+                <strong>Your information stays private</strong>
+                Your application and CV are shared with the journal's editorial team for review and are not published as part of your public profile.
+            </div>
+
+            <form class="auth-form" action="/reviewers/apply" method="post" enctype="multipart/form-data" autocomplete="on">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="All" class="auth-status-error" role="alert"></div>
+                <fieldset>
+                    <legend>Contact information</legend>
+                    <div class="auth-field-grid">
+                        <div class="auth-field">
+                            <label asp-for="FullName">Full name <span class="auth-required" aria-hidden="true">*</span></label>
+                            <input class="auth-input" asp-for="FullName" autocomplete="name" minlength="2" maxlength="160" required />
+                            <span asp-validation-for="FullName" class="auth-field-error"></span>
+                        </div>
+                        <div class="auth-field">
+                            <label asp-for="Email">Email address <span class="auth-required" aria-hidden="true">*</span></label>
+                            <input class="auth-input" asp-for="Email" type="email" autocomplete="email" maxlength="254" required />
+                            <span asp-validation-for="Email" class="auth-field-error"></span>
+                        </div>
+                        <div class="auth-field">
+                            <label asp-for="PhoneNumber">Phone number <span class="auth-required" aria-hidden="true">*</span></label>
+                            <input class="auth-input" asp-for="PhoneNumber" type="tel" autocomplete="tel" maxlength="40" placeholder="+1 555 123 4567" required />
+                            <span asp-validation-for="PhoneNumber" class="auth-field-error"></span>
+                        </div>
+                        <div class="auth-field">
+                            <label asp-for="WhatsAppNumber">WhatsApp number <span class="auth-required" aria-hidden="true">*</span></label>
+                            <input class="auth-input" asp-for="WhatsAppNumber" type="tel" maxlength="40" placeholder="+1 555 123 4567" required />
+                            <span asp-validation-for="WhatsAppNumber" class="auth-field-error"></span>
+                        </div>
+                        <div class="auth-field">
+                            <label asp-for="Affiliation">Institution <span class="auth-required" aria-hidden="true">*</span></label>
+                            <input class="auth-input" asp-for="Affiliation" autocomplete="organization" maxlength="200" required />
+                            <span asp-validation-for="Affiliation" class="auth-field-error"></span>
+                        </div>
+                        <div class="auth-field">
+                            <label asp-for="AcademicPosition">Designation <span class="auth-required" aria-hidden="true">*</span></label>
+                            <input class="auth-input" asp-for="AcademicPosition" autocomplete="organization-title" maxlength="120" required />
+                            <span asp-validation-for="AcademicPosition" class="auth-field-error"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Primary expertise <span class="auth-required" aria-hidden="true">*</span></legend>
+                    <p class="auth-field-hint">Select all areas that apply.</p>
+                    <div class="auth-expertise-grid">
+                        @foreach (var area in expertiseOptions)
+                        {
+                            <label class="auth-checkbox-card">
+                                <input type="checkbox" name="AreasOfExpertise" value="@area"
+                                       checked="@(selectedAreas.Contains(area, StringComparer.OrdinalIgnoreCase) ? "checked" : null)" />
+                                <span>@area</span>
+                            </label>
+                        }
+                    </div>
+                    <span asp-validation-for="AreasOfExpertise" class="auth-field-error"></span>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Qualifications</legend>
+                    <div class="auth-field-stack">
+                        <label asp-for="Qualifications">Qualifications <span class="auth-optional">(optional)</span></label>
+                        <textarea class="auth-textarea" asp-for="Qualifications" rows="3" maxlength="3000"
+                                  placeholder="Degrees, certifications, professional standing, or relevant training"></textarea>
+                        <span asp-validation-for="Qualifications" class="auth-field-error"></span>
+                    </div>
+                    <div class="auth-field-stack">
+                        <label asp-for="CvFile">Upload CV / resume <span class="auth-required" aria-hidden="true">*</span></label>
+                        <label class="auth-cv-dropzone" data-reviewer-cv-dropzone>
+                            <input class="auth-cv-input" asp-for="CvFile" type="file"
+                                   accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                                   aria-describedby="reviewer-cv-help reviewer-cv-name" required data-reviewer-cv-input />
+                            <span class="auth-cv-upload-icon" aria-hidden="true">↑</span>
+                            <span class="auth-cv-prompt">Drop your CV here or <strong>browse files</strong></span>
+                            <span id="reviewer-cv-help" class="auth-field-hint">PDF, DOC, or DOCX · up to @(maximumCvBytes / 1048576) MB</span>
+                            <span id="reviewer-cv-name" class="auth-cv-file-name" data-reviewer-cv-name role="status">No file selected</span>
+                        </label>
+                        <span asp-validation-for="CvFile" class="auth-field-error"></span>
+                    </div>
+                </fieldset>
+
+                <fieldset class="auth-declarations">
+                    <legend>Declarations</legend>
+                    <label class="auth-consent-option">
+                        <input asp-for="AgeConfirmed" />
+                        <span>I confirm that I am at least 18 years old.</span>
+                    </label>
+                    <span asp-validation-for="AgeConfirmed" class="auth-field-error"></span>
+                    <label class="auth-consent-option">
+                        <input asp-for="ConflictDisclosureAccepted" />
+                        <span>I will disclose conflicts of interest and review manuscripts independently.</span>
+                    </label>
+                    <span asp-validation-for="ConflictDisclosureAccepted" class="auth-field-error"></span>
+                    <label class="auth-consent-option">
+                        <input asp-for="ResponsibilitiesAccepted" />
+                        <span>I accept the reviewer responsibilities, confidentiality rules, and editorial decisions.</span>
+                    </label>
+                    <span asp-validation-for="ResponsibilitiesAccepted" class="auth-field-error"></span>
+                    <label class="auth-consent-option">
+                        <input asp-for="TermsAccepted" />
+                        <span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+                    </label>
+                    <span asp-validation-for="TermsAccepted" class="auth-field-error"></span>
+                </fieldset>
+
+                <button class="auth-button" type="submit">Submit Application</button>
+            </form>
+
+            <nav class="auth-resource-links" aria-label="Reviewer resources">
+                <a href="#reviewer-application-title">Reviewer application</a>
+                <a href="/peer-review">Peer Review Policy</a>
+                <a href="/ethics">Publication Ethics</a>
+            </nav>
+            <div class="auth-link-row"><a href="/">← Back to home</a></div>
+        </section>
     </div>
-</section>
-<section class="container journal-page-content public-form-layout">
-    <aside>
-        <h2>Reviewer responsibilities</h2>
-        <p>Reviewers are asked to provide timely, confidential, evidence-based assessments in their areas of expertise.</p>
-        <a class="story-link" href="/peer-review">Read peer review policy <span aria-hidden="true">&rarr;</span></a>
-    </aside>
-    <form method="post" enctype="multipart/form-data" class="journal-form">
-        @Html.AntiForgeryToken()
-        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-        @if (TempData["Success"] is string success) { <div class="journal-success-inline">@success</div> }
-        <div class="form-row">
-            <div><label asp-for="FullName"></label><input asp-for="FullName" /><span asp-validation-for="FullName" class="text-danger"></span></div>
-            <div><label asp-for="Email"></label><input asp-for="Email" type="email" /><span asp-validation-for="Email" class="text-danger"></span></div>
-        </div>
-        <div class="form-row">
-            <div><label asp-for="Affiliation"></label><input asp-for="Affiliation" /></div>
-            <div><label asp-for="AcademicPosition"></label><input asp-for="AcademicPosition" /></div>
-        </div>
-        <label asp-for="AreasOfExpertise">Areas of expertise (comma-separated)</label><input asp-for="AreasOfExpertise" /><span asp-validation-for="AreasOfExpertise" class="text-danger"></span>
-        <label asp-for="Qualifications"></label><textarea asp-for="Qualifications" rows="3"></textarea>
-        <label asp-for="Biography"></label><textarea asp-for="Biography" rows="6"></textarea><span asp-validation-for="Biography" class="text-danger"></span>
-        <label asp-for="ProfileUrl">ORCID or professional profile URL</label><input asp-for="ProfileUrl" type="url" /><span asp-validation-for="ProfileUrl" class="text-danger"></span>
-        <label asp-for="CvFile">CV</label><input asp-for="CvFile" type="file" accept=".pdf,.doc,.docx" /><span asp-validation-for="CvFile" class="text-danger"></span>
-        <label class="check-label"><input asp-for="Declaration" type="checkbox" /> I confirm that the information provided is accurate and that I can assess confidential manuscripts responsibly.</label>
-        <span asp-validation-for="Declaration" class="text-danger"></span>
-        <button type="submit" class="btn btn-reviewer">Submit application</button>
-    </form>
 </section>
