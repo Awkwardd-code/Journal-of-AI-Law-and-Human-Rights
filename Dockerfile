@@ -14,5 +14,5 @@ WORKDIR /app
 COPY --from=build /app/publish .
 
 ENV ASPNETCORE_ENVIRONMENT=Production
-EXPOSE 10000
-ENTRYPOINT ["/bin/sh", "-c", "exec dotnet Journal.Web.dll --urls http://0.0.0.0:${PORT:-10000}"]
+EXPOSE 80
+ENTRYPOINT ["/bin/sh", "-c", "exec dotnet Journal.Web.dll --urls http://0.0.0.0:${PORT:-80}"]

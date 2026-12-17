@@ -104,6 +104,12 @@ Attach a persistent disk mounted at `/var/data`, then set these service environm
 
 Add the Render service's HTTPS URL plus `/signin-google` to Google's authorized redirect URIs. Configure Cloudinary variables as well if profile-image uploads are required. Keep credentials in Render's environment settings, not in the repository. The persistent disk is required for the ASP.NET Data Protection key ring and private manuscript/reviewer files; choose and maintain a disk backup policy appropriate for those files.
 
+### Deploying to Vercel
+
+Vercel's Container runtime can build this application from `Dockerfile.vercel`. For an existing Vercel project, set **Settings → Build and Deployment → Framework Preset** to **Container**, then redeploy the latest commit if Vercel does not select the container automatically. The container listens on Vercel's default port 80, or on the configured `PORT`.
+
+Vercel containers have an ephemeral, read-only filesystem apart from temporary `/tmp` storage. This application needs durable storage for Data Protection keys and private manuscript/reviewer files, so Vercel is not a suitable production host until those files and keys use durable external storage. Use Render with a persistent disk for the current configuration.
+
 ### Web application
 
 Public journal pages include `/`, `/contact`, `/archives`, `/current-issue`, `/guidelines`, `/call-for-papers`, and `/about`. The archives, current-issue, and call-for-papers pages show empty states until publication data is available. The former `/archive` path redirects to `/archives`.
